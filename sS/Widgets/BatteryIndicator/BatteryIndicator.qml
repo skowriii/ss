@@ -1,0 +1,48 @@
+import Quickshell
+import Quickshell.Services.UPower
+import Quickshell.Widgets
+import QtQuick
+import qs
+import qs.Common
+
+ClippingRectangle {
+    id: batteryIndicator;
+
+    implicitWidth: batteryIcon.implicitWidth
+                 + Config.rowSpacing
+                 + batteryPercentage.implicitWidth
+                 + (Config.widgetLeftRightPadding * 2);
+    implicitHeight: batteryPercentage.implicitHeight;
+    color: Config.secondaryBackgroundColor;
+    radius: Config.widgetBorderRadius;
+
+    Behavior on implicitWidth {
+        NumberAnimation { duration: Config.animationDuration; }
+    }
+
+    IconImage {
+        id: batteryIcon;
+
+        anchors {
+            verticalCenter: parent.verticalCenter;
+            right: batteryPercentage.left;
+        }
+
+        width: Config.smallButtonIconSize;
+        height: Config.smallButtonIconSize;
+        source: Utilities.changeBatteryIcon(batteryPercentage);
+    }
+
+    Text {
+        id: batteryPercentage;
+
+        anchors.right: parent.right;
+        font.pixelSize: Config.fontSize;
+        text: `${parseInt(UPower.displayDevice.percentage * 100)}%`;
+        color: Config.foregroundColor;
+        topPadding: Config.widgetTopBottomPadding;
+        bottomPadding: Config.widgetTopBottomPadding;
+        leftPadding: Config.widgetLeftRightPadding;
+        rightPadding: Config.widgetLeftRightPadding;
+    }
+}
