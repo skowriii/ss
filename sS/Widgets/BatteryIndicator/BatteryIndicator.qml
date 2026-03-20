@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Services.UPower
 import Quickshell.Widgets
 import QtQuick
+import QtQuick.Effects
 import qs
 import qs.Common
 
@@ -31,6 +32,14 @@ ClippingRectangle {
         width: Config.smallButtonIconSize;
         height: Config.smallButtonIconSize;
         source: Utilities.changeBatteryIcon(batteryPercentage);
+    }
+
+    MultiEffect {
+        anchors.fill: batteryIcon;
+
+        source: batteryIcon;
+        colorization: 1.0;
+        colorizationColor: Config.foregroundColor;
     }
 
     Text {

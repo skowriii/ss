@@ -3,16 +3,24 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import QtQuick
+import qs
 
 Singleton {
     // General Settings
-    readonly property string backgroundColor: "#222231";
-    readonly property string secondaryBackgroundColor: "#171722";
-    readonly property string hoverSecondaryBackgroundColor: "#12121a";
-    readonly property string foregroundColor: "#e4e4e4";
-    readonly property string hoverForegroundColor: "#a4a4a4";
-    readonly property string secondaryForegroundColor: "#ff5d5d";
-    readonly property string hoverSecondaryForegroundColor: "#dd4040";
+    readonly property string backgroundColor: Colors.backgroundColor;
+    readonly property string secondaryBackgroundColor: Colors.secondaryBackgroundColor;
+    readonly property string hoverSecondaryBackgroundColor: Colors.hoverSecondaryBackgroundColor;
+    readonly property string foregroundColor: Colors.foregroundColor;
+    readonly property string hoverForegroundColor: Colors.hoverForegroundColor;
+    readonly property string secondaryForegroundColor: Colors.secondaryForegroundColor;
+    readonly property string hoverSecondaryForegroundColor: Colors.hoverSecondaryForegroundColor;
+    // readonly property string backgroundColor: "#222231";
+    // readonly property string secondaryBackgroundColor: "#171722";
+    // readonly property string hoverSecondaryBackgroundColor: "#12121a";
+    // readonly property string foregroundColor: "#e4e4e4";
+    // readonly property string hoverForegroundColor: "#a4a4a4";
+    // readonly property string secondaryForegroundColor: "#ff5d5d";
+    // readonly property string hoverSecondaryForegroundColor: "#dd4040";
     // readonly property string backgroundColor: "#32302f";
     // readonly property string secondaryBackgroundColor: "#282828";
     // readonly property string hoverSecondaryBackgroundColor: "#1d2021";
@@ -67,7 +75,7 @@ Singleton {
      */
     readonly property string powerMenuShutdownCommand: "systemctl poweroff";
     readonly property string powerMenuRebootCommand: "systemctl reboot";
-    readonly property string powerMenuLockCommand: "hyprlock";
+    readonly property string powerMenuLockCommand: "hyprlock --grace 10";
     readonly property string powerMenuLogOutCommand: "hyprctl dispatch exit";
     readonly property string powerMenuSuspendCommand: "systemctl suspend";
 }

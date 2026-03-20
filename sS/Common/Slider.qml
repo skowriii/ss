@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import qs
 
 ClippingRectangle {
@@ -50,6 +51,14 @@ ClippingRectangle {
         height: Config.fontSize;
         source: sliderRoot.iconSource;
         visible: sliderRoot.hasIcon();
+    }
+
+    MultiEffect {
+        anchors.fill: sliderIcon;
+
+        source: sliderIcon;
+        colorization: 1.0;
+        colorizationColor: Config.foregroundColor;
     }
 
     Slider {
