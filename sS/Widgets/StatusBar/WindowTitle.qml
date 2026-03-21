@@ -33,7 +33,7 @@ ClippingRectangle {
     anchors.centerIn: parent;
 
     implicitHeight: windowTitleText.implicitHeight;
-    implicitWidth: Config.windowTitleMaxWidth > 0 ? Config.windowTitleMaxWidth : Hyprland.focusedMonitor.width / 3;
+    implicitWidth: Config.windowTitleMaxWidth > 0 ? Config.windowTitleMaxWidth : Hyprland.focusedMonitor?.width / 3;
     color: Config.secondaryBackgroundColor;
     radius: Config.widgetBorderRadius;
 

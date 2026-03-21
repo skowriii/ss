@@ -39,8 +39,8 @@ Variants {
         PanelWindow {
             id: statusBarOverlay;
 
-            implicitWidth: Hyprland.focusedMonitor.width;
-            implicitHeight: Hyprland.focusedMonitor.height + Config.statusBarHeight;
+            implicitWidth: Hyprland.focusedMonitor?.width;
+            implicitHeight: Hyprland.focusedMonitor?.height + Config.statusBarHeight;
             WlrLayershell.layer: WlrLayer.Overlay;
             color: "transparent";
             visible: systemTrayButton.systemTray.open;

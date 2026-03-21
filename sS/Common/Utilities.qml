@@ -25,10 +25,10 @@ Singleton {
     }
 
     function changeVolumeIcon(): string {
-        const audio = Pipewire.defaultAudioSink.audio;
-        const volume = parseInt(audio.volume * 100);
+        const audio = Pipewire.defaultAudioSink?.audio;
+        const volume = parseInt(audio?.volume * 100);
 
-        if (audio.muted)
+        if (audio?.muted)
             return "root:/icons/volume/volume_muted.svg";
         else {
             if (volume <= 100 && volume > 75)

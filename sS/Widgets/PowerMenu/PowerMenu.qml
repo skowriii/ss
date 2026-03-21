@@ -11,7 +11,7 @@ Scope {
     id: root;
 
     property bool open: false;
-    property int monitorWidth: Hyprland.focusedMonitor.width;
+    property int monitorWidth: Hyprland.focusedMonitor?.width;
     property int minimumPowerMenuWidth: powerMenuRow.width + (Config.widgetLeftRightPadding * 2);
     default property list<PowerCommand> buttons;
 
