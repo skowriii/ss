@@ -31,14 +31,14 @@ Singleton {
         if (audio.muted)
             return "root:/icons/volume/volume_muted.svg";
         else {
-            if (volume == 0)
-                return "root:/icons/volume/volume_zero.svg"
-            else if (volume > 0 && volume < 50)
-                return "root:/icons/volume/volume_low.svg";
-            else if (volume >= 50 && volume < 75)
+            if (volume <= 100 && volume > 75)
+                return "root:/icons/volume/volume_high.svg"
+            else if (volume <= 75 && volume > 50)
                 return "root:/icons/volume/volume_medium.svg";
+            else if (volume <= 50 && volume > 25)
+                return "root:/icons/volume/volume_low.svg";
             else
-                return "root:/icons/volume/volume_high.svg";
+                return "root:/icons/volume/volume_zero.svg";
         }
     }
 
