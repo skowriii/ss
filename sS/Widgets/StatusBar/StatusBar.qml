@@ -60,8 +60,12 @@ Variants {
             }
         }
 
-        Workspaces {}
-        WindowTitle {}
+        Workspaces {
+            visible: Config.enableWorkspaces;
+        }
+        WindowTitle {
+            visible: Config.enableWindowTitle;
+        }
         Clock {
             anchors {
                 right: {
@@ -79,6 +83,8 @@ Variants {
                         return 10;
                 }
             }
+
+            visible: Config.enableClock;
         }
         BatteryIndicator {
             id: batteryIndicator;

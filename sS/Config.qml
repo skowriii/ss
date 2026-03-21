@@ -33,9 +33,6 @@ Singleton {
     readonly property int hoverDelay: 1000; // in milliseconds
     readonly property int rowSpacing: 5;
 
-    readonly property bool enableSystemTray: true;
-    readonly property bool enableBatteryIndicator: true;
-
     // SmallButton Settings
     readonly property int smallButtonIconSize: 20;
 
@@ -59,14 +56,26 @@ Singleton {
     readonly property int statusBarSpaceFromEdge: 10;
 
     // Workspaces Settings
+    readonly property bool enableWorkspaces: true;
+
     readonly property int workspacesRowSpacing: 15;
 
     // WindowTitle Settings
+    readonly property bool enableWindowTitle: true;
+
     readonly property int windowTitleMaxWidth: 0; // <= 0 means (monitor width / 3)
 
     // Clock Settings
+    readonly property bool enableClock: true;
+
     readonly property string timeFormat: ""; // empty means your locale's default format
     readonly property string dateFormat: "dddd, d MMMM yyyy"; // empty means your locale's default format
+
+    // SystemTray Settings
+    readonly property bool enableSystemTray: true;
+
+    // BatteryIndicator Settings
+    readonly property bool enableBatteryIndicator: true;
 
     /* PowerMenu Settings
      *
