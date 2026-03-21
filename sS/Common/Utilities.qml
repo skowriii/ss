@@ -17,11 +17,11 @@ Singleton {
     }
 
     function checkStatusBarAtTop(): bool {
-        return Config.statusBarPosition == "top" || Config.statusBarPosition == "" ? true : false;
+        return Config.statusBarPosition === "top" || Config.statusBarPosition === "" ? true : false;
     }
 
     function checkStatusBarAtBottom(): bool {
-        return Config.statusBarPosition == "bottom" ? true : false;
+        return Config.statusBarPosition === "bottom" ? true : false;
     }
 
     function changeVolumeIcon(): string {
