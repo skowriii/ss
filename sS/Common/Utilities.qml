@@ -62,4 +62,15 @@ Singleton {
         else if (percentage <= 25 && percentage > 0)
             return `root:/icons/battery/${charging}/battery_quarter.svg`;
     }
+
+    function changeBrightnessIcon(currentBrightness: int): string {
+        if (currentBrightness <= 100 && currentBrightness > 66)
+            return "root:/icons/brightness/brightness_full.svg";
+        else if (currentBrightness <= 66 && currentBrightness > 33)
+            return "root:/icons/brightness/brightness_half.svg";
+        else if (currentBrightness <= 33 && currentBrightness > 1)
+            return "root:/icons/brightness/brightness_low.svg";
+        else
+            return "root:/icons/brightness/brightness_none.svg";
+    }
 }

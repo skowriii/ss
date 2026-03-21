@@ -129,7 +129,7 @@ Scope {
                     horizontalCenter: parent.horizontalCenter;
                 }
 
-                iconSource: "root:/icons/brightness/brightness.svg";
+                iconSource: Utilities.changeBrightnessIcon(parseInt(value));
 
                 y: 10;
 
@@ -177,6 +177,7 @@ Scope {
                         newBrightness.running = true;
 
                         this.text = `${newBrightness.brightness}%`;
+                        this.iconSource = Utilities.changeBrightnessIcon(newBrightness.brightness);
                     }
                 }
             }
