@@ -42,7 +42,7 @@ Singleton {
         }
     }
 
-    function changeBatteryIcon(test: Text): string {
+    function changeBatteryIcon(): string {
         var charging = UPower.displayDevice.state == UPowerDeviceState.Charging ? "charging" : "discharging";
         var percentage = parseInt(UPower.displayDevice.percentage * 100)
 

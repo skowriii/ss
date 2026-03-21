@@ -31,7 +31,7 @@ ClippingRectangle {
 
         width: Config.smallButtonIconSize;
         height: Config.smallButtonIconSize;
-        source: Utilities.changeBatteryIcon(batteryPercentage);
+        source: Utilities.changeBatteryIcon();
     }
 
     MultiEffect {
