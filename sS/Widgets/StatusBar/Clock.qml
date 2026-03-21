@@ -10,10 +10,10 @@ ClippingRectangle {
     property var locale: Qt.locale();
     property date currentDate: new Date();
     property string time: Qt.formatTime(systemClock.date,
-                                        Config.timeFormat == "" ? this.locale
+                                        Config.timeFormat === "" ? this.locale
                                                                 : Config.timeFormat);
     property string extendedDate: this.currentDate.toLocaleDateString(this.locale,
-                                                                 Config.dateFormat == "" ? this.locale.LongFormat
+                                                                 Config.dateFormat === "" ? this.locale.LongFormat
                                                                                          : Config.dateFormat);
     property string currentText: "timeText";
 
@@ -84,7 +84,7 @@ ClippingRectangle {
             transitionTimer.start();
         }
         onExited: {
-            if (clock.currentText == "dateText")
+            if (clock.currentText === "dateText")
                 clock.transitionText(dateText, timeText);
         }
     }

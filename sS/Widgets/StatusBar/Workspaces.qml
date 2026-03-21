@@ -60,7 +60,7 @@ ClippingRectangle {
                 required property QtObject modelData;
 
                 function inActiveWorkspace(): bool {
-                    return this.modelData?.name == workspaces.activeWorkspace?.name ? true : false;
+                    return this.modelData?.name === workspaces.activeWorkspace?.name ? true : false;
                 }
 
                 function getWorkspaceColor(): string {

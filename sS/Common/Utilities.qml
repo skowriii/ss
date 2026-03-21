@@ -43,14 +43,14 @@ Singleton {
     }
 
     function changeBatteryIcon(): string {
-        var charging = UPower.displayDevice.state == UPowerDeviceState.Charging ? "charging" : "discharging";
+        var charging = UPower.displayDevice.state === UPowerDeviceState.Charging ? "charging" : "discharging";
         var percentage = parseInt(UPower.displayDevice.percentage * 100)
 
-        if (UPower.displayDevice.state == UPowerDeviceState.FullyCharged)
+        if (UPower.displayDevice.state === UPowerDeviceState.FullyCharged)
             return "root:/icons/battery/discharging/battery_full.svg";
-        else if (UPower.displayDevice.state == UPowerDeviceState.Empty)
+        else if (UPower.displayDevice.state === UPowerDeviceState.Empty)
             return `root:/icons/battery/${charging}/battery_empty.svg`;
-        else if (UPower.displayDevice.state == UPowerDeviceState.Unknown)
+        else if (UPower.displayDevice.state === UPowerDeviceState.Unknown)
             return "root:/icons/battery/battery_unknown.svg";
 
         if (percentage <= 100 && percentage > 75)

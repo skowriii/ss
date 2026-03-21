@@ -24,7 +24,7 @@ ClippingRectangle {
     }
 
     function toggleActiveWorkspace(): void {
-        if (windowTitle.activeWorkspace?.toplevels.values.length == 0)
+        if (windowTitle.activeWorkspace?.toplevels.values.length === 0)
             windowTitle.hide();
         else
             windowTitle.show();

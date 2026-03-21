@@ -18,15 +18,15 @@ Scope {
     signal toggle();
 
     function move(direction: string, index: int, items: list<Item>): int {
-        if (direction == "left")
+        if (direction === "left")
             index = index > 0 ? index - 1 : 0;
-        else if (direction == "right")
+        else if (direction === "right")
             index = index < items.length - 1 ? index + 1 : items.length - 1;
         else
             throw `invalid direction "${direction}"`;
 
         for (const itemID in items) {
-            if (index == itemID)
+            if (index === itemID)
                 items[itemID].focusButton();
             else
                 items[itemID].unfocusButton();
@@ -37,7 +37,7 @@ Scope {
 
     function click(index: int, items: list<Item>): void {
         for (const itemID in items) {
-            if (index == itemID)
+            if (index === itemID)
                 items[itemID].clickButton();
         }
     }
@@ -94,7 +94,7 @@ Scope {
         contentItem {
             focus: true;
             Keys.onPressed: event => {
-                if (event.key == Qt.Key_Escape) {
+                if (event.key === Qt.Key_Escape) {
                     if (powerMenu.visible)
                         root.toggle();
                     else if (confirmationPopup.visible) {
@@ -102,19 +102,19 @@ Scope {
                         powerMenuRow.children[this.currentFocused].focusButton();
                     }
                 }
-                else if (event.key == Qt.Key_Left) {
+                else if (event.key === Qt.Key_Left) {
                     if (powerMenu.visible)
                         this.currentFocused = root.move("left", this.currentFocused, powerMenuRow.children);
                     else if (confirmationPopup.visible)
                         this.confirmationFocused = root.move("left", this.confirmationFocused, confirmationPopupRow.children);
                 }
-                else if (event.key == Qt.Key_Right) {
+                else if (event.key === Qt.Key_Right) {
                     if (powerMenu.visible)
                         this.currentFocused = root.move("right", this.currentFocused, powerMenuRow.children);
                     else if (confirmationPopup.visible)
                         this.confirmationFocused = root.move("right", this.confirmationFocused, confirmationPopupRow.children);
                 }
-                else if (event.key == Qt.Key_Return) {
+                else if (event.key === Qt.Key_Return) {
                     if (powerMenu.visible)
                         root.click(this.currentFocused, powerMenuRow.children);
                     else if (confirmationPopup.visible)
@@ -288,7 +288,7 @@ Scope {
 
                         required property Item modelData;
 
-                        active: this.modelData.processCommand == "" ? false : true;
+                        active: this.modelData.processCommand === "" ? false : true;
 
                         sourceComponent: BigButton {
                             id: powerButton;
