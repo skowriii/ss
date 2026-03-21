@@ -195,7 +195,7 @@ Scope {
 
                 iconSource: Utilities.changeVolumeIcon();
                 value: this.volume * 100.0;
-                text: Pipewire.defaultAudioSink?.audio.muted ? "" : `${parseInt(this.volume * 100)}%`;
+                text: `${parseInt(this.volume * 100)}%`;
 
                 slider {
                     onMoved: {
