@@ -18,7 +18,7 @@ SmallButton {
     }
 
     icon.source: getIcon();
-    icon.color: Config.foregroundColor;
+    icon.color: Config.colors.foreground;
 
     mouseArea {
         onClicked: {

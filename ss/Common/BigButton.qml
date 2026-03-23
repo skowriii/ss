@@ -6,8 +6,8 @@ import qs
 Button {
     id: bigButton;
 
-    property string backgroundColor: Config.secondaryBackgroundColor;
-    property string hoverBackgroundColor: Config.hoverSecondaryBackgroundColor;
+    property string backgroundColor: Config.colors.secondaryBackground;
+    property string hoverBackgroundColor: Config.colors.hoverSecondaryBackground;
 
     property alias mouseArea: bigButtonMouseArea;
 

@@ -38,7 +38,7 @@ ClippingRectangle {
     implicitWidth: timeText.implicitWidth;
     implicitHeight: timeText.implicitHeight;
     radius: Config.widgetBorderRadius;
-    color: Config.secondaryBackgroundColor;
+    color: Config.colors.secondaryBackground;
 
     ParallelAnimation {
         id: animateClock;
@@ -97,7 +97,7 @@ ClippingRectangle {
         objectName: "timeText";
         text: clock.time;
         font.pixelSize: Config.fontSize;
-        color: Config.foregroundColor;
+        color: Config.colors.foreground;
         verticalAlignment: Text.AlignVCenter;
         horizontalAlignment: Text.AlignHCenter;
         topPadding: Config.widgetTopBottomPadding;
@@ -115,7 +115,7 @@ ClippingRectangle {
         text: clock.extendedDate;
         elide: Text.ElideRight;
         font.pixelSize: Config.fontSize;
-        color: Config.foregroundColor;
+        color: Config.colors.foreground;
         verticalAlignment: Text.AlignVCenter;
         horizontalAlignment: Text.AlignHCenter;
         topPadding: Config.widgetTopBottomPadding;

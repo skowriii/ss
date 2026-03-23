@@ -3,17 +3,11 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import QtQuick
-import qs
+import qs.Common
 
 Singleton {
     // General Settings
-    readonly property string backgroundColor: Colors.backgroundColor;
-    readonly property string secondaryBackgroundColor: Colors.secondaryBackgroundColor;
-    readonly property string hoverSecondaryBackgroundColor: Colors.hoverSecondaryBackgroundColor;
-    readonly property string foregroundColor: Colors.foregroundColor;
-    readonly property string hoverForegroundColor: Colors.hoverForegroundColor;
-    readonly property string secondaryForegroundColor: Colors.secondaryForegroundColor;
-    readonly property string hoverSecondaryForegroundColor: Colors.hoverSecondaryForegroundColor;
+    readonly property QtObject colors: Colors.colors;
 
     readonly property int fontSize: 20;
     readonly property int hoverDelay: 1000; // in milliseconds

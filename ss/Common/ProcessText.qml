@@ -11,7 +11,7 @@ Text {
     property alias stdout: process.stdout;
     property alias running: process.running;
 
-    color: Config.foregroundColor;
+    color: Config.colors.foreground;
 
     Behavior on opacity {
         OpacityAnimator { duration: Config.animationDuration; }

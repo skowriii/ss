@@ -8,7 +8,7 @@ SmallButton {
     id: powerButton;
 
     icon.source: "root:/icons/powermenu/shutdown.svg";
-    icon.color: Config.foregroundColor;
+    icon.color: Config.colors.foreground;
 
     mouseArea {
         onClicked: {

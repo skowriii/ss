@@ -192,7 +192,7 @@ Scope {
             implicitWidth: root.monitorWidth / 3 >= root.minimumPowerMenuWidth ? root.monitorWidth / 3
                                                                                : root.minimumPowerMenuWidth;
             implicitHeight: 200;
-            color: Config.backgroundColor;
+            color: Config.colors.background;
             topLeftRadius: Utilities.checkStatusBarAtTop() ? 0 : Config.widgetBorderRadius;
             topRightRadius: Utilities.checkStatusBarAtTop() ? 0 : Config.widgetBorderRadius;
             bottomLeftRadius: Utilities.checkStatusBarAtBottom() ? 0 : Config.widgetBorderRadius;
@@ -240,7 +240,7 @@ Scope {
 
                 y: parent.height - 45;
                 font.pixelSize: Config.fontSize;
-                color: Config.foregroundColor;
+                color: Config.colors.foreground;
 
                 stdout: StdioCollector {
                     onStreamFinished: uptimeText.text = this.text;
@@ -267,11 +267,11 @@ Scope {
                         root.toggle();
                     }
 
-                    backgroundColor: Config.secondaryForegroundColor;
-                    hoverBackgroundColor: Config.hoverSecondaryForegroundColor;
+                    backgroundColor: Config.colors.secondaryForeground;
+                    hoverBackgroundColor: Config.colors.hoverSecondaryForeground;
 
                     icon.source: "root:/icons/decision/cancel.svg";
-                    icon.color: Config.foregroundColor;
+                    icon.color: Config.colors.foreground;
 
                     mouseArea {
                         onClicked: {
@@ -313,7 +313,7 @@ Scope {
 
                             icon.name: this.modelData.iconName;
                             icon.source: this.modelData.iconSource;
-                            icon.color: Config.foregroundColor;
+                            icon.color: Config.colors.foreground;
 
                             mouseArea {
                                 onClicked: {
@@ -345,7 +345,7 @@ Scope {
 
             anchors.fill: powerMenu;
 
-            color: Config.backgroundColor;
+            color: Config.colors.background;
             topLeftRadius: Utilities.checkStatusBarAtTop() ? 0 : Config.widgetBorderRadius;
             topRightRadius: Utilities.checkStatusBarAtTop() ? 0 : Config.widgetBorderRadius;
             bottomLeftRadius: Utilities.checkStatusBarAtBottom() ? 0 : Config.widgetBorderRadius;
@@ -377,7 +377,7 @@ Scope {
 
                 font.pixelSize: 36;
                 text: "Are you sure?";
-                color: Config.foregroundColor;
+                color: Config.colors.foreground;
             }
 
             Row {
@@ -407,7 +407,7 @@ Scope {
                     }
 
                     icon.source: "root:/icons/decision/accept.svg";
-                    icon.color: Config.foregroundColor;
+                    icon.color: Config.colors.foreground;
 
                     mouseArea {
                         onClicked: {
@@ -432,7 +432,7 @@ Scope {
                     }
 
                     icon.source: "root:/icons/decision/cancel.svg";
-                    icon.color: Config.foregroundColor;
+                    icon.color: Config.colors.foreground;
 
                     mouseArea {
                         onClicked: {

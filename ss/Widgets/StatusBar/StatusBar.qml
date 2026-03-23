@@ -25,7 +25,7 @@ Variants {
 
         screen: this.modelData;
         implicitHeight: Config.statusBarHeight;
-        color: Config.backgroundColor;
+        color: Config.colors.background;
         mask: Region {
             intersection: systemTrayButton.systemTray.open ? Intersection.Combine : Intersection.Xor;
             x: systemTrayButton.systemTray.open ? systemTrayButton.x : 0;

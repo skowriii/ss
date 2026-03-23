@@ -92,7 +92,7 @@ Scope {
             implicitHeight: (this.topMargin * 4) + brightnessSlider.height + volumeSlider.height + powerButton.height;
             y: Utilities.checkStatusBarAtTop() ? -this.implicitHeight - Config.statusBarHeight
                                                : Hyprland.focusedMonitor.height;
-            color: Config.backgroundColor;
+            color: Config.colors.background;
             radius: Config.widgetBorderRadius;
 
             Behavior on y {

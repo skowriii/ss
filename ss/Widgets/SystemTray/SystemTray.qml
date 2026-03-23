@@ -23,7 +23,7 @@ ClippingRectangle {
     implicitHeight: this.smallButtonHeight;
     topLeftRadius: Config.widgetBorderRadius;
     bottomLeftRadius: Config.widgetBorderRadius;
-    color: Config.hoverSecondaryBackgroundColor;
+    color: Config.colors.hoverSecondaryBackground;
     visible: false;
 
     Behavior on implicitWidth {

@@ -88,7 +88,10 @@ Scope {
             Rectangle {
                 anchors.fill: parent;
                 radius: Config.widgetBorderRadius;
-                color: Qt.rgba(0.133, 0.133, 0.192, 0.5);
+                color: Qt.rgba(Config.colors.background.r,
+                               Config.colors.background.g,
+                               Config.colors.background.b,
+                               0.5);
                 opacity: volumeOSDScope.opacity;
 
                 Behavior on opacity {
@@ -116,7 +119,7 @@ Scope {
 
                     font.pixelSize: 36;
                     text: volumeOSDScope.mutedText || `${parseInt(Pipewire.defaultAudioSink?.audio.volume * 100)}%`;
-                    color: Config.foregroundColor;
+                    color: Config.colors.foreground;
                 }
             }
         }

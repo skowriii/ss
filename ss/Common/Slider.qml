@@ -32,7 +32,7 @@ ClippingRectangle {
                  + (this.padding * 2);
     implicitHeight: Config.fontSize * 2;
     radius: Config.widgetBorderRadius;
-    color: Config.secondaryBackgroundColor;
+    color: Config.colors.secondaryBackground;
 
     Behavior on implicitWidth {
         NumberAnimation { duration: Config.animationDuration; }
@@ -58,7 +58,7 @@ ClippingRectangle {
 
         source: sliderIcon;
         colorization: 1.0;
-        colorizationColor: Config.foregroundColor;
+        colorizationColor: Config.colors.foreground;
     }
 
     Slider {
@@ -82,7 +82,7 @@ ClippingRectangle {
             implicitWidth: _slider.width;
             height: 10;
             radius: Config.widgetBorderRadius;
-            color: Config.hoverSecondaryBackgroundColor;
+            color: Config.colors.hoverSecondaryBackground;
 
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter;
@@ -90,7 +90,7 @@ ClippingRectangle {
                 width: _slider.visualPosition * parent.width;
                 height: parent.width;
                 radius: Config.widgetBorderRadius;
-                color: Config.secondaryForegroundColor;
+                color: Config.colors.secondaryForeground;
             }
         }
         handle: Rectangle {
@@ -98,7 +98,7 @@ ClippingRectangle {
             implicitWidth: Config.fontSize;
             implicitHeight: Config.fontSize;
             radius: Config.widgetBorderRadius;
-            color: _slider.pressed ? Config.hoverForegroundColor : Config.foregroundColor;
+            color: _slider.pressed ? Config.colors.hoverForeground: Config.colors.foreground;
 
             Behavior on color {
                 ColorAnimation { duration: Config.animationDuration; }
@@ -117,7 +117,7 @@ ClippingRectangle {
 
         text: sliderRoot.text;
         font.pixelSize: Config.fontSize;
-        color: Config.foregroundColor;
+        color: Config.colors.foreground;
         visible: sliderRoot.hasText();
     }
 }

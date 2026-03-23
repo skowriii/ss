@@ -34,7 +34,7 @@ ClippingRectangle {
 
     implicitHeight: windowTitleText.implicitHeight;
     implicitWidth: Config.windowTitleMaxWidth > 0 ? Config.windowTitleMaxWidth : Hyprland.focusedMonitor?.width / 3;
-    color: Config.secondaryBackgroundColor;
+    color: Config.colors.secondaryBackground;
     radius: Config.widgetBorderRadius;
 
     Behavior on implicitHeight {
@@ -69,7 +69,7 @@ ClippingRectangle {
 
         text: windowTitle.activeWindow?.activated ? windowTitle.activeWindow?.title : "";
         font.pixelSize: Config.fontSize;
-        color: Config.foregroundColor;
+        color: Config.colors.foreground;
         elide: Text.ElideRight;
         verticalAlignment: Text.AlignVCenter;
         horizontalAlignment: Text.AlignHCenter;

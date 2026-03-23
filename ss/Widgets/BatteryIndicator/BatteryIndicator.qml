@@ -14,7 +14,7 @@ ClippingRectangle {
                  + batteryPercentage.implicitWidth
                  + (Config.widgetLeftRightPadding * 2);
     implicitHeight: batteryPercentage.implicitHeight;
-    color: Config.secondaryBackgroundColor;
+    color: Config.colors.secondaryBackground;
     radius: Config.widgetBorderRadius;
 
     Behavior on implicitWidth {
@@ -39,7 +39,7 @@ ClippingRectangle {
 
         source: batteryIcon;
         colorization: 1.0;
-        colorizationColor: Config.foregroundColor;
+        colorizationColor: Config.colors.foreground;
     }
 
     Text {
@@ -49,7 +49,7 @@ ClippingRectangle {
 
         font.pixelSize: Config.fontSize;
         text: `${parseInt(UPower.displayDevice.percentage * 100)}%`;
-        color: Config.foregroundColor;
+        color: Config.colors.foreground;
         topPadding: Config.widgetTopBottomPadding;
         bottomPadding: Config.widgetTopBottomPadding;
         leftPadding: Config.widgetLeftRightPadding;

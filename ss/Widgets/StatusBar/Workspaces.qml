@@ -12,9 +12,9 @@ ClippingRectangle {
     function clickText(): void {
         for (const workspaceID in workspacesRow.children) {
             if (workspacesRow.children[workspaceID].modelData?.name != this.activeWorkspace?.name)
-                workspacesRow.children[workspaceID].color = Config.foregroundColor;
+                workspacesRow.children[workspaceID].color = Config.colors.foreground;
             else
-                workspacesRow.children[workspaceID].color = Config.secondaryForegroundColor;
+                workspacesRow.children[workspaceID].color = Config.colors.secondaryForeground;
         }
     }
 
@@ -22,7 +22,7 @@ ClippingRectangle {
 
     implicitWidth: workspacesRow.implicitWidth;
     implicitHeight: workspacesRow.implicitHeight;
-    color: Config.secondaryBackgroundColor;
+    color: Config.colors.secondaryBackground;
     radius: Config.widgetBorderRadius;
     x: Config.statusBarSpaceFromEdge;
 
@@ -65,21 +65,21 @@ ClippingRectangle {
 
                 function getWorkspaceColor(): string {
                     if (this.inActiveWorkspace())
-                        return Config.secondaryForegroundColor;
+                        return Config.colors.secondaryForeground;
                     else
-                        return Config.foregroundColor;
+                        return Config.colors.foreground;
                 }
 
                 function focusText(): void {
                     if (!this.inActiveWorkspace())
-                        this.color = Config.hoverForegroundColor;
+                        this.color = Config.colors.hoverForeground;
                 }
 
                 function unfocusText(): void {
                     if (!this.inActiveWorkspace())
-                        this.color = Config.foregroundColor;
+                        this.color = Config.colors.foreground;
                     else
-                        this.color = Config.secondaryForegroundColor;
+                        this.color = Config.colors.secondaryForeground;
                 }
 
                 parent: workspacesRow;
