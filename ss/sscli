@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-sS_log()
+ss_log()
 {
     declare -i number_of_instances=$(qs list --all | awk 'NR % 7 == 1 { count++ } END { print count }')
 
@@ -10,7 +10,7 @@ sS_log()
         local instance_ID=$(qs list --all | awk "NR == 1 + $instance_stride { print \$2 }" | sed 's/://')
         local instance_filepath=$(qs list --all | awk "NR == 4 + $instance_stride { print \$3 }")
 
-        if [[ $instance_filepath =~ "sS" ]]; then
+        if [[ $instance_filepath =~ "ss" ]]; then
             qs log -f -i $instance_ID
         fi
     done
@@ -18,20 +18,20 @@ sS_log()
     exit 0
 }
 
-sS_start()
+ss_start()
 {
     case $1 in
         no-duplicate|nd)
-            qs -c sS -n
+            qs -c ss -n
             ;;
         daemonized|d)
-            qs -c sS -d
+            qs -c ss -d
             ;;
         no-duplicate-daemonized|ndd)
-            qs -c sS -n -d
+            qs -c ss -n -d
             ;;
         "")
-            qs -c sS
+            qs -c ss
             ;;
         *)
             echo "unknown argument \"$1\"!"
@@ -40,33 +40,33 @@ sS_start()
     esac
 }
 
-sS_help()
+ss_help()
 {
-    echo "sscli - wrapper over quickshell CLI for easier interaction with sS"
+    echo "sscli - wrapper over quickshell CLI for easier interaction with ss"
     echo "Usage: sscli <-l | -s | -h>"
     echo
     echo "Options:"
     echo "    -h, --help                   Show this message and exit"
-    echo "    -s, --start [Mode]           Start sS in an optional mode"
-    echo "    -l, --log                    Show sS log from quickshell"
+    echo "    -s, --start [Mode]           Start ss in an optional mode"
+    echo "    -l, --log                    Show ss log from quickshell"
     echo
     echo "Modes:"
-    echo "    nd,  no-duplicate            Exit immediately if another instance of sS is running"
-    echo "    d,   daemonized              Detach sS instance from the terminal"
-    echo "    ndd, no-duplicate-daemonized Start sS in both \"no-duplicate\" and \"daemonized\" modes"
+    echo "    nd,  no-duplicate            Exit immediately if another instance of ss is running"
+    echo "    d,   daemonized              Detach ss instance from the terminal"
+    echo "    ndd, no-duplicate-daemonized Start ss in both \"no-duplicate\" and \"daemonized\" modes"
 
     exit 0
 }
 
 case $1 in
     -h|--help)
-        sS_help
+        ss_help
         ;;
     -s|--start)
-        sS_start $2
+        ss_start $2
         ;;
     -l|--log)
-        sS_log
+        ss_log
         ;;
     *)
         echo "unknown option \"$1\"!"

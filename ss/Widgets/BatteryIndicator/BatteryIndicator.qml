@@ -46,6 +46,7 @@ ClippingRectangle {
         id: batteryPercentage;
 
         anchors.right: parent.right;
+
         font.pixelSize: Config.fontSize;
         text: `${parseInt(UPower.displayDevice.percentage * 100)}%`;
         color: Config.foregroundColor;
@@ -53,5 +54,23 @@ ClippingRectangle {
         bottomPadding: Config.widgetTopBottomPadding;
         leftPadding: Config.widgetLeftRightPadding;
         rightPadding: Config.widgetLeftRightPadding;
+    }
+
+    PanelWindow {
+        id: detailedView;
+
+        anchors {
+            top: true;
+            left: true;
+            right: true;
+            bottom: true;
+        }
+        margins {
+            top: Utilities.checkStatusBarAtTop() ? Config.statusBarHeight : 0;
+            bottom: Utilities.checkStatusBarAtBottom() ? Config.statusBarHeight : 0;
+        }
+
+        color: "transparent";
+        visible: false;
     }
 }
