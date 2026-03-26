@@ -16,6 +16,24 @@ Singleton {
             || mouseArea.mouseY < item.y;
     }
 
+    function getLongestText(textObjects: list<Text>): Text {
+        let longestObject = null;
+        let longestLength = 0;
+
+        let currentLength = 0;
+
+        for (const textObject of textObjects) {
+            currentLength = textObject.text.length;
+
+            if (currentLength > longestLength) {
+                longestObject = textObject;
+                longestLength = currentLength;
+            }
+        }
+
+        return longestObject;
+    }
+
     function checkStatusBarAtTop(): bool {
         return Config.statusBarPosition === "top" || Config.statusBarPosition === "" ? true : false;
     }
