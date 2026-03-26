@@ -77,9 +77,9 @@ case $1 in
         ss_help
         ;;
     -s|--start)
-        ss_start $2
-
         echo $2 > $ss_start_mode_file
+
+        ss_start $2
         ;;
     -l|--log)
         ss_get_instance
