@@ -64,6 +64,7 @@ Scope {
             top: Utilities.checkStatusBarAtTop() ? Config.statusBarHeight : 0;
             bottom: Utilities.checkStatusBarAtBottom() ? Config.statusBarHeight : 0;
         }
+
         color: "transparent";
         exclusionMode: ExclusionMode.Ignore;
         WlrLayershell.layer: WlrLayer.Overlay;

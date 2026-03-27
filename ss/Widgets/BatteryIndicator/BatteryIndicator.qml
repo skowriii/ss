@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Services.UPower
 import Quickshell.Widgets
 import QtQuick
@@ -28,6 +29,41 @@ ClippingRectangle {
             return `root:/icons/battery/${charging}/battery_half.svg`;
         else if (percentage <= 25 && percentage > 0)
             return `root:/icons/battery/${charging}/battery_quarter.svg`;
+    }
+
+    function humanizeState(): string {
+        switch (UPower.displayDevice.state) {
+            case UPowerDeviceState.Charging: // 1
+                return "Charging";
+            case UPowerDeviceState.Discharging: // 2
+                return "Discharging";
+            case UPowerDeviceState.Empty: // 3
+                return "Empty";
+            case UPowerDeviceState.FullyCharged: // 4
+                return "Fully Charged";
+            case UPowerDeviceState.PendingCharge: // 5
+                return "Pending Charge";
+            case UPowerDeviceState.PendingDischarge: // 6
+                return "Pending Discharge";
+            default: // 0
+                return "Unknown";
+        }
+    }
+
+    function timeToFullOrEmpty(): string {
+        if (UPower.displayDevice.state === UPowerDeviceState.Charging) {
+            const hours = ` ${parseInt(UPower.displayDevice.timeToFull / 3600.0)}h`;
+            const minutes = ` ${parseInt(UPower.displayDevice.timeToFull / 60.0)}m`;
+
+            return `Time To Full:${UPower.displayDevice.timeToFull >= 3600.0 ? hours : ""}${minutes}`;
+        } else if (UPower.displayDevice.state === UPowerDeviceState.Discharging) {
+            const hours = ` ${parseInt(UPower.displayDevice.timeToEmpty / 3600.0)}h`;
+            const minutes = ` ${parseInt(UPower.displayDevice.timeToEmpty / 60.0)}m`;
+
+            return `Time To Empty:${UPower.displayDevice.timeToEmpty >= 3600.0 ? hours : ""}${minutes}`;
+        }
+
+        return "";
     }
 
     implicitWidth: batteryIcon.implicitWidth
@@ -77,8 +113,40 @@ ClippingRectangle {
         rightPadding: Config.widgetLeftRightPadding;
     }
 
+    MouseArea {
+        id: batteryIndicatorMouseArea;
+
+        anchors.fill: parent;
+
+        hoverEnabled: true;
+        acceptedButtons: Qt.NoButton;
+
+        onEntered: {
+            detailedView.visible = true;
+
+            detailedViewShowTimer.start();
+        }
+        onExited: {
+            detailedViewHideAnimation.start();
+        }
+    }
+
+    Timer {
+        id: detailedViewShowTimer;
+
+        interval: Config.hoverDelay;
+
+        onTriggered: {
+            if (batteryIndicatorMouseArea.containsMouse) {
+                detailedViewShowAnimation.start();
+            }
+        }
+    }
+
     PanelWindow {
         id: detailedView;
+
+        readonly property real batteryIndicatorCenter: batteryIndicator.x + (batteryIndicator.implicitWidth / 2);
 
         anchors {
             top: true;
@@ -86,12 +154,112 @@ ClippingRectangle {
             right: true;
             bottom: true;
         }
-        margins {
-            top: Utilities.checkStatusBarAtTop() ? Config.statusBarHeight : 0;
-            bottom: Utilities.checkStatusBarAtBottom() ? Config.statusBarHeight : 0;
-        }
 
         color: "transparent";
         visible: false;
+
+        RectangularShadow {
+            anchors.fill: detailedViewRectangle;
+            radius: Config.widgetBorderRadius;
+            blur: 30;
+            spread: 10;
+            color: Qt.darker(detailedViewRectangle.color, 2);
+        }
+
+        Rectangle {
+            id: detailedViewRectangle;
+
+            y: Utilities.checkStatusBarAtTop() ? -detailedViewRectangle.height - 50
+                                               : Hyprland.focusedMonitor?.height + detailedViewRectangle.height
+            x: detailedView.batteryIndicatorCenter - (this.implicitWidth / 2) > Hyprland.focusedMonitor?.width
+             ? detailedView.batteryIndicatorCenter - (this.implicitWidth / 2)
+             : Hyprland.focusedMonitor?.width - this.implicitWidth - Config.widgetLeftRightPadding;
+            implicitWidth: Utilities.getLongestText([
+                                detailedViewHealthPercentageText,
+                                detailedViewStateText,
+                                detailedViewTimeToFullOrEmpty,
+                            ]).contentWidth
+                         + (Config.widgetLeftRightPadding * 2);
+            implicitHeight: detailedViewHealthPercentageText.contentHeight
+                          + detailedViewStateText.contentHeight
+                          + detailedViewTimeToFullOrEmpty.contentHeight
+                          + (Config.widgetTopBottomPadding * 6);
+            radius: Config.widgetBorderRadius;
+            color: Config.colors.background;
+            visible: true;
+
+            PropertyAnimation {
+                id: detailedViewShowAnimation;
+
+                target: detailedViewRectangle;
+                property: "y";
+                to: Utilities.checkStatusBarAtTop() ? 10
+                                                    : Hyprland.focusedMonitor?.height
+                                                    - Config.statusBarHeight
+                                                    - detailedViewRectangle.implicitHeight
+                                                    - 10;
+                duration: Config.animationDuration;
+                easing.type: Config.animationEasingType;
+            }
+
+            PropertyAnimation {
+                id: detailedViewHideAnimation;
+
+                target: detailedViewRectangle;
+                property: "y";
+                to: Utilities.checkStatusBarAtTop() ? -detailedViewRectangle.height - 50
+                                                    : Hyprland.focusedMonitor?.height + detailedViewRectangle.height;
+                duration: Config.animationDuration;
+                easing.type: Config.animationEasingType;
+
+                onFinished: {
+                    detailedView.visible = false;
+                }
+            }
+
+            Text {
+                id: detailedViewHealthPercentageText
+
+                anchors.top: parent.top;
+
+                visible: UPower.displayDevice.healthSupported;
+                text: `Health: ${UPower.displayDevice.healthPercentage}%`;
+                font.pixelSize: Config.fontSize;
+                color: Config.colors.foreground;
+                topPadding: Config.widgetTopBottomPadding;
+                leftPadding: Config.widgetLeftRightPadding;
+                bottomPadding: Config.widgetTopBottomPadding;
+                rightPadding: Config.widgetLeftRightPadding;
+            }
+
+            Text {
+                id: detailedViewStateText;
+
+                anchors.top: detailedViewHealthPercentageText.visible === true ? detailedViewHealthPercentageText.bottom
+                                                                               : parent.top;
+
+                text: `State: ${batteryIndicator.humanizeState()}`;
+                font.pixelSize: Config.fontSize;
+                color: Config.colors.foreground;
+                topPadding: Config.widgetTopBottomPadding;
+                leftPadding: Config.widgetLeftRightPadding;
+                bottomPadding: Config.widgetTopBottomPadding;
+                rightPadding: Config.widgetLeftRightPadding;
+            }
+
+            Text {
+                id: detailedViewTimeToFullOrEmpty;
+
+                anchors.top: detailedViewStateText.bottom;
+
+                text: batteryIndicator.timeToFullOrEmpty();
+                font.pixelSize: Config.fontSize;
+                color: Config.colors.foreground;
+                topPadding: Config.widgetTopBottomPadding;
+                leftPadding: Config.widgetLeftRightPadding;
+                bottomPadding: Config.widgetTopBottomPadding;
+                rightPadding: Config.widgetLeftRightPadding;
+            }
+        }
     }
 }
