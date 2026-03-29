@@ -21,12 +21,11 @@ Scope {
                 settingsPersistentProperties.open = false;
             }
 
-            ClippingWrapperRectangle {
+            ClippingRectangle {
                 implicitWidth: parent.width / 4;
                 implicitHeight: parent.height;
 
-                ClippingRectangle {
-                    color: Config.colors.general.secondaryBackground;
+                color: Config.colors.general.secondaryBackground;
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter;
