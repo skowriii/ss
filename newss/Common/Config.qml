@@ -1,0 +1,61 @@
+pragma Singleton
+pragma ComponentBehavior: Bound;
+
+import Quickshell
+import Quickshell.Io
+import QtQuick
+import qs.Common
+
+Singleton {
+    property alias options: configJsonAdapter;
+    property alias colors: colorsJsonAdapter;
+
+    FileView {
+        id: configFileView;
+
+        path: FilePath.shellConfig;
+        watchChanges: true;
+
+        onFileChanged: this.reload();
+        onAdapterUpdated: this.writeAdapter();
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound) {
+                this.writeAdapter();
+            }
+        }
+
+        JsonAdapter {
+            id: configJsonAdapter;
+
+            property JsonObject statusBar: JsonObject {
+                property string position: "top"; // "top" | "bottom"
+                property int height: 50;
+            }
+        }
+    }
+
+    FileView {
+        id: colorsFileView;
+
+        path: FilePath.shellColorsConfig;
+        watchChanges: true;
+
+        onFileChanged: this.writeAdapter();
+        onAdapterUpdated: this.writeAdapter();
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound) {
+                this.writeAdapter();
+            }
+        }
+
+        JsonAdapter {
+            id: colorsJsonAdapter;
+
+            property JsonObject general: JsonObject {
+                property color background: "#111111";
+                property color secondaryBackground: "#222222";
+                property color foreground: "#eeeeee";
+            }
+        }
+    }
+}
