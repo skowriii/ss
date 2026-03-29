@@ -28,9 +28,13 @@ Scope {
                 ClippingRectangle {
                     color: Config.colors.general.secondaryBackground;
 
-                    Text {
-                        text: "Settings";
-                    }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter;
+
+                    text: "Settings";
+                    font.pixelSize: Config.options.general.font.hugeSize;
+                    color: Config.colors.general.foreground;
+                    topPadding: 10;
                 }
             }
         }
