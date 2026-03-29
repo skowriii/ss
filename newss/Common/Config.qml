@@ -27,6 +27,15 @@ Singleton {
         JsonAdapter {
             id: configJsonAdapter;
 
+            property JsonObject general: JsonObject {
+                property JsonObject font: JsonObject {
+                    property int hugeSize: 32;
+                    property int bigSize: 24;
+                    property int normalSize: 16;
+                    property int smallSize: 12;
+                }
+            }
+
             property JsonObject statusBar: JsonObject {
                 property string position: "top"; // "top" | "bottom"
                 property int height: 50;
