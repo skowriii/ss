@@ -26,15 +26,6 @@ Variants {
         screen: this.modelData;
         implicitHeight: Config.statusBarHeight;
         color: Config.colors.background;
-        mask: Region {
-            intersection: systemTrayButton.systemTray.open ? Intersection.Combine : Intersection.Xor;
-            x: systemTrayButton.systemTray.open ? systemTrayButton.x : 0;
-            y: systemTrayButton.systemTray.open ? systemTrayButton.y : 0;
-            width: systemTrayButton.systemTray.open ? systemTrayButton.width : 0;
-            height: systemTrayButton.systemTray.open ? systemTrayButton.width : 0;
-
-            Region { item: systemTrayButton.systemTray; }
-        }
 
         PanelWindow {
             id: statusBarOverlay;
