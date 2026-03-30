@@ -37,6 +37,13 @@ Singleton {
                 }
             }
 
+            property JsonObject appearance: JsonObject {
+                property real cornerRadius: 10;
+                property JsonObject animations: JsonObject {
+                    property int duration: 150;
+                }
+            }
+
             property JsonObject statusBar: JsonObject {
                 property string position: "top"; // "top" | "bottom"
                 property int height: 50;
