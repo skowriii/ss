@@ -29,6 +29,7 @@ Singleton {
 
             property JsonObject general: JsonObject {
                 property JsonObject font: JsonObject {
+                    property string family: "JetBrains Mono Nerd Font Propo";
                     property int hugeSize: 32;
                     property int bigSize: 24;
                     property int normalSize: 16;
