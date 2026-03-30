@@ -73,6 +73,12 @@ Singleton {
                 property color secondaryBackground: "#222222";
                 property color foreground: "#eeeeee";
             }
+
+            property JsonObject button: JsonObject {
+                property color background: "#151515";
+                property color selected: "#333333";
+                property color hovered: "#050505";
+            }
         }
     }
 }
