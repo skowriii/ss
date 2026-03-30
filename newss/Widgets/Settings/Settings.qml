@@ -35,7 +35,8 @@ Scope {
 
                     text: "Settings";
                     color: Config.colors.general.foreground;
-                    topPadding: 10;
+                    topPadding: 50;
+                }
                 }
             }
         }
