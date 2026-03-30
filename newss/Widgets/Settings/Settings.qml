@@ -14,7 +14,6 @@ Scope {
             title: "ss Settings";
             minimumSize: Qt.size(1280, 720);
             maximumSize: this.minimumSize;
-
             color: Config.colors.general.background;
 
             onClosed: {
@@ -24,14 +23,17 @@ Scope {
             ClippingRectangle {
                 implicitWidth: parent.width / 4;
                 implicitHeight: parent.height;
-
                 color: Config.colors.general.secondaryBackground;
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter;
 
+                    font {
+                        family: Config.options.general.font.family;
+                        pixelSize: Config.options.general.font.hugeSize;
+                    }
+
                     text: "Settings";
-                    font.pixelSize: Config.options.general.font.hugeSize;
                     color: Config.colors.general.foreground;
                     topPadding: 10;
                 }
