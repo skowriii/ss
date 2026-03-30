@@ -1,10 +1,13 @@
 import Quickshell
 import Quickshell.Hyprland
-import Quickshell.Wayland
 import Quickshell.Widgets
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Layouts
 import qs.Common
+import qs.Widgets.Settings.Sections.General
+import qs.Widgets.Settings.Sections.Appearance
+import qs.Widgets.Settings.Sections.Colors
+import qs.Widgets.Settings.Sections.StatusBar
 
 Scope {
     LazyLoader {
@@ -37,6 +40,17 @@ Scope {
                     color: Config.colors.general.foreground;
                     topPadding: 50;
                 }
+
+                ColumnLayout {
+                    anchors {
+                        horizontalCenter: parent.horizontalCenter;
+                        verticalCenter: parent.verticalCenter;
+                    }
+
+                    GeneralSectionButton {}
+                    AppearanceSectionButton {}
+                    ColorsSectionButton {}
+                    StatusBarSectionButton {}
                 }
             }
         }
