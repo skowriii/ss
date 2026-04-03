@@ -2,67 +2,58 @@ import Quickshell.Widgets
 import QtQuick
 import qs.Common
 
-Item {
+ClippingRectangle {
     id: sectionButtonRoot;
 
     required property string sectionName;
 
     property bool selected: false;
 
-    implicitWidth: sectionButtonBody.implicitWidth;
-    implicitHeight: sectionButtonBody.implicitHeight;
 
-    ClippingRectangle {
-        id: sectionButtonBody;
+    implicitWidth: 250;
+    implicitHeight: 50;
+    color: Config.colors.button.background;
+    radius: Config.options.appearance.cornerRadius;
 
-        width: parent.width;
-        height: parent.height;
-        implicitWidth: 250;
-        implicitHeight: 50;
-        color: Config.colors.button.background;
-        radius: Config.options.appearance.cornerRadius;
+    Behavior on color {
+        ColorAnimation {
+            duration: Config.options.appearance.animations.duration;
+        }
+    }
 
-        Behavior on color {
-            ColorAnimation {
-                duration: Config.options.appearance.animations.duration;
-            }
+    Text {
+        anchors {
+            horizontalCenter: parent.horizontalCenter;
+            verticalCenter: parent.verticalCenter;
         }
 
-        Text {
-            anchors {
-                horizontalCenter: parent.horizontalCenter;
-                verticalCenter: parent.verticalCenter;
-            }
-
-            font {
-                family: Config.options.general.font.family;
-                pixelSize: Config.options.general.font.bigSize;
-            }
-
-            text: sectionButtonRoot.sectionName;
-            color: Config.colors.general.foreground;
+        font {
+            family: Config.options.general.font.family;
+            pixelSize: Config.options.general.font.bigSize;
         }
 
-        MouseArea {
-            anchors.fill: parent;
+        text: sectionButtonRoot.sectionName;
+        color: Config.colors.general.foreground;
+    }
 
-            acceptedButtons: Qt.LeftButton;
-            cursorShape: Qt.PointingHandCursor;
-            hoverEnabled: true;
+    MouseArea {
+        anchors.fill: parent;
 
-            onClicked: {
+        acceptedButtons: Qt.LeftButton;
+        cursorShape: Qt.PointingHandCursor;
+        hoverEnabled: true;
                 sectionButtonBody.color = Config.colors.button.selected;
 
                 sectionButtonRoot.selected = true;
-            }
-            onEntered: {
-                if (sectionButtonRoot.selected === false)
-                    sectionButtonBody.color = Config.colors.button.hovered;
-            }
-            onExited: {
-                if (sectionButtonRoot.selected === false)
-                    sectionButtonBody.color = Config.colors.button.background;
-            }
+        onClicked: {
+        }
+        onEntered: {
+            if (sectionButtonRoot.selected === false)
+                sectionButtonRoot.color = Config.colors.button.hovered;
+        }
+        onExited: {
+            if (sectionButtonRoot.selected === false)
+                sectionButtonRoot.color = Config.colors.button.background;
         }
     }
 }
