@@ -59,8 +59,9 @@ Scope {
 
                 ColumnLayout {
                     anchors {
+                        top: settingsUnderbar.bottom;
+                        topMargin: 25;
                         horizontalCenter: parent.horizontalCenter;
-                        verticalCenter: parent.verticalCenter;
                     }
 
                     children: sectionManager.sectionButtons;
