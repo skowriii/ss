@@ -29,6 +29,8 @@ Scope {
                 color: Config.colors.general.secondaryBackground;
 
                 Text {
+                    id: settingsTitle;
+
                     anchors.horizontalCenter: parent.horizontalCenter;
 
                     font {
@@ -38,7 +40,21 @@ Scope {
 
                     text: "Settings";
                     color: Config.colors.general.foreground;
-                    topPadding: 50;
+                    topPadding: 25;
+                }
+
+                Rectangle {
+                    id: settingsUnderbar;
+
+                    anchors {
+                        top: settingsTitle.bottom;
+                        topMargin: 25;
+                    }
+
+                    implicitWidth: parent.width;
+                    implicitHeight: 10;
+
+                    color: Qt.darker(Config.colors.general.secondaryBackground, 1.25);
                 }
 
                 ColumnLayout {
