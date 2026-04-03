@@ -4,6 +4,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
+import qs.Widgets.Settings
 import qs.Widgets.Settings.Sections.General
 import qs.Widgets.Settings.Sections.Appearance
 import qs.Widgets.Settings.Sections.Colors
@@ -47,10 +48,14 @@ Scope {
                         verticalCenter: parent.verticalCenter;
                     }
 
-                    GeneralSectionButton {}
-                    AppearanceSectionButton {}
-                    ColorsSectionButton {}
-                    StatusBarSectionButton {}
+                    SectionManager {
+                        id: sectionManager;
+
+                        GeneralSectionButton {}
+                        AppearanceSectionButton {}
+                        ColorsSectionButton {}
+                        StatusBarSectionButton {}
+                    }
                 }
             }
         }
