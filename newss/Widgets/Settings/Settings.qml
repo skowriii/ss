@@ -47,6 +47,8 @@ Scope {
                         verticalCenter: parent.verticalCenter;
                     }
 
+                    children: sectionManager.sectionButtons;
+
                     SectionManager {
                         id: sectionManager;
 
