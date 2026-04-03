@@ -18,7 +18,6 @@ Scope {
             title: "ss Settings";
             minimumSize: Qt.size(1280, 720);
             maximumSize: this.minimumSize;
-            color: Config.colors.general.background;
 
             onClosed: {
                 settingsPersistentProperties.open = false;
