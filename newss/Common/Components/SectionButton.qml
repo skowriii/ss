@@ -9,6 +9,7 @@ ClippingRectangle {
 
     property bool selected: false;
 
+    signal sectionSelected(sectionName: string);
 
     implicitWidth: 250;
     implicitHeight: 50;
@@ -42,10 +43,9 @@ ClippingRectangle {
         acceptedButtons: Qt.LeftButton;
         cursorShape: Qt.PointingHandCursor;
         hoverEnabled: true;
-                sectionButtonBody.color = Config.colors.button.selected;
 
-                sectionButtonRoot.selected = true;
         onClicked: {
+            sectionButtonRoot.sectionSelected(sectionButtonRoot.sectionName);
         }
         onEntered: {
             if (sectionButtonRoot.selected === false)
