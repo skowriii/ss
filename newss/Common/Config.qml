@@ -76,7 +76,7 @@ Singleton {
 
             property JsonObject button: JsonObject {
                 property color background: "#151515";
-                property color selected: "#333333";
+                property color selected: "#2a2a2a";
                 property color hovered: "#050505";
             }
         }
