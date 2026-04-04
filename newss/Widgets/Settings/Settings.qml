@@ -47,10 +47,7 @@ Scope {
                 HorizontalRule {
                     id: settingsUnderbar;
 
-                    anchors {
-                        top: settingsTitle.bottom;
-                        topMargin: 25;
-                    }
+                    lastItem: settingsTitle;
                 }
 
                 ColumnLayout {
