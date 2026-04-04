@@ -4,6 +4,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
+import qs.Common.Components
 import qs.Widgets.Settings
 import qs.Widgets.Settings.Sections.General
 import qs.Widgets.Settings.Sections.Appearance
@@ -43,18 +44,13 @@ Scope {
                     topPadding: 25;
                 }
 
-                Rectangle {
+                HorizontalRule {
                     id: settingsUnderbar;
 
                     anchors {
                         top: settingsTitle.bottom;
                         topMargin: 25;
                     }
-
-                    implicitWidth: parent.width;
-                    implicitHeight: 10;
-
-                    color: Qt.darker(Config.colors.general.secondaryBackground, 1.25);
                 }
 
                 ColumnLayout {
