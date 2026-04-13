@@ -82,6 +82,11 @@ Singleton {
                 property color selected: "#191919";
                 property color hovered: "#101010";
             }
+
+            property JsonObject dropdown: JsonObject {
+                property color active: "#2a2a2a";
+                property color inactive: "#202020";
+            }
         }
     }
 }
