@@ -2,11 +2,15 @@ import QtQuick
 import qs.Common
 
 Rectangle {
-    required property Item lastItem;
+    readonly property int margin: 25;
+
+    property Item lastItem;
+
+    property bool rounded: false;
 
     anchors {
-        top: lastItem.bottom;
-        topMargin: 25;
+        top: lastItem?.bottom;
+        topMargin: lastItem ? this.margin : 0;
     }
 
     implicitWidth: parent.width;
