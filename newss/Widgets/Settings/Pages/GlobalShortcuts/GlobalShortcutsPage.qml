@@ -3,10 +3,7 @@ import qs.Common
 import qs.Common.Components.Settings
 
 SettingsPage {
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
+    SettingsSubsection {
         SettingsDropdown {
             title: "Open Settings";
             values: ["enabled", "disabled"];

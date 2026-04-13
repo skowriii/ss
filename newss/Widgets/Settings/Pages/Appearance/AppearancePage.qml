@@ -3,10 +3,7 @@ import qs.Common
 import qs.Common.Components.Settings
 
 SettingsPage {
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
+    SettingsSubsection {
         SettingsTextInput {
             title: "Corner Radius";
             value: Config.options.appearance.cornerRadius;
@@ -15,20 +12,8 @@ SettingsPage {
         }
     }
 
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
-        Text {
-            font {
-                family: Config.options.general.font.family;
-                pixelSize: Config.options.general.font.hugeSize;
-            }
-
-            text: "Animations";
-            color: Config.colors.general.foreground;
-            bottomPadding: 15;
-        }
+    SettingsSubsection {
+        title: "Animations";
 
         SettingsTextInput {
             title: "Duration";

@@ -3,20 +3,8 @@ import qs.Common
 import qs.Common.Components.Settings
 
 SettingsPage {
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
-        Text {
-            font {
-                family: Config.options.general.font.family;
-                pixelSize: Config.options.general.font.hugeSize;
-            }
-
-            text: "General";
-            color: Config.colors.general.foreground;
-            bottomPadding: 15;
-        }
+    SettingsSubsection {
+        title: "General";
 
         SettingsColorDialog {
             title: "Background";
@@ -61,20 +49,8 @@ SettingsPage {
         }
     }
 
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
-        Text {
-            font {
-                family: Config.options.general.font.family;
-                pixelSize: Config.options.general.font.hugeSize;
-            }
-
-            text: "Button";
-            color: Config.colors.general.foreground;
-            bottomPadding: 15;
-        }
+    SettingsSubsection {
+        title: "Button";
 
         SettingsColorDialog {
             title: "Background";
@@ -98,20 +74,8 @@ SettingsPage {
         }
     }
 
-    Column {
-        width: parent?.width;
-        spacing: 5;
-
-        Text {
-            font {
-                family: Config.options.general.font.family;
-                pixelSize: Config.options.general.font.hugeSize;
-            }
-
-            text: "Dropdown";
-            color: Config.colors.general.foreground;
-            bottomPadding: 15;
-        }
+    SettingsSubsection {
+        title: "Dropdown";
 
         SettingsColorDialog {
             title: "Active";
