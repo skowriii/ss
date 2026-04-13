@@ -1,0 +1,110 @@
+import Quickshell.Widgets
+import QtQuick
+import QtQuick.Dialogs
+import qs.Common
+
+Item {
+    id: settingsColorDialogRoot;
+
+    width: parent.width;
+    height: childrenRect.height;
+
+    required property string title;
+    required property string value;
+
+    Text {
+        id: titleText;
+
+        anchors {
+            left: parent.left;
+            verticalCenter: backgroundClippingRectangle.verticalCenter;
+        }
+
+        font {
+            family: Config.options.general.font.family;
+            pixelSize: Config.options.general.font.bigSize;
+        }
+
+        text: settingsColorDialogRoot.title;
+        color: Config.colors.general.foreground;
+    }
+
+    ColorDialog {
+        id: colorDialog
+
+        selectedColor: settingsColorDialogRoot.value;
+
+        onAccepted: {
+            settingsColorDialogRoot.value = selectedColor;
+
+            colorPreview.border.color = Config.colors.general.borderInactive;
+        }
+
+        onRejected: colorPreview.border.color = Config.colors.general.borderInactive;
+    }
+
+    ClippingRectangle {
+        id: backgroundClippingRectangle;
+
+        anchors.right: parent.right;
+
+        width: 500;
+        height: textInput.height;
+
+        color: Config.colors.general.secondaryBackgroundDarkened;
+        radius: Config.options.appearance.cornerRadius;
+
+        TextInput {
+            id: textInput;
+
+            font {
+                family: Config.options.general.font.family;
+                pixelSize: Config.options.general.font.normalSize;
+            }
+
+            width: parent.width - colorPreview.width - (colorPreview.anchors.rightMargin * 2);
+            text: settingsColorDialogRoot.value;
+            color: Config.colors.general.foreground;
+            padding: 10;
+            maximumLength: this.text.startsWith("#") ? 7 : 11;
+            validator: RegularExpressionValidator {
+                regularExpression: /^#[0-9a-fA-F]+|transparent$/
+            }
+
+            onAccepted: settingsColorDialogRoot.value = this.text;
+
+            HoverHandler {
+                cursorShape: Qt.IBeamCursor;
+            }
+        }
+
+        Rectangle {
+            id: colorPreview;
+
+            anchors {
+                verticalCenter: parent.verticalCenter;
+                right: parent.right;
+                rightMargin: 10;
+            }
+
+            width: 40;
+            height: parent.height - 10;
+            color: settingsColorDialogRoot.value;
+            radius: Config.options.appearance.cornerRadius;
+            border.width: 2;
+            border.color: Config.colors.general.borderInactive;
+
+            MouseArea {
+                anchors.fill: parent;
+
+                cursorShape: Qt.PointingHandCursor;
+
+                onClicked: {
+                    colorPreview.border.color = Config.colors.general.borderActive;
+
+                    colorDialog.open();
+                }
+            }
+        }
+    }
+}
