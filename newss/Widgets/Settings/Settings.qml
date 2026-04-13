@@ -6,10 +6,11 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Common.Components
 import qs.Widgets.Settings
-import qs.Widgets.Settings.Sections.General
-import qs.Widgets.Settings.Sections.Appearance
-import qs.Widgets.Settings.Sections.Colors
-import qs.Widgets.Settings.Sections.StatusBar
+import qs.Widgets.Settings.Pages.General
+import qs.Widgets.Settings.Pages.Appearance
+import qs.Widgets.Settings.Pages.Colors
+import qs.Widgets.Settings.Pages.GlobalShortcuts
+import qs.Widgets.Settings.Pages.StatusBar
 
 Scope {
     LazyLoader {
@@ -25,6 +26,8 @@ Scope {
             }
 
             ClippingRectangle {
+                id: settingsSidebar;
+
                 implicitWidth: parent.width / 4;
                 implicitHeight: parent.height;
                 color: Config.colors.general.secondaryBackground;
@@ -45,27 +48,45 @@ Scope {
                 }
 
                 HorizontalRule {
-                    id: settingsUnderbar;
+                    id: settingsHorizontalRule;
 
                     lastItem: settingsTitle;
                 }
 
                 ColumnLayout {
                     anchors {
-                        top: settingsUnderbar.bottom;
+                        top: settingsHorizontalRule.bottom;
                         topMargin: 25;
                         horizontalCenter: parent.horizontalCenter;
                     }
 
-                    children: sectionManager.sectionButtons;
+                    children: pageManager.buttons;
 
-                    SectionManager {
-                        id: sectionManager;
+                    PageManager {
+                        id: pageManager;
 
-                        GeneralSectionButton {}
-                        AppearanceSectionButton {}
-                        ColorsSectionButton {}
-                        StatusBarSectionButton {}
+                        GeneralPageButton {}
+                        AppearancePageButton {}
+                        ColorsPageButton {}
+                        GlobalShortcutsPageButton {}
+                        StatusBarPageButton {}
+                    }
+                }
+            }
+
+            ClippingRectangle {
+                anchors.left: settingsSidebar.right;
+
+                implicitWidth: parent.width - (settingsSidebar.width);
+                implicitHeight: parent.height;
+                color: Config.colors.general.background;
+                data: {
+                    const component = Qt.createComponent(pageManager.current);
+                    if (component.status === Component.Ready) {
+                        component.createObject(this, {
+                            width: this.implicitWidth,
+                            height: this.implicitHeight
+                        })
                     }
                 }
             }
@@ -87,7 +108,8 @@ Scope {
         appid: "ss";
 
         onPressed: {
-            settingsPersistentProperties.open = true;
+            if (Config.options.globalShortcuts.openSettings)
+                settingsPersistentProperties.open = true;
         }
     }
 }
