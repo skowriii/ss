@@ -70,14 +70,14 @@ Singleton {
 
             property JsonObject general: JsonObject {
                 property color background: "#111111";
-                property color secondaryBackground: "#222222";
+                property color secondaryBackground: "#202020";
                 property color secondaryBackgroundDarkened: "#151515";
                 property color foreground: "#eeeeee";
             }
 
             property JsonObject button: JsonObject {
                 property color background: "#151515";
-                property color selected: "#2a2a2a";
+                property color selected: "#191919";
                 property color hovered: "#101010";
             }
         }
