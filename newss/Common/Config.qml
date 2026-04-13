@@ -71,6 +71,7 @@ Singleton {
             property JsonObject general: JsonObject {
                 property color background: "#111111";
                 property color secondaryBackground: "#222222";
+                property color secondaryBackgroundDarkened: "#151515";
                 property color foreground: "#eeeeee";
             }
 
