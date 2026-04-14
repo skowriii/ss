@@ -3,13 +3,11 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
 
-Variants {
-    model: Quickshell.screens;
+LazyLoader {
+    active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
 
-    LazyLoader {
-        default property ShellScreen modelData;
-
-        active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
+    Variants {
+        model: Quickshell.screens;
 
         PanelWindow {
             default property ShellScreen modelData;
