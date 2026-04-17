@@ -6,9 +6,9 @@ SettingsPage {
     SettingsSubsection {
         SettingsTextInput {
             title: "Corner Radius";
-            value: Config.options.appearance.cornerRadius;
+            value: Config.options.appearance.rounding.cornerRadius;
 
-            onValueChanged: Config.options.appearance.cornerRadius = this.value;
+            onValueChanged: Config.options.appearance.rounding.cornerRadius = this.value;
         }
     }
 
