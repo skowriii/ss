@@ -35,6 +35,7 @@ Singleton {
                     property int normalSize: 16;
                     property int smallSize: 12;
                 }
+                property int hoverDelay: 350;
             }
 
             property JsonObject appearance: JsonObject {
