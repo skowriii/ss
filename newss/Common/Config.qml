@@ -40,6 +40,9 @@ Singleton {
 
             property JsonObject appearance: JsonObject {
                 property real cornerRadius: 10;
+                property JsonObject rounding: JsonObject {
+                    property bool enabled: true;
+                }
                 property JsonObject animations: JsonObject {
                     property int duration: 150;
                 }
