@@ -52,7 +52,7 @@ Item {
         height: textInput.height;
 
         color: Config.colors.general.secondaryBackgroundDarkened;
-        radius: Config.options.appearance.cornerRadius;
+        radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
         TextInput {
             id: textInput;
@@ -90,7 +90,7 @@ Item {
             width: 40;
             height: parent.height - 10;
             color: settingsColorDialogRoot.value;
-            radius: Config.options.appearance.cornerRadius;
+            radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
             border.width: 2;
             border.color: Config.colors.general.borderInactive;
 

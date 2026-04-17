@@ -14,7 +14,7 @@ ClippingRectangle {
     implicitWidth: 250;
     implicitHeight: 50;
     color: Config.colors.button.background;
-    radius: Config.options.appearance.cornerRadius;
+    radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
     Behavior on color {
         ColorAnimation {

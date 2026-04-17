@@ -5,8 +5,6 @@ import qs.Common
 ComboBox {
     id: dropdownRoot;
 
-    // final readonly property int padding: 10;
-
     readonly property real heightMultiplier: 2.75;
 
     font {
@@ -60,7 +58,7 @@ ComboBox {
         border.color: dropdownRoot.pressed ? Config.colors.dropdown.active
                                            : Config.colors.general.secondaryBackgroundDarkened;
         border.width: dropdownRoot.visualFocus ? 2 : 1;
-        radius: Config.options.appearance.cornerRadius;
+        radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
         HoverHandler {
             cursorShape: Qt.PointingHandCursor;
@@ -87,10 +85,38 @@ ComboBox {
                 height: dropdownRoot.font.pixelSize * dropdownRoot.heightMultiplier;
                 color: ListView.isCurrentItem ? Config.colors.dropdown.active
                                               : Config.colors.general.secondaryBackgroundDarkened;
-                topLeftRadius: this.index === 0 ? Config.options.appearance.cornerRadius : 0;
-                topRightRadius: this.index === 0 ? Config.options.appearance.cornerRadius : 0;
-                bottomLeftRadius: this.index === this.lastIndex ? Config.options.appearance.cornerRadius : 0;
-                bottomRightRadius: this.index === this.lastIndex ? Config.options.appearance.cornerRadius : 0;
+                topLeftRadius: {
+                    if (Config.options.appearance.rounding.enabled) {
+                        if (this.index === 0)
+                            return Config.options.appearance.rounding.cornerRadius;
+                    }
+
+                    return 0;
+                }
+                topRightRadius: {
+                    if (Config.options.appearance.rounding.enabled) {
+                        if (this.index === 0)
+                            return Config.options.appearance.rounding.cornerRadius;
+                    }
+
+                    return 0;
+                }
+                bottomLeftRadius: {
+                    if (Config.options.appearance.rounding.enabled) {
+                        if (this.index === this.lastIndex)
+                            return Config.options.appearance.rounding.cornerRadius;
+                    }
+
+                    return 0;
+                }
+                bottomRightRadius: {
+                    if (Config.options.appearance.rounding.enabled) {
+                        if (this.index === this.lastIndex)
+                            return Config.options.appearance.rounding.cornerRadius;
+                    }
+
+                    return 0;
+                }
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter;
@@ -122,7 +148,7 @@ ComboBox {
         background: Rectangle {
             color: Config.colors.general.background;
             border.color: Config.colors.dropdown.active;
-            radius: Config.options.appearance.cornerRadius;
+            radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
         }
 
         onOpened: {

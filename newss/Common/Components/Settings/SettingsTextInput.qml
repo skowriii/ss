@@ -37,7 +37,7 @@ Item {
         height: textInput.height;
 
         color: Config.colors.general.secondaryBackgroundDarkened;
-        radius: Config.options.appearance.cornerRadius;
+        radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
         TextInput {
             id: textInput;
