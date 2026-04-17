@@ -4,6 +4,24 @@ import qs.Common.Components.Settings
 
 SettingsPage {
     SettingsSubsection {
+        title: "Rounding";
+
+        SettingsDropdown {
+            title: "Enabled";
+            values: ["true", "false"];
+
+            onActivatedChanged: {
+                if (this.activated === "true")
+                    Config.options.appearance.rounding.enabled = true;
+                else
+                    Config.options.appearance.rounding.enabled = false;
+            }
+
+            Component.onCompleted: {
+                this.currentActivated = Config.options.appearance.rounding.enabled === true ? values[0] : values[1];
+            }
+        }
+
         SettingsTextInput {
             title: "Corner Radius";
             value: Config.options.appearance.rounding.cornerRadius;
