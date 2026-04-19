@@ -23,10 +23,7 @@ ClippingRectangle {
     }
 
     Text {
-        anchors {
-            horizontalCenter: parent.horizontalCenter;
-            verticalCenter: parent.verticalCenter;
-        }
+        anchors.centerIn: parent;
 
         font {
             family: Config.options.general.font.family;
