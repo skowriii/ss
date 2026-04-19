@@ -56,6 +56,12 @@ Singleton {
                 property string position: "top"; // "top" | "bottom"
                 property int height: 50;
             }
+
+            property JsonObject clock: JsonObject {
+                property bool enabled: true;
+                property bool showSeconds: false;
+                property string customFormat: "";
+            }
         }
     }
 
