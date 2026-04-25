@@ -42,8 +42,8 @@ Loader {
 
                     property HyprlandWorkspace workspace: null;
 
-                    property bool active: workspace?.active ?? false;
-                    property bool exists: workspace != null;
+                    property bool active: this.workspace?.active ?? false;
+                    property bool exists: this.workspace != null;
 
                     anchors.verticalCenter: parent.verticalCenter;
 
