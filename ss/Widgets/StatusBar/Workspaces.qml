@@ -122,7 +122,8 @@ Loader {
 
                             onClicked: {
                                 if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicatorContainer.workspace?.activate();
+                                Hyprland.dispatch(`workspace ${workspacesRoot.baseIndex +
+                                                               workspaceIndicatorContainer.index}`);
                             }
                             onEntered: {
                                 if (!workspaceIndicatorContainer.active)
