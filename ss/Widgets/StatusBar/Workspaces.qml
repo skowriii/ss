@@ -51,28 +51,16 @@ Loader {
                     height: this.width;
                     color: Config.colors.general.background;
                     visible: {
-                        if (Config.options.workspaces.hideEmpty) {
-                            if (this.exists)
-                                return true;
-                            else
-                                return false;
-                        } else
+                        if (Config.options.workspaces.hideEmpty)
+                            return this.exists || this.opacity > 0;
+                        else
                             return true;
                     }
-
-                    onExistsChanged: {
-                        if (Config.options.workspaces.hideEmpty) {
-                            if (this.exists) {
-                                fadeIndicatorOut.stop();
-
-                                fadeIndicatorIn.start();
-                            }
-                            else {
-                                fadeIndicatorIn.stop();
-
-                                fadeIndicatorOut.start();
-                            }
-                        }
+                    opacity: {
+                        if (Config.options.workspaces.hideEmpty)
+                            return this.exists ? 1 : 0;
+                        else
+                            return 1;
                     }
 
                     Connections {
@@ -97,29 +85,8 @@ Loader {
                         }
                     }
 
-                    OpacityAnimator {
-                        id: fadeIndicatorIn;
-
-                        target: workspaceIndicatorContainer;
-                        from: 0;
-                        to: 1;
-                        duration: Config.options.appearance.animations.duration;
-
-                        onStarted: target.visible = true;
-                    }
-
-                    OpacityAnimator {
-                        id: fadeIndicatorOut;
-
-                        target: workspaceIndicatorContainer;
-                        from: 1;
-                        to: 0;
-                        duration: Config.options.appearance.animations.duration;
-
-                        onFinished: {
-                            if (!workspaceIndicatorContainer.exists)
-                                target.visible = false;
-                        }
+                    Behavior on opacity {
+                        OpacityAnimator { duration: Config.options.appearance.animations.duration; }
                     }
 
                     Rectangle {
@@ -188,14 +155,6 @@ Loader {
                             visible: Config.options.workspaces.identificators.permanent || opacity > 0;
                             opacity: Config.options.workspaces.identificators.permanent ? 1 : 0;
 
-                            Behavior on font.pixelSize {
-                                NumberAnimation { duration: Config.options.appearance.animations.duration; }
-                            }
-
-                            Behavior on opacity {
-                                NumberAnimation { duration: Config.options.appearance.animations.duration; }
-                            }
-
                             Connections {
                                 target: Config.options.workspaces.identificators;
 
@@ -210,6 +169,14 @@ Loader {
                                     if (!target.permanent)
                                         identificators.opacity = 0;
                                 }
+                            }
+
+                            Behavior on font.pixelSize {
+                                NumberAnimation { duration: Config.options.appearance.animations.duration; }
+                            }
+
+                            Behavior on opacity {
+                                OpacityAnimator { duration: Config.options.appearance.animations.duration; }
                             }
 
                             GlobalShortcut {
