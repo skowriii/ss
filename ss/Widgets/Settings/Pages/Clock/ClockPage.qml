@@ -9,7 +9,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.clock.enabled = true;
                 else
                     Config.options.clock.enabled = false;
@@ -25,7 +25,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.clock.showSeconds = true;
                 else
                     Config.options.clock.showSeconds = false;

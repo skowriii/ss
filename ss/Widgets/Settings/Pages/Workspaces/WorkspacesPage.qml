@@ -9,7 +9,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.workspaces.enabled = true;
                 else
                     Config.options.workspaces.enabled = false;
@@ -24,7 +24,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.workspaces.hideEmpty = true;
                 else
                     Config.options.workspaces.hideEmpty = false;
@@ -47,7 +47,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.workspaces.identificators.permanent = true;
                 else
                     Config.options.workspaces.identificators.permanent = false;
@@ -66,7 +66,7 @@ SettingsPage {
             values: ["hold", "toggle"];
 
             onActivatedChanged: {
-                if (this.activated === "hold")
+                if (this.activated === this.values[0])
                     Config.options.workspaces.identificators.activationMethod = "hold";
                 else
                     Config.options.workspaces.identificators.activationMethod = "toggle";

@@ -11,7 +11,7 @@ SettingsPage {
             values: ["true", "false"];
 
             onActivatedChanged: {
-                if (this.activated === "true")
+                if (this.activated === this.values[0])
                     Config.options.appearance.rounding.enabled = true;
                 else
                     Config.options.appearance.rounding.enabled = false;
