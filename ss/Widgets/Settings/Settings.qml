@@ -9,7 +9,6 @@ import qs.Widgets.Settings
 import qs.Widgets.Settings.Pages.General
 import qs.Widgets.Settings.Pages.Appearance
 import qs.Widgets.Settings.Pages.Colors
-import qs.Widgets.Settings.Pages.GlobalShortcuts
 import qs.Widgets.Settings.Pages.StatusBar
 import qs.Widgets.Settings.Pages.Clock
 import qs.Widgets.Settings.Pages.Workspaces
@@ -70,7 +69,6 @@ Scope {
                         GeneralPageButton {}
                         AppearancePageButton {}
                         ColorsPageButton {}
-                        GlobalShortcutsPageButton {}
                         StatusBarPageButton {}
                         ClockPageButton {}
                         WorkspacesPageButton {}
@@ -112,8 +110,7 @@ Scope {
         appid: "ss";
 
         onPressed: {
-            if (Config.options.globalShortcuts.openSettings)
-                settingsPersistentProperties.open = true;
+            settingsPersistentProperties.open = true;
         }
     }
 }

@@ -48,10 +48,6 @@ Singleton {
                 }
             }
 
-            property JsonObject globalShortcuts: JsonObject {
-                property bool openSettings: true;
-            }
-
             property JsonObject statusBar: JsonObject {
                 property string position: "top"; // "top" | "bottom"
                 property int height: 50;
