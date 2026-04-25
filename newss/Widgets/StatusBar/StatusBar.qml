@@ -2,7 +2,6 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
-import qs.Widgets.StatusBar
 
 LazyLoader {
     active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
@@ -26,6 +25,11 @@ LazyLoader {
             screen: modelData;
             implicitHeight: Config.options.statusBar.height;
 
+            Workspaces {
+                anchors.left: parent.left;
+
+                screen: modelData;
+            }
             Clock { anchors.centerIn: parent; }
         }
     }

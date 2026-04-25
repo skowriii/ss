@@ -12,6 +12,7 @@ import qs.Widgets.Settings.Pages.Colors
 import qs.Widgets.Settings.Pages.GlobalShortcuts
 import qs.Widgets.Settings.Pages.StatusBar
 import qs.Widgets.Settings.Pages.Clock
+import qs.Widgets.Settings.Pages.Workspaces
 
 Scope {
     LazyLoader {
@@ -72,6 +73,7 @@ Scope {
                         GlobalShortcutsPageButton {}
                         StatusBarPageButton {}
                         ClockPageButton {}
+                        WorkspacesPageButton {}
                     }
                 }
             }

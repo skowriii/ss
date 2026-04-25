@@ -62,6 +62,15 @@ Singleton {
                 property bool showSeconds: false;
                 property string customFormat: "";
             }
+
+            property JsonObject workspaces: JsonObject {
+                property bool enabled: true;
+                property bool hideEmpty: false;
+                property JsonObject identificators: JsonObject {
+                    property bool permanent: false;
+                    property string activationMethod: "hold"; // "hold" | "toggle"
+                }
+            }
         }
     }
 
