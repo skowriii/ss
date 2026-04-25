@@ -105,7 +105,7 @@ Scope {
     GlobalShortcut {
         id: settingsGlobalShortcut;
 
-        name: "opensettings";
+        name: "openSettings";
         description: "Open ss settings.";
         appid: "ss";
 
