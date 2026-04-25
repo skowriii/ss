@@ -106,6 +106,12 @@ Singleton {
                 property color active: "#2a2a2a";
                 property color inactive: "#202020";
             }
+
+            property JsonObject workspaces: JsonObject {
+                property color active: "#2a2a2a";
+                property color inactive: "#202020";
+                property color hovered: "#262626";
+            }
         }
     }
 }

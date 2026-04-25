@@ -79,9 +79,9 @@ Loader {
                         function onFocusedWorkspaceChanged() {
                             if (Hyprland.focusedWorkspace?.id === workspacesRoot.baseIndex
                                                                 + workspaceIndicatorContainer.index)
-                                workspaceIndicator.color = "#2a2a2a";
+                                workspaceIndicator.color = Config.colors.workspaces.active;
                             else
-                                workspaceIndicator.color = "#202020";
+                                workspaceIndicator.color = Config.colors.workspaces.inactive;
                         }
                     }
 
@@ -104,7 +104,8 @@ Loader {
                         }
                         height: this.width;
                         radius: this.width / 2;
-                        color: workspaceIndicatorContainer.active ? "#2a2a2a" : "#202020";
+                        color: workspaceIndicatorContainer.active ? Config.colors.workspaces.active
+                                                                  : Config.colors.workspaces.inactive;
 
                         Behavior on width {
                             NumberAnimation { duration: Config.options.appearance.animations.duration; }
@@ -127,11 +128,11 @@ Loader {
                             }
                             onEntered: {
                                 if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = "#262626";
+                                    workspaceIndicator.color = Config.colors.workspaces.hovered;
                             }
                             onExited: {
                                 if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = "#202020";
+                                    workspaceIndicator.color = Config.colors.workspaces.inactive;
                             }
                         }
 

@@ -91,4 +91,29 @@ SettingsPage {
             onValueChanged: Config.colors.dropdown.inactive = this.value;
         }
     }
+
+    SettingsSubsection {
+        title: "Workspaces";
+
+        SettingsColorDialog {
+            title: "Active";
+            value: Config.colors.workspaces.active;
+
+            onValueChanged: Config.colors.workspaces.active = this.value;
+        }
+
+        SettingsColorDialog {
+            title: "Inactive";
+            value: Config.colors.workspaces.inactive;
+
+            onValueChanged: Config.colors.workspaces.inactive = this.value;
+        }
+
+        SettingsColorDialog {
+            title: "Hovered";
+            value: Config.colors.workspaces.hovered;
+
+            onValueChanged: Config.colors.workspaces.hovered = this.value;
+        }
+    }
 }
