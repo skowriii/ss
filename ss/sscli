@@ -93,7 +93,7 @@ case $1 in
         qs kill -i $ss_instance_ID
 
         if [[ $2 = "restart" ]]; then
-            sscli -s $ss_start_mode
+            ss_start $ss_start_mode
         fi
         ;;
     *)
