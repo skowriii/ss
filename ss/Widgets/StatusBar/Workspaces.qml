@@ -212,7 +212,7 @@ Loader {
         }
     }
 
-    Component.onCompleted: {
+    onLoaded: {
         Hyprland.workspaces.values.forEach(workspace => {
             this.workspaceAdded(workspace);
         });
