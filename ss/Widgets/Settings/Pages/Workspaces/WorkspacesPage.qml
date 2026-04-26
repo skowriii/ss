@@ -45,8 +45,8 @@ SettingsPage {
 
         SettingsDropdown {
             title: "Permanent";
-            values: ["true", "false"];
             tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
+            values: ["enable", "disable"];
 
             onActivatedChanged: {
                 if (this.activated === this.values[0])
