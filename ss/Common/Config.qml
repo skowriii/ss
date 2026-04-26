@@ -63,7 +63,7 @@ Singleton {
                 property bool enabled: true;
                 property bool hideEmpty: false;
                 property JsonObject identificators: JsonObject {
-                    property bool permanent: false;
+                    property bool permanent: true;
                     property string activationMethod: "hold"; // "hold" | "toggle"
                 }
             }
@@ -98,7 +98,7 @@ Singleton {
 
             property JsonObject button: JsonObject {
                 property color background: "#151515";
-                property color selected: "#191919";
+                property color selected: "#171717";
                 property color hovered: "#101010";
             }
 
