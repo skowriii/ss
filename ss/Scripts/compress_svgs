@@ -33,7 +33,7 @@ def ShowProgress(items, prefix = "", width = 60, output = sys.stdout) -> None:
         show(i + 1)
 
 if __name__ == "__main__":
-    icons = GetIcons("./icons/")
+    icons = GetIcons("./Icons/")
 
     for icon in ShowProgress(icons):
         print(f"\x1b[2FCompressing \"{icon}\"...\x1b[K")
