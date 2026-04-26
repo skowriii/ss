@@ -21,8 +21,8 @@ SettingsPage {
         }
 
         SettingsDropdown {
-            title: "Show Seconds";
-            values: ["true", "false"];
+            title: "Seconds";
+            values: ["show", "hide"];
 
             onActivatedChanged: {
                 if (this.activated === this.values[0])
