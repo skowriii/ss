@@ -2,15 +2,18 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Dialogs
 import qs.Common
+import qs.Common.Components
 
 Item {
     id: settingsColorDialogRoot;
 
-    width: parent.width;
-    height: childrenRect.height;
-
     required property string title;
     required property string value;
+
+    property alias tip: infoBox.information;
+
+    width: parent.width;
+    height: childrenRect.height;
 
     Text {
         id: titleText;
@@ -27,6 +30,16 @@ Item {
 
         text: settingsColorDialogRoot.title;
         color: Config.colors.general.foreground;
+    }
+
+    InfoBox {
+        id: infoBox;
+
+        anchors {
+            left: titleText.right;
+            verticalCenter: titleText.verticalCenter;
+            leftMargin: 10;
+        }
     }
 
     ColorDialog {

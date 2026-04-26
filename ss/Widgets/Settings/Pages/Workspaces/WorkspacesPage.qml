@@ -22,6 +22,7 @@ SettingsPage {
         SettingsDropdown {
             title: "Hide Empty";
             values: ["true", "false"];
+            tip: "Controls if indicators of workspaces with no active windows should be hidden."
 
             onActivatedChanged: {
                 if (this.activated === this.values[0])
@@ -45,6 +46,7 @@ SettingsPage {
         SettingsDropdown {
             title: "Permanent";
             values: ["true", "false"];
+            tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
 
             onActivatedChanged: {
                 if (this.activated === this.values[0])
@@ -63,6 +65,7 @@ SettingsPage {
 
         SettingsDropdown {
             title: "Activation Method";
+            tip: `What way should IDs be shown. Requires "Permanent" option to be disabled.`
             values: ["hold", "toggle"];
 
             onActivatedChanged: {

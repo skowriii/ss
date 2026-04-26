@@ -7,15 +7,17 @@ import qs.Common.Components
 Item {
     id: settingsDropdownRoot;
 
-    width: parent.width;
-    height: childrenRect.height;
-
     required property string title;
 
     required property list<string> values;
 
     property string activated;
     property string currentActivated: values[0];
+
+    property alias tip: infoBox.information;
+
+    width: parent.width;
+    height: childrenRect.height;
 
     Text {
         id: titleText;
@@ -32,6 +34,16 @@ Item {
 
         text: settingsDropdownRoot.title;
         color: Config.colors.general.foreground;
+    }
+
+    InfoBox {
+        id: infoBox;
+
+        anchors {
+            left: titleText.right;
+            verticalCenter: titleText.verticalCenter;
+            leftMargin: 10;
+        }
     }
 
     Dropdown {

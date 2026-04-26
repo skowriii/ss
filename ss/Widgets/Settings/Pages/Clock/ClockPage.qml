@@ -38,6 +38,7 @@ SettingsPage {
 
         SettingsTextInput {
             title: "Custom Format";
+            tip: "Supports showing both date and time, disables hover behavior.";
             value: Config.options.clock.customFormat;
 
             onValueChanged: Config.options.clock.customFormat = this.value;
