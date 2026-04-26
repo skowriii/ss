@@ -20,9 +20,9 @@ SettingsPage {
         }
 
         SettingsDropdown {
-            title: "Hide Empty";
-            values: ["true", "false"];
+            title: "Empty";
             tip: "Controls if indicators of workspaces with no active windows should be hidden."
+            values: ["hide", "show"];
 
             onActivatedChanged: {
                 if (this.activated === this.values[0])
