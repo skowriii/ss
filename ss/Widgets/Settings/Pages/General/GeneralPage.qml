@@ -41,4 +41,14 @@ SettingsPage {
             onValueChanged: Config.options.general.font.hugeSize = this.value;
         }
     }
+
+    SettingsSubsection {
+        SettingsTextInput {
+            title: "Hover Delay";
+            tip: "Actions that require hovering will be performed only after this time in milliseconds."
+            value: Config.options.general.hoverDelay;
+
+            onValueChanged: Config.options.general.hoverDelay = this.value;
+        }
+    }
 }
