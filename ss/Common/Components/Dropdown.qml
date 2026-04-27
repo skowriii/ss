@@ -54,9 +54,9 @@ ComboBox {
     background: Rectangle {
         implicitWidth: dropdownRoot.width;
         implicitHeight: dropdownRoot.font.pixelSize * dropdownRoot.heightMultiplier;
-        color: Config.colors.general.secondaryBackgroundDarkened;
-        border.color: dropdownRoot.pressed ? Config.colors.dropdown.active
-                                           : Config.colors.general.secondaryBackgroundDarkened;
+        color: Config.colors.dropdown.background;
+        border.color: dropdownRoot.pressed ? Config.colors.border.active
+                                           : Config.colors.dropdown.background;
         border.width: dropdownRoot.visualFocus ? 2 : 1;
         radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
@@ -84,7 +84,7 @@ ComboBox {
                 width: dropdownRoot.width;
                 height: dropdownRoot.font.pixelSize * dropdownRoot.heightMultiplier;
                 color: ListView.isCurrentItem ? Config.colors.dropdown.active
-                                              : Config.colors.general.secondaryBackgroundDarkened;
+                                              : Config.colors.dropdown.background;
                 topLeftRadius: {
                     if (Config.options.appearance.rounding.enabled) {
                         if (this.index === 0)
@@ -146,8 +146,8 @@ ComboBox {
             ScrollIndicator.vertical: ScrollIndicator {}
         }
         background: Rectangle {
-            color: Config.colors.general.background;
-            border.color: Config.colors.dropdown.active;
+            color: Config.colors.dropdown.background;
+            border.color: Config.colors.border.active;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
         }
 

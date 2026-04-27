@@ -1,10 +1,21 @@
 pragma Singleton
-pragma ComponentBehavior: Bound;
+pragma ComponentBehavior: Bound
 
 import Quickshell
 import Quickshell.Io
 import QtQuick
 import qs.Common
+
+/* Palettes (light to dark)
+ * #343348
+ * #2b2a3c
+ * #242331
+ * #1a1924
+ * #111118
+ *
+ * #9bc4cb
+ * #78b0ba
+ */
 
 Singleton {
     property alias options: configJsonAdapter;
@@ -103,8 +114,9 @@ Singleton {
             }
 
             property JsonObject dropdown: JsonObject {
-                property color active: "#2a2a2a";
-                property color inactive: "#202020";
+                property color background: "#1a1924";
+                property color active: "#78b0ba";
+                property color inactive: "#2b2a3c";
             }
 
             property JsonObject workspaces: JsonObject {
