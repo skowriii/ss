@@ -15,7 +15,7 @@ Loader {
             anchors.centerIn: parent;
 
             width: timeText.width;
-            height: timeText.height;
+            height: Config.options.statusBar.height - 10;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
             color: Config.colors.general.background;
 

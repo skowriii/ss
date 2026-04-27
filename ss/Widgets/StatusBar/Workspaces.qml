@@ -47,7 +47,7 @@ Loader {
 
                     anchors.verticalCenter: parent.verticalCenter;
 
-                    width: 30;
+                    width: Config.options.statusBar.height * 0.6;
                     height: this.width;
                     color: Config.colors.general.background;
                     visible: {
@@ -98,9 +98,9 @@ Loader {
                             if (workspaceIndicatorContainer.active)
                                 return workspaceIndicatorContainer.width
                             else if (identificators.visible)
-                                return 25;
+                                return Config.options.statusBar.height * 0.5;
                             else
-                                return 20;
+                                return Config.options.statusBar.height * 0.4;
                         }
                         height: this.width;
                         radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
