@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 import Quickshell
 import QtQuick
 import QtCore
-import qs.Common
 
 Singleton {
     readonly property string configDirectory: StandardPaths.standardLocations(StandardPaths.ConfigLocation)[0];

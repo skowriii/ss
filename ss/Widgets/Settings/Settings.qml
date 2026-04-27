@@ -5,7 +5,6 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Common.Components
-import qs.Widgets.Settings
 import qs.Widgets.Settings.Pages.General
 import qs.Widgets.Settings.Pages.Appearance
 import qs.Widgets.Settings.Pages.Colors
