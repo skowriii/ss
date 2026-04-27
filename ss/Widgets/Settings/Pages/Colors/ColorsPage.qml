@@ -7,12 +7,19 @@ SettingsPage {
         title: "General";
 
         SettingsColorDialog {
+            title: "Foreground";
+            value: Config.colors.general.foreground;
 
+            onValueChanged: Config.colors.general.foreground = this.value;
         }
 
         SettingsColorDialog {
+            title: "Hovered";
+            value: Config.colors.general.hovered;
 
+            onValueChanged: Config.colors.general.hovered = this.value;
         }
+    }
 
     SettingsSubsection {
         title: "Background";
@@ -73,13 +80,6 @@ SettingsPage {
 
             onValueChanged: Config.colors.button.selected = this.value;
         }
-
-        SettingsColorDialog {
-            title: "Hovered";
-            value: Config.colors.button.hovered;
-
-            onValueChanged: Config.colors.button.hovered = this.value;
-        }
     }
 
     SettingsSubsection {
@@ -122,13 +122,6 @@ SettingsPage {
             value: Config.colors.workspaces.inactive;
 
             onValueChanged: Config.colors.workspaces.inactive = this.value;
-        }
-
-        SettingsColorDialog {
-            title: "Hovered";
-            value: Config.colors.workspaces.hovered;
-
-            onValueChanged: Config.colors.workspaces.hovered = this.value;
         }
     }
 }

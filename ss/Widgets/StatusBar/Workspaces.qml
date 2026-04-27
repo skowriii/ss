@@ -128,7 +128,7 @@ Loader {
                             }
                             onEntered: {
                                 if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = Config.colors.workspaces.hovered;
+                                    workspaceIndicator.color = Config.colors.general.hovered;
                             }
                             onExited: {
                                 if (!workspaceIndicatorContainer.active)

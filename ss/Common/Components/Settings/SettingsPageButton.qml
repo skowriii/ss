@@ -44,7 +44,7 @@ ClippingRectangle {
         }
         onEntered: {
             if (settingsPageButtonRoot.selected === false)
-                settingsPageButtonRoot.color = Config.colors.button.hovered;
+                settingsPageButtonRoot.color = Config.colors.general.hovered;
         }
         onExited: {
             if (settingsPageButtonRoot.selected === false)
