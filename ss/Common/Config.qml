@@ -115,8 +115,8 @@ Singleton {
             }
 
             property JsonObject button: JsonObject {
-                property color background: "#151515";
-                property color selected: "#171717";
+                property color background: "#2b2a3c";
+                property color selected: "#78b0ba";
             }
 
             property JsonObject dropdown: JsonObject {
@@ -126,8 +126,8 @@ Singleton {
             }
 
             property JsonObject workspaces: JsonObject {
-                property color active: "#2a2a2a";
-                property color inactive: "#202020";
+                property color active: "#78b0ba";
+                property color inactive: "#2b2a3c";
             }
         }
     }
