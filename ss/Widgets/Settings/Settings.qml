@@ -31,7 +31,7 @@ Scope {
 
                 implicitWidth: parent.width / 4;
                 implicitHeight: parent.height;
-                color: Config.colors.general.secondaryBackground;
+                color: Config.colors.background.light;
 
                 Text {
                     id: settingsTitle;
@@ -81,7 +81,7 @@ Scope {
 
                 implicitWidth: parent.width - (settingsSidebar.width);
                 implicitHeight: parent.height;
-                color: Config.colors.general.background;
+                color: Config.colors.background.normal;
                 data: {
                     const component = Qt.createComponent(pageManager.current);
                     if (component.status === Component.Ready) {

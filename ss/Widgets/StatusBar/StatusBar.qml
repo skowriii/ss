@@ -21,7 +21,7 @@ LazyLoader {
 
             WlrLayershell.namespace: "ss:statusBar";
 
-            color: Config.colors.general.background;
+            color: Config.colors.background.normal;
             screen: modelData;
             implicitHeight: Config.options.statusBar.height;
 

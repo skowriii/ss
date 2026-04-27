@@ -99,10 +99,14 @@ Singleton {
             id: colorsJsonAdapter;
 
             property JsonObject general: JsonObject {
-                property color background: "#111111";
-                property color secondaryBackground: "#202020";
-                property color secondaryBackgroundDarkened: "#151515";
-                property color foreground: "#eeeeee";
+                property color foreground: "#e4eff1";
+            }
+
+            property JsonObject background: JsonObject {
+                property color normal: "#111118";
+                property color light: "#343348";
+                property color dark: "#1a1924"
+            }
 
             property JsonObject border: JsonObject {
                 property color active: "#4e4c6b";

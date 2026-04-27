@@ -15,7 +15,7 @@ Rectangle {
 
     implicitWidth: parent.width;
     implicitHeight: 10;
-    color: Config.colors.general.secondaryBackgroundDarkened;
+    color: Config.colors.background.dark;
     radius: {
         if (Config.options.appearance.rounding.enabled) {
             if (this.rounded)

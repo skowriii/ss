@@ -37,7 +37,7 @@ Loader {
                 delay: Config.options.general.hoverDelay;
                 visible: infoBoxMouseArea.containsMouse;
                 background: Rectangle {
-                    color: Config.colors.general.secondaryBackground;
+                    color: Config.colors.background.light;
                     radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius
                                                                        : 0;
                     border {

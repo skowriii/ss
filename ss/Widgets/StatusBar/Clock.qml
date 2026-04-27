@@ -17,7 +17,7 @@ Loader {
             width: timeText.width;
             height: Config.options.statusBar.height - 10;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
-            color: Config.colors.general.background;
+            color: Config.colors.background.normal;
 
             Behavior on color {
                 ColorAnimation { duration: Config.options.appearance.animations.duration; }
@@ -129,12 +129,12 @@ Loader {
                 hoverEnabled: true;
 
                 onEntered: {
-                    clockBackground.color = Config.colors.general.secondaryBackground;
+                    clockBackground.color = Config.colors.background.dark;
 
                     switchToDateTimer.start();
                 }
                 onExited: {
-                    clockBackground.color = Config.colors.general.background;
+                    clockBackground.color = Config.colors.background.normal;
 
                     switchText.hideTarget = dateText;
                     switchText.showTarget = timeText;

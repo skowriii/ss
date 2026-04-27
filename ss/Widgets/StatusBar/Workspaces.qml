@@ -49,7 +49,7 @@ Loader {
 
                     width: Config.options.statusBar.height * 0.6;
                     height: this.width;
-                    color: Config.colors.general.background;
+                    color: Config.colors.background.normal;
                     visible: {
                         if (Config.options.workspaces.hideEmpty)
                             return this.exists || this.opacity > 0;

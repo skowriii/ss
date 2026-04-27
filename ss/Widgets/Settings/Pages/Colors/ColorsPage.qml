@@ -7,36 +7,37 @@ SettingsPage {
         title: "General";
 
         SettingsColorDialog {
-            title: "Background";
-            value: Config.colors.general.background;
 
-            onValueChanged: Config.colors.general.background = this.value;
-        }
-
-        SettingsColorDialog {
-            title: "Secondary Background";
-            value: Config.colors.general.secondaryBackground;
-
-            onValueChanged: Config.colors.general.secondaryBackground = this.value;
-        }
-
-        SettingsColorDialog {
-            title: "Secondary Background Darkened";
-            value: Config.colors.general.secondaryBackgroundDarkened;
-
-            onValueChanged: Config.colors.general.secondaryBackgroundDarkened = this.value;
-        }
-
-        SettingsColorDialog {
-            title: "Foreground";
-            value: Config.colors.general.foreground;
-
-            onValueChanged: Config.colors.general.foreground = this.value;
         }
 
         SettingsColorDialog {
 
         }
+
+    SettingsSubsection {
+        title: "Background";
+
+        SettingsColorDialog {
+            title: "Normal";
+            value: Config.colors.background.normal;
+
+            onValueChanged: Config.colors.background.normal = this.value;
+        }
+
+        SettingsColorDialog {
+            title: "Light";
+            value: Config.colors.background.light;
+
+            onValueChanged: Config.colors.background.light = this.value;
+        }
+
+        SettingsColorDialog {
+            title: "Dark";
+            value: Config.colors.background.dark;
+
+            onValueChanged: Config.colors.background.dark = this.value;
+        }
+    }
 
     SettingsSubsection {
         title: "Border";
