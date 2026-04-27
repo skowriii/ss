@@ -107,6 +107,10 @@ Item {
             border.width: 2;
             border.color: Config.colors.border.inactive;
 
+            Behavior on border.color {
+                ColorAnimation { duration: Config.options.appearance.animations.duration; }
+            }
+
             MouseArea {
                 anchors.fill: parent;
 
