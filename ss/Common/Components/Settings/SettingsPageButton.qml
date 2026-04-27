@@ -17,9 +17,7 @@ ClippingRectangle {
     radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
     Behavior on color {
-        ColorAnimation {
-            duration: Config.options.appearance.animations.duration;
-        }
+        ColorAnimation { duration: Config.options.appearance.animations.duration; }
     }
 
     Text {
