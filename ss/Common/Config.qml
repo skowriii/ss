@@ -103,8 +103,10 @@ Singleton {
                 property color secondaryBackground: "#202020";
                 property color secondaryBackgroundDarkened: "#151515";
                 property color foreground: "#eeeeee";
-                property color borderActive: "#2a2a2a";
-                property color borderInactive: "#202020";
+
+            property JsonObject border: JsonObject {
+                property color active: "#4e4c6b";
+                property color inactive: "#2b2a3c";
             }
 
             property JsonObject button: JsonObject {

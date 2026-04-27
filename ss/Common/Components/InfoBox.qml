@@ -42,7 +42,7 @@ Loader {
                                                                        : 0;
                     border {
                         width: 2;
-                        color: Config.colors.general.borderActive;
+                        color: Config.colors.border.active;
                     }
                 }
                 contentItem: Text {

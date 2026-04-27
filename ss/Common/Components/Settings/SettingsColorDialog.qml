@@ -50,10 +50,10 @@ Item {
         onAccepted: {
             settingsColorDialogRoot.value = selectedColor;
 
-            colorPreview.border.color = Config.colors.general.borderInactive;
+            colorPreview.border.color = Config.colors.border.inactive;
         }
 
-        onRejected: colorPreview.border.color = Config.colors.general.borderInactive;
+        onRejected: colorPreview.border.color = Config.colors.border.inactive;
     }
 
     ClippingRectangle {
@@ -105,7 +105,7 @@ Item {
             color: settingsColorDialogRoot.value;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
             border.width: 2;
-            border.color: Config.colors.general.borderInactive;
+            border.color: Config.colors.border.inactive;
 
             MouseArea {
                 anchors.fill: parent;
@@ -113,7 +113,7 @@ Item {
                 cursorShape: Qt.PointingHandCursor;
 
                 onClicked: {
-                    colorPreview.border.color = Config.colors.general.borderActive;
+                    colorPreview.border.color = Config.colors.border.active;
 
                     colorDialog.open();
                 }

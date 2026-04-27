@@ -35,17 +35,24 @@ SettingsPage {
         }
 
         SettingsColorDialog {
-            title: "Border Active";
-            value: Config.colors.general.borderActive;
 
-            onValueChanged: Config.colors.general.borderActive = this.value;
+        }
+
+    SettingsSubsection {
+        title: "Border";
+
+        SettingsColorDialog {
+            title: "Active";
+            value: Config.colors.border.active;
+
+            onValueChanged: Config.colors.border.active = this.value;
         }
 
         SettingsColorDialog {
-            title: "Border Inactive";
-            value: Config.colors.general.borderInactive;
+            title: "Inactive";
+            value: Config.colors.border.inactive;
 
-            onValueChanged: Config.colors.general.borderInactive = this.value;
+            onValueChanged: Config.colors.border.inactive = this.value;
         }
     }
 
@@ -76,6 +83,13 @@ SettingsPage {
 
     SettingsSubsection {
         title: "Dropdown";
+
+        SettingsColorDialog {
+            title: "Background";
+            value: Config.colors.dropdown.background;
+
+            onValueChanged: Config.colors.dropdown.background = this.value;
+        }
 
         SettingsColorDialog {
             title: "Active";
