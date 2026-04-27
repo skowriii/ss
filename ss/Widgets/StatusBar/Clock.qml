@@ -23,6 +23,37 @@ Loader {
                 ColorAnimation { duration: Config.options.appearance.animations.duration; }
             }
 
+            SequentialAnimation {
+                id: switchText;
+
+                property Item showTarget;
+                property Item hideTarget;
+
+                OpacityAnimator {
+                    target: switchText.hideTarget;
+                    from: 1;
+                    to: 0;
+                    duration: Config.options.appearance.animations.duration;
+                }
+
+                ScriptAction { script: switchText.hideTarget.visible = false; }
+
+                ScriptAction {
+                    script: {
+                        clockBackground.width = switchText.showTarget.width;
+
+                        switchText.showTarget.visible = true;
+                    }
+                }
+
+                OpacityAnimator {
+                    target: switchText.showTarget;
+                    from: 0;
+                    to: 1;
+                    duration: Config.options.appearance.animations.duration;
+                }
+            }
+
             SystemClock {
                 id: clock;
 
@@ -56,38 +87,6 @@ Loader {
                 padding: 10;
 
                 onWidthChanged: clockBackground.width = this.width;
-                onHeightChanged: clockBackground.height = this.height;
-
-                OpacityAnimator {
-                    id: hideTimeText;
-
-                    target: timeText;
-                    from: 1;
-                    to: 0;
-                    duration: Config.options.appearance.animations.duration;
-
-                    onFinished: {
-                        timeText.visible = false;
-
-                        showDateText.start();
-                    }
-                }
-
-                OpacityAnimator {
-                    id: showTimeText;
-
-                    target: timeText;
-                    from: 0;
-                    to: 1;
-                    duration: Config.options.appearance.animations.duration;
-
-                    onStarted: {
-                        clockBackground.width = timeText.width;
-                        clockBackground.height = timeText.height;
-
-                        timeText.visible = true;
-                    }
-                }
             }
 
             Text {
@@ -105,37 +104,6 @@ Loader {
                 padding: 10;
                 opacity: 0;
                 visible: false;
-
-                OpacityAnimator {
-                    id: hideDateText;
-
-                    target: dateText;
-                    from: 1;
-                    to: 0;
-                    duration: Config.options.appearance.animations.duration;
-
-                    onFinished: {
-                        dateText.visible = false;
-
-                        showTimeText.start();
-                    }
-                }
-
-                OpacityAnimator {
-                    id: showDateText;
-
-                    target: dateText;
-                    from: 0;
-                    to: 1;
-                    duration: Config.options.appearance.animations.duration;
-
-                    onStarted: {
-                        clockBackground.width = dateText.width;
-                        clockBackground.height = dateText.height;
-
-                        dateText.visible = true;
-                    }
-                }
             }
 
             Timer {
@@ -144,8 +112,11 @@ Loader {
                 interval: Config.options.general.hoverDelay;
 
                 onTriggered: {
-                    if (clockMouseArea.containsMouse)
-                        hideTimeText.start();
+                    if (clockMouseArea.containsMouse && !dateText.visible) {
+                        switchText.hideTarget = timeText;
+                        switchText.showTarget = dateText;
+                        switchText.start();
+                    }
                 }
             }
 
@@ -165,7 +136,9 @@ Loader {
                 onExited: {
                     clockBackground.color = Config.colors.general.background;
 
-                    hideDateText.start();
+                    switchText.hideTarget = dateText;
+                    switchText.showTarget = timeText;
+                    switchText.start();
                 }
             }
         }
