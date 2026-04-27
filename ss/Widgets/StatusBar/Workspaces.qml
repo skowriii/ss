@@ -96,7 +96,7 @@ Loader {
 
                         width: {
                             if (workspaceIndicatorContainer.active)
-                                return workspaceIndicatorContainer.width
+                                return workspaceIndicatorContainer.width;
                             else if (identificators.visible)
                                 return Config.options.statusBar.height * 0.5;
                             else
@@ -123,8 +123,8 @@ Loader {
 
                             onClicked: {
                                 if (!workspaceIndicatorContainer.active)
-                                Hyprland.dispatch(`workspace ${workspacesRoot.baseIndex +
-                                                               workspaceIndicatorContainer.index}`);
+                                    Hyprland.dispatch(`workspace ${workspacesRoot.baseIndex +
+                                                                   workspaceIndicatorContainer.index}`);
                             }
                             onEntered: {
                                 if (!workspaceIndicatorContainer.active)
@@ -192,10 +192,10 @@ Loader {
                                             identificators.opacity = 1;
                                         else if (Config.options.workspaces.identificators.activationMethod
                                             === "toggle") {
-                                                if (identificators.visible)
-                                                    identificators.opacity = 0;
-                                                else
-                                                    identificators.opacity = 1;
+                                            if (identificators.visible)
+                                                identificators.opacity = 0;
+                                            else
+                                                identificators.opacity = 1;
                                         }
                                     }
                                 }
