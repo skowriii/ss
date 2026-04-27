@@ -21,9 +21,7 @@ Scope {
             minimumSize: Qt.size(1280, 720);
             maximumSize: this.minimumSize;
 
-            onClosed: {
-                settingsPersistentProperties.open = false;
-            }
+            onClosed: settingsPersistentProperties.open = false;
 
             ClippingRectangle {
                 id: settingsSidebar;
