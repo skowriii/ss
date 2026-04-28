@@ -13,6 +13,14 @@ import qs.Widgets.Settings.Pages.Clock
 import qs.Widgets.Settings.Pages.Workspaces
 
 Scope {
+    Connections {
+        target: SettingsSignals;
+
+        function onSettingsButtonClicked() {
+            settingsPersistentProperties.open = true;
+        }
+    }
+
     LazyLoader {
         active: settingsPersistentProperties.open;
 

@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
+import qs.Widgets.Settings
 
 LazyLoader {
     active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
@@ -31,6 +32,13 @@ LazyLoader {
                 screen: modelData;
             }
             Clock { anchors.centerIn: parent; }
+            SettingsButton {
+                anchors {
+                    verticalCenter: parent.verticalCenter;
+                    right: parent.right;
+                    rightMargin: 10;
+                }
+            }
         }
     }
 }
