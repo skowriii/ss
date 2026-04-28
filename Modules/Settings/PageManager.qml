@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import qs.Common
-import qs.Common.Components.Settings
+import qs.Modules.Settings.Widgets
 
 Scope {
     id: sectionManagerRoot;

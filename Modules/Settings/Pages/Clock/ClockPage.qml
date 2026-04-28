@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Common.Components.Settings
+import qs.Modules.Settings.Widgets
 
 SettingsPage {
     SettingsSubsection {

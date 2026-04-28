@@ -2,7 +2,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Dialogs
 import qs.Common
-import qs.Common.Components
+import qs.Widgets
 
 Item {
     id: settingsColorDialogRoot;
@@ -10,7 +10,7 @@ Item {
     required property string title;
     required property string value;
 
-    property alias tip: infoBox.information;
+    property alias tip: toolTip.information;
 
     width: parent.width;
     height: childrenRect.height;
@@ -32,8 +32,8 @@ Item {
         color: Config.colors.general.foreground;
     }
 
-    InfoBox {
-        id: infoBox;
+    SSToolTip {
+        id: toolTip;
 
         anchors {
             left: titleText.right;

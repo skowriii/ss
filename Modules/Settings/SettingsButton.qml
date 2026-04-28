@@ -1,7 +1,7 @@
 import QtQuick
-import qs.Common.Components.StatusBar
+import qs.Widgets
 
-Button {
+SSButton {
     iconSource: "qs:@/qs/Icons/gear/gear.svg";
 
     onClicked: mouse => SettingsSignals.settingsButtonClicked(mouse);

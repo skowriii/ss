@@ -1,4 +1,4 @@
-import qs.Common.Components.Settings
+import qs.Modules.Settings.Widgets
 
 SettingsPageButton {
     name: "General";

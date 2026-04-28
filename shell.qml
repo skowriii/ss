@@ -1,6 +1,6 @@
 import Quickshell
-import qs.Widgets.StatusBar
-import qs.Widgets.Settings
+import qs.Modules.StatusBar
+import qs.Modules.Settings
 
 ShellRoot {
     StatusBar {}

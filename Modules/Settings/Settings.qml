@@ -4,13 +4,13 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
-import qs.Common.Components
-import qs.Widgets.Settings.Pages.General
-import qs.Widgets.Settings.Pages.Appearance
-import qs.Widgets.Settings.Pages.Colors
-import qs.Widgets.Settings.Pages.StatusBar
-import qs.Widgets.Settings.Pages.Clock
-import qs.Widgets.Settings.Pages.Workspaces
+import qs.Widgets
+import qs.Modules.Settings.Pages.General
+import qs.Modules.Settings.Pages.Appearance
+import qs.Modules.Settings.Pages.Colors
+import qs.Modules.Settings.Pages.StatusBar
+import qs.Modules.Settings.Pages.Clock
+import qs.Modules.Settings.Pages.Workspaces
 
 Scope {
     Connections {
@@ -53,7 +53,7 @@ Scope {
                     topPadding: 25;
                 }
 
-                HorizontalRule {
+                SSHorizontalRule {
                     id: settingsHorizontalRule;
 
                     lastItem: settingsTitle;

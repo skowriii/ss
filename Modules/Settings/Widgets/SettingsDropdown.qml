@@ -2,7 +2,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Controls
 import qs.Common
-import qs.Common.Components
+import qs.Widgets
 
 Item {
     id: settingsDropdownRoot;
@@ -14,7 +14,7 @@ Item {
     property string activated;
     property string currentActivated: values[0];
 
-    property alias tip: infoBox.information;
+    property alias tip: toolTip.information;
 
     width: parent.width;
     height: childrenRect.height;
@@ -36,8 +36,8 @@ Item {
         color: Config.colors.general.foreground;
     }
 
-    InfoBox {
-        id: infoBox;
+    SSToolTip {
+        id: toolTip;
 
         anchors {
             left: titleText.right;
@@ -46,7 +46,7 @@ Item {
         }
     }
 
-    Dropdown {
+    SSDropdown {
         id: dropdown;
 
         anchors.right: parent.right;

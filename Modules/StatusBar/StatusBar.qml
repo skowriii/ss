@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
-import qs.Widgets.Settings
+import qs.Modules.Settings
 
 LazyLoader {
     active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;

@@ -5,7 +5,7 @@ import QtQuick.Effects
 import qs.Common
 
 Loader {
-    id: infoBoxRoot;
+    id: toolTipRoot;
 
     property string information;
 
@@ -33,9 +33,9 @@ Loader {
             ToolTip {
                 id: informationToolTip;
 
-                text: infoBoxRoot.information;
+                text: toolTipRoot.information;
                 delay: Config.options.general.hoverDelay;
-                visible: infoBoxMouseArea.containsMouse;
+                visible: toolTipMouseArea.containsMouse;
                 background: Rectangle {
                     color: Config.colors.background.light;
                     radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius
@@ -56,7 +56,7 @@ Loader {
             }
 
             MouseArea {
-                id: infoBoxMouseArea;
+                id: toolTipMouseArea;
 
                 anchors.fill: parent;
 
