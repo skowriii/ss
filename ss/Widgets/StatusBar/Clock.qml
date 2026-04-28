@@ -129,7 +129,7 @@ Loader {
                 hoverEnabled: true;
 
                 onEntered: {
-                    clockBackground.color = Config.colors.background.dark;
+                    clockBackground.color = Config.colors.general.hovered;
 
                     switchToDateTimer.start();
                 }
