@@ -4,7 +4,7 @@ import qs.Common
 import qs.Modules.Settings.Widgets
 
 Scope {
-    id: sectionManagerRoot;
+    id: pageManagerRoot;
 
     default property list<PageButton> buttons;
 
