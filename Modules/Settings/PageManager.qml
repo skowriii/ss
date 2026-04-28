@@ -6,7 +6,7 @@ import qs.Modules.Settings.Widgets
 Scope {
     id: sectionManagerRoot;
 
-    default property list<SettingsPageButton> buttons;
+    default property list<PageButton> buttons;
 
     property int currentIndex: 0;
 
@@ -30,7 +30,7 @@ Scope {
         buttons[newIndex].selected = true;
 
         const nameNoWhitespace = buttons[newIndex].name.replace(/\s/g, "");
-        current = `qs:@/qs/Widgets/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
+        current = `qs:@/qs/Modules/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
 
         currentIndex = newIndex;
     }

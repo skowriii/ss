@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 
 ScrollView {
-    id: settingsPageRoot;
+    id: pageRoot;
 
     default property list<Item> options;
 
@@ -12,27 +12,27 @@ ScrollView {
         let temporaryOptions = [];
 
         for (let i = 0; i < this.options.length; i++)
-            this.options[i].parent = settingsPageColumn;
+            this.options[i].parent = pageColumn;
 
         for (let i = 0; i < this.options.length; i++) {
-            const component = Qt.createComponent("qs:@/qs/Common/Components/HorizontalRule.qml");
+            const component = Qt.createComponent("qs:@/qs/Widgets/SSHorizontalRule.qml");
             if (component.status === Component.Ready) {
                 temporaryOptions.push(this.options[i]);
 
                 if (i < this.options.length - 1) {
-                    temporaryOptions.push(component.createObject(settingsPageColumn, {
+                    temporaryOptions.push(component.createObject(pageColumn, {
                         rounded: true,
-                        width: parent.implicitWidth - (settingsPageRoot.padding * 2),
+                        width: parent.implicitWidth - (pageRoot.padding * 2),
                     }))
                 }
             }
         }
 
-        settingsPageColumn.data = temporaryOptions;
+        pageColumn.data = temporaryOptions;
     }
 
     Column {
-        id: settingsPageColumn;
+        id: pageColumn;
 
         width: parent.width;
         spacing: 10;
