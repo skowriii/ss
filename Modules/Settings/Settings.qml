@@ -102,7 +102,7 @@ Scope {
 
     PersistentProperties {
         id: settingsPersistentProperties;
-        reloadableId: "Widgets/Settings/Settings";
+        reloadableId: "Modules/Settings";
 
         property bool open: false;
     }
