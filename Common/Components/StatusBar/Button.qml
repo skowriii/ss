@@ -10,13 +10,20 @@ Rectangle {
     property string text;
     property string iconSource;
 
+    readonly property Item activeImage: {
+        if (buttonImage.active)
+            return buttonImage;
+        else if (buttonVectorImage.active)
+            return buttonVectorImage;
+    }
+
     signal clicked(mouse: MouseEvent);
 
     width: {
         if (this.text !== "")
             return buttonText.width;
         else
-            return Config.options.general.font.bigSize * 2;
+            return this.activeImage.width * 2;
     }
     height: {
         if (this.text !== "")
@@ -51,10 +58,12 @@ Rectangle {
     }
 
     Loader {
-        id: image;
+        id: buttonImage;
 
         anchors.centerIn: parent;
 
+        width: Config.options.statusBar.height * 0.5;
+        height: this.width;
         active: !buttonRoot.iconSource.endsWith(".svg");
         sourceComponent: Component {
             IconImage { source: buttonRoot.iconSource; }
@@ -62,11 +71,11 @@ Rectangle {
     }
 
     Loader {
-        id: vectorImage;
+        id: buttonVectorImage;
 
         anchors.centerIn: parent;
 
-        width: Config.options.general.font.bigSize;
+        width: Config.options.statusBar.height * 0.5;
         height: this.width;
         active: buttonRoot.iconSource.endsWith(".svg");
         sourceComponent: Component {
@@ -79,16 +88,9 @@ Rectangle {
     }
 
     MultiEffect {
-        readonly property Item activeImage: {
-            if (image.active)
-                return image;
-            else if (vectorImage.active)
-                return vectorImage;
-        }
+        anchors.fill: buttonRoot.activeImage;
 
-        anchors.fill: activeImage;
-
-        source: activeImage;
+        source: buttonRoot.activeImage;
         colorization: 1.0;
         colorizationColor: Config.colors.general.foreground;
     }
