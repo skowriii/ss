@@ -3,7 +3,7 @@ import QtQuick
 import qs.Common
 
 ClippingRectangle {
-    id: settingsPageButtonRoot;
+    id: pageButtonRoot;
 
     required property string name;
 
@@ -28,7 +28,7 @@ ClippingRectangle {
             pixelSize: Config.options.general.font.bigSize;
         }
 
-        text: settingsPageButtonRoot.name;
+        text: pageButtonRoot.name;
         color: Config.colors.general.foreground;
     }
 
@@ -40,15 +40,15 @@ ClippingRectangle {
         hoverEnabled: true;
 
         onClicked: {
-            settingsPageButtonRoot.pageSelected(settingsPageButtonRoot.name);
+            pageButtonRoot.pageSelected(pageButtonRoot.name);
         }
         onEntered: {
-            if (settingsPageButtonRoot.selected === false)
-                settingsPageButtonRoot.color = Config.colors.general.hovered;
+            if (pageButtonRoot.selected === false)
+                pageButtonRoot.color = Config.colors.general.hovered;
         }
         onExited: {
-            if (settingsPageButtonRoot.selected === false)
-                settingsPageButtonRoot.color = Config.colors.button.background;
+            if (pageButtonRoot.selected === false)
+                pageButtonRoot.color = Config.colors.button.background;
         }
     }
 }

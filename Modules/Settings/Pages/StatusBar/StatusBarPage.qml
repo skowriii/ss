@@ -2,9 +2,9 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
-        SettingsDropdown {
+Page {
+    Subsection {
+        Dropdown {
             title: "Position";
             values: ["top", "bottom"];
 
@@ -15,7 +15,7 @@ SettingsPage {
             }
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Height";
             value: Config.options.statusBar.height;
 

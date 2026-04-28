@@ -3,7 +3,7 @@ import QtQuick
 import qs.Common
 
 Column {
-    id: settingsSubsectionRoot;
+    id: subsectionRoot;
 
     property string title;
 
@@ -16,10 +16,10 @@ Column {
             pixelSize: Config.options.general.font.hugeSize;
         }
 
-        text: settingsSubsectionRoot.title;
+        text: subsectionRoot.title;
         color: Config.colors.general.foreground;
         leftPadding: 10;
         bottomPadding: 15;
-        visible: settingsSubsectionRoot.title !== "";
+        visible: subsectionRoot.title !== "";
     }
 }

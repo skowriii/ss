@@ -4,7 +4,7 @@ import qs.Common
 import qs.Widgets
 
 Item {
-    id: settingsTextInputRoot;
+    id: textInputRoot;
 
     required property string title;
     required property string value;
@@ -26,7 +26,7 @@ Item {
             family: Config.options.general.font.family;
             pixelSize: Config.options.general.font.bigSize;
         }
-        text: settingsTextInputRoot.title;
+        text: textInputRoot.title;
         color: Config.colors.general.foreground;
     }
 
@@ -58,11 +58,11 @@ Item {
                 pixelSize: Config.options.general.font.normalSize;
             }
             width: 500;
-            text: settingsTextInputRoot.value;
+            text: textInputRoot.value;
             color: Config.colors.general.foreground;
             padding: 10;
 
-            onAccepted: settingsTextInputRoot.value = this.text;
+            onAccepted: textInputRoot.value = this.text;
 
             HoverHandler {
                 cursorShape: Qt.IBeamCursor;

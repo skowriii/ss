@@ -2,11 +2,11 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
+Page {
+    Subsection {
         title: "Rounding";
 
-        SettingsDropdown {
+        Dropdown {
             title: "Enabled";
             values: ["true", "false"];
 
@@ -22,7 +22,7 @@ SettingsPage {
             }
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Corner Radius";
             value: Config.options.appearance.rounding.cornerRadius;
 
@@ -30,10 +30,10 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Animations";
 
-        SettingsTextInput {
+        TextInput {
             title: "Duration";
             value: Config.options.appearance.animations.duration;
 

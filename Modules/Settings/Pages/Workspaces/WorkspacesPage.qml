@@ -2,9 +2,9 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
-        SettingsDropdown {
+Page {
+    Subsection {
+        Dropdown {
             title: "Enabled";
             values: ["true", "false"];
 
@@ -19,7 +19,7 @@ SettingsPage {
                                                                                                       : this.values[1];
         }
 
-        SettingsDropdown {
+        Dropdown {
             title: "Empty";
             tip: "Controls if indicators of workspaces with no active windows should be hidden."
             values: ["hide", "show"];
@@ -40,10 +40,10 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Identificators";
 
-        SettingsDropdown {
+        Dropdown {
             title: "Permanent";
             tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
             values: ["enable", "disable"];
@@ -63,7 +63,7 @@ SettingsPage {
             }
         }
 
-        SettingsDropdown {
+        Dropdown {
             title: "Activation Method";
             tip: `What way should IDs be shown. Requires "Permanent" option to be disabled.`
             values: ["hold", "toggle"];

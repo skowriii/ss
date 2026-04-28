@@ -2,18 +2,18 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
+Page {
+    Subsection {
         title: "General";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Foreground";
             value: Config.colors.general.foreground;
 
             onValueChanged: Config.colors.general.foreground = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Hovered";
             value: Config.colors.general.hovered;
 
@@ -21,24 +21,24 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Background";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Normal";
             value: Config.colors.background.normal;
 
             onValueChanged: Config.colors.background.normal = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Light";
             value: Config.colors.background.light;
 
             onValueChanged: Config.colors.background.light = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Dark";
             value: Config.colors.background.dark;
 
@@ -46,17 +46,17 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Border";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Active";
             value: Config.colors.border.active;
 
             onValueChanged: Config.colors.border.active = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Inactive";
             value: Config.colors.border.inactive;
 
@@ -64,17 +64,17 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Button";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Background";
             value: Config.colors.button.background;
 
             onValueChanged: Config.colors.button.background = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Selected";
             value: Config.colors.button.selected;
 
@@ -82,24 +82,24 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Dropdown";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Background";
             value: Config.colors.dropdown.background;
 
             onValueChanged: Config.colors.dropdown.background = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Active";
             value: Config.colors.dropdown.active;
 
             onValueChanged: Config.colors.dropdown.active = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Inactive";
             value: Config.colors.dropdown.inactive;
 
@@ -107,17 +107,17 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
+    Subsection {
         title: "Workspaces";
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Active";
             value: Config.colors.workspaces.active;
 
             onValueChanged: Config.colors.workspaces.active = this.value;
         }
 
-        SettingsColorDialog {
+        ColorDialog {
             title: "Inactive";
             value: Config.colors.workspaces.inactive;
 

@@ -2,39 +2,39 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
+Page {
+    Subsection {
         title: "Font";
 
-        SettingsTextInput {
+        TextInput {
             title: "Family";
             value: Config.options.general.font.family;
 
             onValueChanged: Config.options.general.font.family = this.value;
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Small Size";
             value: Config.options.general.font.smallSize;
 
             onValueChanged: Config.options.general.font.smallSize = this.value;
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Normal Size";
             value: Config.options.general.font.normalSize;
 
             onValueChanged: Config.options.general.font.normalSize = this.value;
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Big Size";
             value: Config.options.general.font.bigSize;
 
             onValueChanged: Config.options.general.font.bigSize = this.value;
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Huge Size";
             value: Config.options.general.font.hugeSize;
 
@@ -42,8 +42,8 @@ SettingsPage {
         }
     }
 
-    SettingsSubsection {
-        SettingsTextInput {
+    Subsection {
+        TextInput {
             title: "Hover Delay";
             tip: "Actions that require hovering will be performed only after this time in milliseconds."
             value: Config.options.general.hoverDelay;

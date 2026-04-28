@@ -5,7 +5,7 @@ import qs.Common
 import qs.Widgets
 
 Item {
-    id: settingsColorDialogRoot;
+    id: colorDialogRoot;
 
     required property string title;
     required property string value;
@@ -28,7 +28,7 @@ Item {
             pixelSize: Config.options.general.font.bigSize;
         }
 
-        text: settingsColorDialogRoot.title;
+        text: colorDialogRoot.title;
         color: Config.colors.general.foreground;
     }
 
@@ -45,10 +45,10 @@ Item {
     ColorDialog {
         id: colorDialog
 
-        selectedColor: settingsColorDialogRoot.value;
+        selectedColor: colorDialogRoot.value;
 
         onAccepted: {
-            settingsColorDialogRoot.value = selectedColor;
+            colorDialogRoot.value = selectedColor;
 
             colorPreview.border.color = Config.colors.border.inactive;
         }
@@ -76,7 +76,7 @@ Item {
             }
 
             width: parent.width - colorPreview.width - (colorPreview.anchors.rightMargin * 2);
-            text: settingsColorDialogRoot.value;
+            text: colorDialogRoot.value;
             color: Config.colors.general.foreground;
             padding: 10;
             maximumLength: this.text.startsWith("#") ? 7 : 11;
@@ -84,7 +84,7 @@ Item {
                 regularExpression: /^#[0-9a-fA-F]+|transparent$/
             }
 
-            onAccepted: settingsColorDialogRoot.value = this.text;
+            onAccepted: colorDialogRoot.value = this.text;
 
             HoverHandler {
                 cursorShape: Qt.IBeamCursor;
@@ -102,7 +102,7 @@ Item {
 
             width: 40;
             height: parent.height - 10;
-            color: settingsColorDialogRoot.value;
+            color: colorDialogRoot.value;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
             border.width: 2;
             border.color: Config.colors.border.inactive;

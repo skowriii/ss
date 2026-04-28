@@ -2,9 +2,9 @@ import QtQuick
 import qs.Common
 import qs.Modules.Settings.Widgets
 
-SettingsPage {
-    SettingsSubsection {
-        SettingsDropdown {
+Page {
+    Subsection {
+        Dropdown {
             title: "Enabled";
             values: ["true", "false"];
 
@@ -20,7 +20,7 @@ SettingsPage {
             }
         }
 
-        SettingsDropdown {
+        Dropdown {
             title: "Seconds";
             values: ["show", "hide"];
 
@@ -36,7 +36,7 @@ SettingsPage {
             }
         }
 
-        SettingsTextInput {
+        TextInput {
             title: "Custom Format";
             tip: "Supports showing both date and time, disables hover behavior.";
             value: Config.options.clock.customFormat;

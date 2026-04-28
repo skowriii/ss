@@ -1,11 +1,9 @@
-import Quickshell.Widgets
 import QtQuick
-import QtQuick.Controls
 import qs.Common
 import qs.Widgets
 
 Item {
-    id: settingsDropdownRoot;
+    id: dropdownRoot;
 
     required property string title;
 
@@ -32,7 +30,7 @@ Item {
             pixelSize: Config.options.general.font.bigSize;
         }
 
-        text: settingsDropdownRoot.title;
+        text: dropdownRoot.title;
         color: Config.colors.general.foreground;
     }
 
@@ -51,11 +49,11 @@ Item {
 
         anchors.right: parent.right;
 
-        model: settingsDropdownRoot.values;
-        currentValue: settingsDropdownRoot.currentActivated;
+        model: dropdownRoot.values;
+        currentValue: dropdownRoot.currentActivated;
 
         onActivated: index => {
-            settingsDropdownRoot.activated = this.model[index];
+            dropdownRoot.activated = this.model[index];
         }
     }
 }
