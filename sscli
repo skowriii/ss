@@ -36,11 +36,12 @@ ss_start()
 
 ss_help()
 {
-    echo "sscli - wrapper over quickshell CLI for easier interaction with ss"
-    echo "Usage: sscli [-h | -s | -l | -k]"
+    echo "sscli - wrapper over Quickshell CLI for easier interaction with ss"
+    echo "Usage: sscli [-h | -v | -s | -l | -k]"
     echo
     echo "Options:"
     echo "    -h, --help                   Show this message and exit"
+    echo "    -v, --version                Show versions for both ss and sscli and exit"
     echo "    -s, --start <Mode>           Start ss in an optional mode"
     echo "    -l, --log                    Show ss log from quickshell"
     echo "    -k, --kill [restart]         Kill/Restart an ss instance"
@@ -53,9 +54,26 @@ ss_help()
     exit 0
 }
 
+ss_version()
+{
+    ss_version=$(cat ${ss_version_file} | awk 'NR == 1')
+    ss_hash=$(cat ${ss_hashes_file} | awk 'NR == 1')
+
+    sscli_version=$(cat ${ss_version_file} | awk 'NR == 2')
+    sscli_hash=$(cat ${ss_hashes_file} | awk 'NR == 2')
+
+    echo "ss ${ss_version} rev ${ss_hash}"
+    echo "sscli ${sscli_version} rev ${sscli_hash}"
+
+    exit 0
+}
+
 case $1 in
     -h|--help|"")
         ss_help
+        ;;
+    -v|--version)
+        ss_version
         ;;
     -s|--start)
         ss_start $2
