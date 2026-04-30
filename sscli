@@ -8,15 +8,23 @@ ss_start()
 {
     case $1 in
         no-duplicate|nd)
+            echo $1 > $ss_start_mode_file
+
             qs -c $ss_config_name -n
             ;;
         daemonized|d)
+            echo $1 > $ss_start_mode_file
+
             qs -c $ss_config_name -d
             ;;
         no-duplicate-daemonized|ndd)
+            echo $1 > $ss_start_mode_file
+
             qs -c $ss_config_name -n -d
             ;;
         "")
+            echo $1 > $ss_start_mode_file
+
             qs -c $ss_config_name
             ;;
         *)
@@ -50,8 +58,6 @@ case $1 in
         ss_help
         ;;
     -s|--start)
-        echo $2 > $ss_start_mode_file
-
         ss_start $2
         ;;
     -l|--log)
