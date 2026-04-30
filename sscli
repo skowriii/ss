@@ -1,36 +1,8 @@
 #!/usr/bin/env bash
 
-ss_instance_ID=""
-ss_instance_filepath=""
-ss_config_name="ss"
+source "${XDG_CONFIG_HOME}/quickshell/ss/Scripts/utils"
 
-ss_start_mode_file="/tmp/ss_start_mode"
 ss_start_mode=$(cat $ss_start_mode_file 2>/dev/null)
-
-ss_check_running_instance()
-{
-    if [[ $ss_instance_filepath =~ "/.config/quickshell/ss/" ]]; then
-        true
-    else
-        false
-    fi
-}
-
-ss_get_instance()
-{
-    declare -i number_of_instances=$(qs list --all | awk 'NR % 7 == 1 { count++ } END { print count }')
-
-    for ((i = 0; i < number_of_instances; i++)); do
-        ((instance_stride += i > 1 ? 7 : 0))
-
-        ss_instance_ID=$(qs list --all | awk "NR == 1 + $instance_stride { print \$2 }" | sed 's/://')
-        ss_instance_filepath=$(qs list --all | awk "NR == 4 + $instance_stride { print \$3 }")
-
-        if ss_check_running_instance; then
-            break
-        fi
-    done
-}
 
 ss_start()
 {
