@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+source "${XDG_CONFIG_HOME}/quickshell/ss/Scripts/utils"
+
+main()
+{
+    fix_internals_directory
+
+    ss_hash=$(git log -n 1 --format='format:%H')
+    sscli_hash=$(git log --format='format:%H %s' | grep 'sscli'| awk 'NR == 1 { print $1 }')
+
+    echo $ss_hash > $ss_hashes_file
+    echo $sscli_hash >> $ss_hashes_file
+}
+
+main
