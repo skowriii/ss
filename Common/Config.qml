@@ -120,6 +120,10 @@ Singleton {
             property JsonObject dropdown: JsonObject {
                 property color background: "#1a1924";
             }
+
+            property JsonObject horizontalRule: JsonObject {
+                property color background: "#242331";
+            }
         }
     }
 }
