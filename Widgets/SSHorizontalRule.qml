@@ -2,7 +2,7 @@ import QtQuick
 import qs.Common
 
 Rectangle {
-    readonly property int margin: 25;
+    readonly property int margin: 15;
 
     property Item lastItem;
 
