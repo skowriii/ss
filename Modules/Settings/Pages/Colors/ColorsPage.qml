@@ -14,10 +14,24 @@ Page {
         }
 
         ColorDialog {
+            title: "Inactive";
+            value: Config.colors.general.inactive;
+
+            onValueChanged: Config.colors.general.inactive = this.value;
+        }
+
+        ColorDialog {
             title: "Hovered";
             value: Config.colors.general.hovered;
 
             onValueChanged: Config.colors.general.hovered = this.value;
+        }
+
+        ColorDialog {
+            title: "Text";
+            value: Config.colors.general.text;
+
+            onValueChanged: Config.colors.general.text = this.value;
         }
     }
 
@@ -55,13 +69,6 @@ Page {
 
             onValueChanged: Config.colors.border.active = this.value;
         }
-
-        ColorDialog {
-            title: "Inactive";
-            value: Config.colors.border.inactive;
-
-            onValueChanged: Config.colors.border.inactive = this.value;
-        }
     }
 
     Subsection {
@@ -73,13 +80,6 @@ Page {
 
             onValueChanged: Config.colors.button.background = this.value;
         }
-
-        ColorDialog {
-            title: "Selected";
-            value: Config.colors.button.selected;
-
-            onValueChanged: Config.colors.button.selected = this.value;
-        }
     }
 
     Subsection {
@@ -90,38 +90,6 @@ Page {
             value: Config.colors.dropdown.background;
 
             onValueChanged: Config.colors.dropdown.background = this.value;
-        }
-
-        ColorDialog {
-            title: "Active";
-            value: Config.colors.dropdown.active;
-
-            onValueChanged: Config.colors.dropdown.active = this.value;
-        }
-
-        ColorDialog {
-            title: "Inactive";
-            value: Config.colors.dropdown.inactive;
-
-            onValueChanged: Config.colors.dropdown.inactive = this.value;
-        }
-    }
-
-    Subsection {
-        title: "Workspaces";
-
-        ColorDialog {
-            title: "Active";
-            value: Config.colors.workspaces.active;
-
-            onValueChanged: Config.colors.workspaces.active = this.value;
-        }
-
-        ColorDialog {
-            title: "Inactive";
-            value: Config.colors.workspaces.inactive;
-
-            onValueChanged: Config.colors.workspaces.inactive = this.value;
         }
     }
 }

@@ -26,7 +26,7 @@ Scope {
         buttons[currentIndex].color = Config.colors.button.background;
         buttons[currentIndex].selected = false;
 
-        buttons[newIndex].color = Config.colors.button.selected;
+        buttons[newIndex].color = Config.colors.general.foreground;
         buttons[newIndex].selected = true;
 
         const nameNoWhitespace = buttons[newIndex].name.replace(/\s/g, "");

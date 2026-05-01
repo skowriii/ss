@@ -79,9 +79,9 @@ Loader {
                         function onFocusedWorkspaceChanged() {
                             if (Hyprland.focusedWorkspace?.id === workspacesRoot.baseIndex
                                                                 + workspaceIndicatorContainer.index)
-                                workspaceIndicator.color = Config.colors.workspaces.active;
+                                workspaceIndicator.color = Config.colors.general.foreground;
                             else
-                                workspaceIndicator.color = Config.colors.workspaces.inactive;
+                                workspaceIndicator.color = Config.colors.general.inactive;
                         }
                     }
 
@@ -104,8 +104,8 @@ Loader {
                         }
                         height: this.width;
                         radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
-                        color: workspaceIndicatorContainer.active ? Config.colors.workspaces.active
-                                                                  : Config.colors.workspaces.inactive;
+                        color: workspaceIndicatorContainer.active ? Config.colors.general.foreground
+                                                                  : Config.colors.general.inactive;
 
                         Behavior on width {
                             NumberAnimation { duration: Config.options.appearance.animations.duration; }
@@ -132,7 +132,7 @@ Loader {
                             }
                             onExited: {
                                 if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = Config.colors.workspaces.inactive;
+                                    workspaceIndicator.color = Config.colors.general.inactive;
                             }
                         }
 
@@ -153,7 +153,7 @@ Loader {
                                 else
                                     return workspacesRoot.baseIndex + workspaceIndicatorContainer.index;
                             }
-                            color: Config.colors.general.foreground;
+                            color: Config.colors.general.text;
                             visible: Config.options.workspaces.identificators.permanent || opacity > 0;
                             opacity: Config.options.workspaces.identificators.permanent ? 1 : 0;
 

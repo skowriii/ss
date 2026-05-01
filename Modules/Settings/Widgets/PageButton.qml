@@ -29,7 +29,7 @@ ClippingRectangle {
         }
 
         text: pageButtonRoot.name;
-        color: Config.colors.general.foreground;
+        color: Config.colors.general.text;
     }
 
     MouseArea {

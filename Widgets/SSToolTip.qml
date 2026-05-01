@@ -27,7 +27,7 @@ Loader {
 
                 source: indicator;
                 colorization: 1.0;
-                colorizationColor: Config.colors.general.foreground;
+                colorizationColor: Config.colors.general.text;
             }
 
             ToolTip {
@@ -51,7 +51,7 @@ Loader {
                         pixelSize: Config.options.general.font.normalSize;
                     }
                     text: informationToolTip.text;
-                    color: Config.colors.general.foreground;
+                    color: Config.colors.general.text;
                 }
             }
 

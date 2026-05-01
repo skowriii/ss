@@ -51,7 +51,7 @@ Rectangle {
                     pixelSize: Config.options.general.font.normalSize;
                 }
                 text: buttonRoot.text;
-                color: Config.colors.general.foreground;
+                color: Config.colors.general.text;
                 padding: 10;
             }
         }
@@ -92,7 +92,7 @@ Rectangle {
 
         source: buttonRoot.activeImage;
         colorization: 1.0;
-        colorizationColor: Config.colors.general.foreground;
+        colorizationColor: Config.colors.general.text;
     }
 
     MouseArea {

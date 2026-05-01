@@ -17,7 +17,7 @@ Column {
         }
 
         text: subsectionRoot.title;
-        color: Config.colors.general.foreground;
+        color: Config.colors.general.text;
         leftPadding: 10;
         bottomPadding: 15;
         visible: subsectionRoot.title !== "";

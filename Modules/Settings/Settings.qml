@@ -49,7 +49,7 @@ Scope {
                     }
 
                     text: "Settings";
-                    color: Config.colors.general.foreground;
+                    color: Config.colors.general.text;
                     topPadding: 25;
                 }
 

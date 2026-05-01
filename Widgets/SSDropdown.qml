@@ -31,8 +31,8 @@ ComboBox {
             this.context.lineTo(this.width, 0);
             this.context.lineTo(this.width / 2, this.height);
             this.context.closePath();
-            this.context.fillStyle = dropdownRoot.pressed ? Config.colors.dropdown.active
-                                                          : Config.colors.dropdown.inactive;
+            this.context.fillStyle = dropdownRoot.pressed ? Config.colors.general.foreground
+                                                          : Config.colors.general.inactive;
             this.context.fill();
         }
 
@@ -47,7 +47,7 @@ ComboBox {
         rightPadding: dropdownRoot.indicator.width + dropdownRoot.spacing;
         text: dropdownRoot.displayText;
         font: dropdownRoot.font;
-        color: Config.colors.general.foreground;
+        color: Config.colors.general.text;
         verticalAlignment: Text.AlignVCenter;
         elide: Text.ElideRight;
     }
@@ -83,7 +83,7 @@ ComboBox {
 
                 width: dropdownRoot.width;
                 height: dropdownRoot.font.pixelSize * dropdownRoot.heightMultiplier;
-                color: ListView.isCurrentItem ? Config.colors.dropdown.active
+                color: ListView.isCurrentItem ? Config.colors.general.foreground
                                               : Config.colors.dropdown.background;
                 topLeftRadius: {
                     if (Config.options.appearance.rounding.enabled) {
@@ -123,7 +123,7 @@ ComboBox {
 
                     text: dropdownRoot.model[parent.index];
                     font: dropdownRoot.font;
-                    color: Config.colors.general.foreground;
+                    color: Config.colors.general.text;
                     leftPadding: dropdownRoot.padding;
                 }
 

@@ -29,7 +29,7 @@ Item {
         }
 
         text: colorDialogRoot.title;
-        color: Config.colors.general.foreground;
+        color: Config.colors.general.text;
     }
 
     SSToolTip {
@@ -50,10 +50,10 @@ Item {
         onAccepted: {
             colorDialogRoot.value = selectedColor;
 
-            colorPreview.border.color = Config.colors.border.inactive;
+            colorPreview.border.color = Config.colors.general.inactive;
         }
 
-        onRejected: colorPreview.border.color = Config.colors.border.inactive;
+        onRejected: colorPreview.border.color = Config.colors.general.inactive;
     }
 
     ClippingRectangle {
@@ -77,7 +77,7 @@ Item {
 
             width: parent.width - colorPreview.width - (colorPreview.anchors.rightMargin * 2);
             text: colorDialogRoot.value;
-            color: Config.colors.general.foreground;
+            color: Config.colors.general.text;
             padding: 10;
             maximumLength: this.text.startsWith("#") ? 7 : 11;
             validator: RegularExpressionValidator {
@@ -105,7 +105,7 @@ Item {
             color: colorDialogRoot.value;
             radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
             border.width: 2;
-            border.color: Config.colors.border.inactive;
+            border.color: Config.colors.general.inactive;
 
             Behavior on border.color {
                 ColorAnimation { duration: Config.options.appearance.animations.duration; }
