@@ -26,8 +26,8 @@ Loader {
             SequentialAnimation {
                 id: switchText;
 
-                property Item showTarget;
                 property Item hideTarget;
+                property Item showTarget;
 
                 OpacityAnimator {
                     target: switchText.hideTarget;
@@ -112,7 +112,8 @@ Loader {
                 interval: Config.options.general.hoverDelay;
 
                 onTriggered: {
-                    if (clockMouseArea.containsMouse && !dateText.visible) {
+                    if (clockMouseArea.containsMouse) {
+                        switchText.stop();
                         switchText.hideTarget = timeText;
                         switchText.showTarget = dateText;
                         switchText.start();
@@ -136,6 +137,7 @@ Loader {
                 onExited: {
                     clockBackground.color = Config.colors.background.normal;
 
+                    switchText.stop();
                     switchText.hideTarget = dateText;
                     switchText.showTarget = timeText;
                     switchText.start();
