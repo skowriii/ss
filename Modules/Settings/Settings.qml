@@ -36,7 +36,7 @@ Scope {
 
                 implicitWidth: parent.width / 4;
                 implicitHeight: parent.height;
-                color: Config.colors.background.light;
+                color: Config.colors.background.dark;
 
                 Text {
                     id: settingsTitle;
