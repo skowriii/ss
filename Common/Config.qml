@@ -5,14 +5,14 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 
-/* Palettes (light to dark)
+/* Palette (light to dark)
+ * #ba7884
+ * #78b0ba
  * #343348
  * #2b2a3c
  * #242331
  * #1a1924
  * #111118
- *
- * #78b0ba
  */
 
 Singleton {
@@ -119,6 +119,10 @@ Singleton {
 
             property JsonObject dropdown: JsonObject {
                 property color background: "#1a1924";
+            }
+
+            property JsonObject workspaces: JsonObject {
+                property color urgent: "#ba7884";
             }
 
             property JsonObject horizontalRule: JsonObject {

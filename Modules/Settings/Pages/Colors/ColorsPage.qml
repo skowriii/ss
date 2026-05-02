@@ -94,6 +94,17 @@ Page {
     }
 
     Subsection {
+        title: "Workspaces";
+
+        ColorDialog {
+            title: "Urgent";
+            value: Config.colors.workspaces.urgent;
+
+            onValueChanged: Config.colors.workspaces.urgent = this.value;
+        }
+    }
+
+    Subsection {
         title: "Horizontal Rule";
 
         ColorDialog {

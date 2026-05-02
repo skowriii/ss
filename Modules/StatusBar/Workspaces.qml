@@ -63,6 +63,10 @@ Loader {
                             return 1;
                     }
 
+                    Behavior on opacity {
+                        OpacityAnimator { duration: Config.options.appearance.animations.duration; }
+                    }
+
                     Connections {
                         target: workspacesRoot;
 
@@ -83,10 +87,13 @@ Loader {
                             else
                                 workspaceIndicator.color = Config.colors.general.inactive;
                         }
-                    }
 
-                    Behavior on opacity {
-                        OpacityAnimator { duration: Config.options.appearance.animations.duration; }
+                        function onRawEvent(event: HyprlandEvent) {
+                            if (event.name === "urgent") {
+                                if (workspaceIndicatorContainer.workspace?.urgent)
+                                    workspaceIndicator.color = Config.colors.workspaces.urgent;
+                            }
+                        }
                     }
 
                     Rectangle {
@@ -106,6 +113,7 @@ Loader {
                         radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
                         color: workspaceIndicatorContainer.active ? Config.colors.general.foreground
                                                                   : Config.colors.general.inactive;
+
 
                         Behavior on width {
                             NumberAnimation { duration: Config.options.appearance.animations.duration; }
@@ -127,12 +135,20 @@ Loader {
                                                                    workspaceIndicatorContainer.index}`);
                             }
                             onEntered: {
-                                if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = Config.colors.general.hovered;
+                                if (!workspaceIndicatorContainer.active) {
+                                    if (workspaceIndicatorContainer.workspace?.urgent)
+                                        workspaceIndicator.color = Qt.darker(Config.colors.workspaces.urgent, 1.5);
+                                    else
+                                        workspaceIndicator.color = Config.colors.general.hovered;
+                                }
                             }
                             onExited: {
-                                if (!workspaceIndicatorContainer.active)
-                                    workspaceIndicator.color = Config.colors.general.inactive;
+                                if (!workspaceIndicatorContainer.active) {
+                                    if (workspaceIndicatorContainer.workspace?.urgent)
+                                        workspaceIndicator.color = Config.colors.workspaces.urgent;
+                                    else
+                                        workspaceIndicator.color = Config.colors.general.inactive;
+                                }
                             }
                         }
 
