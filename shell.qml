@@ -1,3 +1,4 @@
+//@ pragma UseQApplication
 //@ pragma RespectSystemStyle
 //@ pragma Env QSG_RENDER_LOOP=threaded
 

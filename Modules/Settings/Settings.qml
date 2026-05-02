@@ -11,6 +11,7 @@ import qs.Modules.Settings.Pages.Colors
 import qs.Modules.Settings.Pages.StatusBar
 import qs.Modules.Settings.Pages.Clock
 import qs.Modules.Settings.Pages.Workspaces
+import qs.Modules.Settings.Pages.SystemTray
 
 Scope {
     Connections {
@@ -77,6 +78,7 @@ Scope {
                         StatusBarPageButton {}
                         ClockPageButton {}
                         WorkspacesPageButton {}
+                        SystemTrayPageButton {}
                     }
                 }
             }

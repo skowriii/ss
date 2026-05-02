@@ -39,7 +39,16 @@ LazyLoader {
                 screen: modelData;
             }
             Clock { anchors.centerIn: parent; }
+            SystemTray {
+                anchors {
+                    verticalCenter: parent.verticalCenter;
+                    right: settingsButton.active ? settingsButton.left : parent.right;
+                    rightMargin: statusBarRoot.spacing;
+                }
+            }
             SettingsButton {
+                id: settingsButton;
+
                 anchors {
                     verticalCenter: parent.verticalCenter;
                     right: parent.right;

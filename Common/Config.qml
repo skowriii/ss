@@ -77,6 +77,11 @@ Singleton {
                     property string activationMethod: "hold"; // "hold" | "toggle"
                 }
             }
+
+            property JsonObject systemTray: JsonObject {
+                property bool enabled: true;
+                property real spacing: 1;
+            }
         }
     }
 
