@@ -92,4 +92,15 @@ Page {
             onValueChanged: Config.colors.dropdown.background = this.value;
         }
     }
+
+    Subsection {
+        title: "Horizontal Rule";
+
+        ColorDialog {
+            title: "Background";
+            value: Config.colors.horizontalRule.background;
+
+            onValueChanged: Config.colors.horizontalRule.background = this.value;
+        }
+    }
 }
