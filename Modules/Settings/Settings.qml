@@ -31,7 +31,7 @@ Scope {
 
             onClosed: settingsPersistentProperties.open = false;
 
-            ClippingRectangle {
+            Rectangle {
                 id: settingsSidebar;
 
                 implicitWidth: parent.width / 4;
@@ -81,7 +81,7 @@ Scope {
                 }
             }
 
-            ClippingRectangle {
+            Rectangle {
                 anchors.left: settingsSidebar.right;
 
                 implicitWidth: parent.width - (settingsSidebar.width);

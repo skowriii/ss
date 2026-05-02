@@ -2,7 +2,7 @@ import Quickshell.Widgets
 import QtQuick
 import qs.Common
 
-ClippingRectangle {
+Rectangle {
     id: pageButtonRoot;
 
     required property string name;
