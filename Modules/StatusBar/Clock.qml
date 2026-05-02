@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Widgets
 import QtQuick
 import qs.Common
 
@@ -9,7 +10,7 @@ Loader {
 
     active: Config.options.clock.enabled;
     sourceComponent: Component {
-        Rectangle {
+        ClippingRectangle {
             id: clockBackground;
 
             anchors.centerIn: parent;
