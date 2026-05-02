@@ -25,12 +25,7 @@ Rectangle {
         else
             return this.activeImage.width * 2;
     }
-    height: {
-        if (this.text !== "")
-            return buttonText.height;
-        else
-            return Config.options.statusBar.height * 0.8;
-    }
+    height: Config.options.statusBar.height * 0.8;
     color: Config.colors.general.inactive;
     radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
