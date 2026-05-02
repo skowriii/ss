@@ -5,6 +5,10 @@ import qs.Common
 import qs.Modules.Settings
 
 LazyLoader {
+    id: statusBarRoot;
+
+    readonly property int spacing: 10;
+
     active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
 
     Variants {
@@ -36,7 +40,7 @@ LazyLoader {
                 anchors {
                     verticalCenter: parent.verticalCenter;
                     right: parent.right;
-                    rightMargin: 10;
+                    rightMargin: statusBarRoot.spacing;
                 }
             }
         }
