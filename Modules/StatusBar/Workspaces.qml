@@ -14,8 +14,6 @@ Loader {
 
     signal workspaceAdded(workspace: HyprlandWorkspace);
 
-    anchors.leftMargin: 10;
-
     active: Config.options.workspaces.enabled;
     sourceComponent: Component {
         Row {

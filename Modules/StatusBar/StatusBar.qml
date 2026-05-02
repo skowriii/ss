@@ -31,7 +31,10 @@ LazyLoader {
             implicitHeight: Config.options.statusBar.height;
 
             Workspaces {
-                anchors.left: parent.left;
+                anchors {
+                    left: parent.left;
+                    leftMargin: statusBarRoot.spacing;
+                }
 
                 screen: modelData;
             }
