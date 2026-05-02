@@ -2,6 +2,8 @@
 
 ss_root_directory="${XDG_CONFIG_HOME}/quickshell/ss"
 ss_internals_directory="${ss_root_directory}/.internals"
+ss_log_directory="${XDG_CACHE_HOME}/ss"
+
 ss_hashes_file="${ss_internals_directory}/hashes"
 ss_version_file="${ss_internals_directory}/versions"
 ss_start_mode_file="/tmp/ss_start_mode"

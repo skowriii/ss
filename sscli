@@ -68,32 +68,41 @@ ss_version()
     exit 0
 }
 
-case $1 in
-    -h|--help|"")
-        ss_help
-        ;;
-    -v|--version)
-        ss_version
-        ;;
-    -s|--start)
-        ss_start $2
-        ;;
-    -l|--log)
-        ss_get_instance
+ss_main()
+{
+    if ! [[ -d "$ss_log_directory" ]]; then
+        mkdir $ss_log_directory
+    fi
 
-        qs log -f -i $ss_instance_ID
-        ;;
-    -k|--kill)
-        ss_get_instance
+    case $1 in
+        -h|--help|"")
+            ss_help
+            ;;
+        -v|--version)
+            ss_version
+            ;;
+        -s|--start)
+            ss_start $2
+            ;;
+        -l|--log)
+            ss_get_instance
 
-        qs kill -i $ss_instance_ID
+            qs log -f -i $ss_instance_ID
+            ;;
+        -k|--kill)
+            ss_get_instance
 
-        if [[ $2 = "restart" ]]; then
-            ss_start $ss_start_mode
-        fi
-        ;;
-    *)
-        echo "unknown option \"$1\"!"
-        exit 1
-        ;;
-esac
+            qs kill -i $ss_instance_ID
+
+            if [[ $2 = "restart" ]]; then
+                ss_start $ss_start_mode
+            fi
+            ;;
+        *)
+            echo "unknown option \"$1\"!"
+            exit 1
+            ;;
+    esac
+}
+
+ss_main "$@" 2>&1 | tee >(sed -r "s/\x1b\[[0-9;]*[JKmsu]//g" > ${ss_log_directory}/$(date +%F_%H-%M-%S).txt)
