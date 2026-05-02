@@ -50,5 +50,21 @@ Page {
 
             onValueChanged: Config.options.general.hoverDelay = this.value;
         }
+
+        Dropdown {
+            title: "Settings Button";
+            values: ["show", "hide"];
+
+            onActivatedChanged: {
+                if (this.activated === this.values[0])
+                    Config.options.general.settingsButton = true;
+                else
+                    Config.options.general.settingsButton = false;
+            }
+
+            Component.onCompleted: {
+                this.currentActivated = Config.options.general.settingsButton ? this.values[0] : this.values[1];
+            }
+        }
     }
 }

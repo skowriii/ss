@@ -45,6 +45,7 @@ Singleton {
                     property int smallSize: 12;
                 }
                 property int hoverDelay: 350;
+                property bool settingsButton: true;
             }
 
             property JsonObject appearance: JsonObject {
