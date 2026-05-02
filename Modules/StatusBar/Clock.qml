@@ -24,6 +24,10 @@ Loader {
                 ColorAnimation { duration: Config.options.appearance.animations.duration; }
             }
 
+            Behavior on width {
+                NumberAnimation { duration: Config.options.appearance.animations.duration; }
+            }
+
             SequentialAnimation {
                 id: switchText;
 
