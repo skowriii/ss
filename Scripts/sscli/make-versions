@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source "${XDG_CONFIG_HOME}/quickshell/ss/Scripts/utils"
+source "$(dirname "$0")/sscli"
 
 main()
 {
