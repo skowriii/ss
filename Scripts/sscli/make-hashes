@@ -2,12 +2,17 @@
 
 source "$(dirname "$0")/sscli"
 
+ss_find_hash()
+{
+    git log --format='format:%H %s' | grep $2 "$1" | awk 'NR == 1 { print $1 }'
+}
+
 main()
 {
     fix_internals_directory
 
-    ss_hash=$(git log -n 1 --format='format:%H')
-    sscli_hash=$(git log --format='format:%H %s' | grep 'sscli'| awk 'NR == 1 { print $1 }')
+    ss_hash=$(ss_find_hash 'sscli' -v)
+    sscli_hash=$(ss_find_hash 'sscli')
 
     echo $ss_hash > $ss_hashes_file
     echo $sscli_hash >> $ss_hashes_file
