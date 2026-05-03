@@ -82,8 +82,12 @@ Loader {
                             if (Hyprland.focusedWorkspace?.id === workspacesRoot.baseIndex
                                                                 + workspaceIndicatorContainer.index)
                                 workspaceIndicator.color = Config.colors.general.foreground;
-                            else
-                                workspaceIndicator.color = Config.colors.general.inactive;
+                            else {
+                                if (workspaceIndicatorContainer.workspace?.urgent)
+                                    workspaceIndicator.color = Config.colors.workspaces.urgent;
+                                else
+                                    workspaceIndicator.color = Config.colors.general.inactive;
+                            }
                         }
 
                         function onRawEvent(event: HyprlandEvent) {
@@ -111,7 +115,6 @@ Loader {
                         radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
                         color: workspaceIndicatorContainer.active ? Config.colors.general.foreground
                                                                   : Config.colors.general.inactive;
-
 
                         Behavior on width {
                             NumberAnimation { duration: Config.options.appearance.animations.duration; }
