@@ -30,7 +30,7 @@ Scope {
         buttons[newIndex].selected = true;
 
         const nameNoWhitespace = buttons[newIndex].name.replace(/\s/g, "");
-        current = `qs:@/qs/Modules/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
+        current = `root:/Modules/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
 
         currentIndex = newIndex;
     }

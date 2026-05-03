@@ -6,7 +6,7 @@ Loader {
     active: Config.options.general.settingsButton;
     sourceComponent: Component {
         SSButton {
-            iconSource: "qs:@/qs/Icons/gear/gear.svg";
+            iconSource: "root:/Icons/gear/gear.svg";
 
             onClicked: mouse => SettingsSignals.settingsButtonClicked(mouse);
         }

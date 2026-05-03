@@ -18,7 +18,7 @@ Loader {
 
             anchors.fill: parent;
 
-            source: "qs:@/qs/Icons/information/information.svg";
+            source: "root:/Icons/information/information.svg";
             asynchronousShapes: true;
             preferredRendererType: VectorImage.CurveRenderer;
 
