@@ -82,6 +82,12 @@ Singleton {
                 property bool enabled: true;
                 property real spacing: 1;
             }
+
+            property JsonObject osd: JsonObject {
+                property JsonObject volume: JsonObject {
+                    property bool enabled: true;
+                }
+            }
         }
     }
 
