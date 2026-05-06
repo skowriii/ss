@@ -12,5 +12,5 @@ ShellRoot {
 
     Settings {}
 
-    // Volume {}
+    Volume {}
 }
