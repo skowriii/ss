@@ -4,7 +4,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
-import qs.Widgets
+import qs.Prefabs
 import qs.Modules.Settings.Pages.General
 import qs.Modules.Settings.Pages.Appearance
 import qs.Modules.Settings.Pages.Colors

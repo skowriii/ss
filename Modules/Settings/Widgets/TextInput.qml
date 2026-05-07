@@ -1,7 +1,7 @@
 import Quickshell.Widgets
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.Prefabs
 
 Item {
     id: textInputRoot;
