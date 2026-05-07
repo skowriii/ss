@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Prefabs
+import qs.Prefabs.Components
 
 Item {
     id: dropdownRoot;

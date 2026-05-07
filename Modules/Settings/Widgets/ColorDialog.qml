@@ -2,7 +2,7 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Dialogs
 import qs.Common
-import qs.Prefabs
+import qs.Prefabs.Components
 
 Item {
     id: colorDialogRoot;
