@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.VectorImage
 import qs.Common
+import qs.Prefabs.Animations
 
 LazyLoader {
     id: volumeRoot;
@@ -20,6 +21,7 @@ LazyLoader {
         property real volume: parseInt(Pipewire.defaultAudioSink?.audio?.volume * 100);
 
         property bool muted: Pipewire.defaultAudioSink?.audio?.muted;
+        property bool show: false;
 
         function changeVolumeIcon(): string {
             if (volumeScope.muted)
@@ -40,9 +42,9 @@ LazyLoader {
             function onVolumeChanged() {
                 icon.source = volumeScope.changeVolumeIcon();
 
-                mainWindow.visible = true;
+                backgroundFadeOut.stop();
 
-                background.opacity = 1;
+                backgroundFadeIn.start();
 
                 toggleTimeout.restart();
             }
@@ -69,15 +71,15 @@ LazyLoader {
             WlrLayershell.namespace: "ss:osd:volume";
             WlrLayershell.layer: WlrLayer.Overlay;
 
-            implicitWidth: background.width + 50;
-            implicitHeight: background.height + 50;
+            implicitWidth: backgroundRectangle.width + 50;
+            implicitHeight: backgroundRectangle.height + 50;
             screen: Utilities.screenFor(Hyprland.focusedMonitor);
             exclusionMode: ExclusionMode.Ignore;
             color: "transparent";
-            visible: false || background.opacity > 0;
+            visible: volumeScope.show;
 
             Rectangle {
-                id: background;
+                id: backgroundRectangle;
 
                 readonly property real margin: 10;
 
@@ -89,16 +91,31 @@ LazyLoader {
                 radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
                 opacity: 0;
 
-                Behavior on opacity {
-                    OpacityAnimator { duration: Config.options.appearance.animations.duration; }
+                OpacityAnimator {
+                    id: backgroundFadeIn;
+
+                    target: backgroundRectangle;
+                    from: this.target.opacity;
+                    to: 1;
+
+                    onStarted: volumeScope.show = true;
+                }
+
+                OpacityAnimator {
+                    id: backgroundFadeOut;
+
+                    target: backgroundRectangle;
+                    from: this.target.opacity;
+                    to: 0;
+
+                    onFinished: volumeScope.show = false;
                 }
 
                 RectangularShadow {
                     anchors.fill: parent;
 
                     blur: 1.2 * 10; // 1.2 for CSS blur as per RectangularShadow docs
-                    cached: true;
-                    radius: background.radius;
+                    radius: backgroundRectangle.radius;
                     spread: 10;
                     color: Qt.alpha("black", 0.75);
                     z: -100;
@@ -109,13 +126,13 @@ LazyLoader {
 
                     anchors {
                         left: parent.left;
-                        leftMargin: background.margin;
+                        leftMargin: backgroundRectangle.margin;
                         rightMargin: 5;
                         verticalCenter: parent.verticalCenter;
                     }
 
-                    width: background.height;
-                    height: background.height;
+                    width: backgroundRectangle.height;
+                    height: backgroundRectangle.height;
                     source: volumeScope.changeVolumeIcon();
                     asynchronousShapes: true;
                     preferredRendererType: VectorImage.CurveRenderer;
@@ -126,7 +143,7 @@ LazyLoader {
 
                     anchors {
                         right: parent.right;
-                        rightMargin: background.margin;
+                        rightMargin: backgroundRectangle.margin;
                         leftMargin: 5;
                         verticalCenter: parent.verticalCenter;
                     }
@@ -144,7 +161,11 @@ LazyLoader {
 
                     interval: Config.options.osd.volume.hideTimeout;
 
-                    onTriggered: background.opacity = 0;
+                    onTriggered: {
+                        backgroundFadeIn.stop();
+
+                        backgroundFadeOut.start();
+                    }
                 }
             }
         }
