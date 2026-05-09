@@ -5,46 +5,49 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Effects
 import QtQuick.VectorImage
+import QtQuick.Controls
 import qs.Common
-import qs.Prefabs.Animations
 
 LazyLoader {
     id: volumeRoot;
 
-    active: Config.options.osd.volume.enabled && Pipewire.ready && Pipewire.defaultAudioSink?.ready;
+    active: Config.options.osd.volume.enabled;
 
     Scope {
         id: volumeScope;
 
         readonly property real margin: 50;
+        property real volume: parseInt(Pipewire.defaultAudioSink?.audio.volume * 100);
 
-        property real volume: parseInt(Pipewire.defaultAudioSink?.audio?.volume * 100);
-
-        property bool muted: Pipewire.defaultAudioSink?.audio?.muted;
+        property bool muted: Pipewire.defaultAudioSink?.audio.muted;
         property bool show: false;
 
         function changeVolumeIcon(): string {
-            if (volumeScope.muted)
+            if (volumeScope.muted) {
                 return "root:/Icons/volume/volume_muted.svg";
-            else if (volumeScope.volume === 0)
+            }
+            else if (volumeScope.volume === 0) {
                 return "root:/Icons/volume/volume_zero.svg";
-            else if (volumeScope.volume > 0 && volumeScope.volume < 33)
+            }
+            else if (volumeScope.volume > 0 && volumeScope.volume < 33) {
                 return "root:/Icons/volume/volume_low.svg";
-            else if (volumeScope.volume >= 33 && volumeScope.volume < 66)
+            }
+            else if (volumeScope.volume >= 33 && volumeScope.volume < 66) {
                 return "root:/Icons/volume/volume_medium.svg";
-            else
-                return "root:/Icons/volume/volume_high.svg";
+            }
+
+            return "root:/Icons/volume/volume_high.svg";
         }
 
         Connections {
             target: Pipewire.defaultAudioSink?.audio;
 
             function onVolumeChanged() {
-                icon.source = volumeScope.changeVolumeIcon();
+                if (!volumeScope.show) {
+                    backgroundFadeOut.stop();
 
-                backgroundFadeOut.stop();
-
-                backgroundFadeIn.start();
+                    backgroundFadeIn.start();
+                }
 
                 toggleTimeout.restart();
             }
@@ -85,7 +88,12 @@ LazyLoader {
 
                 anchors.centerIn: parent;
 
-                width: icon.width + volumeText.width + (this.margin * 3);
+                width: {
+                    if (Config.options.osd.volume.style === "full")
+                        return icon.width + slider.width + volumeText.width + (this.margin * 4);
+                    else
+                        return icon.width + volumeText.width + (this.margin * 3);
+                }
                 height: 50;
                 color: Qt.alpha(Config.colors.background.normal, 0.75);
                 radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
@@ -127,15 +135,55 @@ LazyLoader {
                     anchors {
                         left: parent.left;
                         leftMargin: backgroundRectangle.margin;
-                        rightMargin: 5;
+                        rightMargin: backgroundRectangle.margin;
                         verticalCenter: parent.verticalCenter;
                     }
 
-                    width: backgroundRectangle.height;
-                    height: backgroundRectangle.height;
+                    width: 32;
+                    height: this.width;
                     source: volumeScope.changeVolumeIcon();
                     asynchronousShapes: true;
                     preferredRendererType: VectorImage.CurveRenderer;
+                }
+
+                Loader {
+                    id: slider;
+
+                    anchors.centerIn: parent;
+
+                    active: Config.options.osd.volume.style === "full";
+                    sourceComponent: Component {
+                        Slider {
+                            id: _slider;
+
+                            value: Pipewire.defaultAudioSink?.audio.volume;
+                            background: Rectangle {
+                                x: _slider.leftPadding;
+                                y: _slider.topPadding + (_slider.availableHeight / 2) - (height / 2);
+                                implicitWidth: 200;
+                                implicitHeight: 5;
+                                width: _slider.availableWidth;
+                                height: implicitHeight;
+                                radius: Config.options.appearance.rounding.enabled
+                                      ? Config.options.appearance.rounding.cornerRadius
+                                      : 0;
+                                color: Config.colors.general.inactive;
+
+                                Rectangle {
+                                    width: _slider.visualPosition * parent.width;
+                                    height: parent.height;
+                                    color: Config.colors.general.foreground;
+                                    radius: Config.options.appearance.rounding.enabled
+                                          ? Config.options.appearance.rounding.cornerRadius
+                                          : 0;
+                                }
+                            }
+                            handle: Rectangle {
+                                implicitWidth: 0;
+                                implicitHeight: this.implicitWidth;
+                            }
+                        }
+                    }
                 }
 
                 Text {
@@ -144,7 +192,7 @@ LazyLoader {
                     anchors {
                         right: parent.right;
                         rightMargin: backgroundRectangle.margin;
-                        leftMargin: 5;
+                        leftMargin: backgroundRectangle.margin;
                         verticalCenter: parent.verticalCenter;
                     }
 
@@ -155,17 +203,17 @@ LazyLoader {
                     text: `${volumeScope.volume}%`;
                     color: Config.colors.general.text;
                 }
+            }
 
-                Timer {
-                    id: toggleTimeout;
+            Timer {
+                id: toggleTimeout;
 
-                    interval: Config.options.osd.volume.hideTimeout;
+                interval: Config.options.osd.volume.hideTimeout;
 
-                    onTriggered: {
-                        backgroundFadeIn.stop();
+                onTriggered: {
+                    backgroundFadeIn.stop();
 
-                        backgroundFadeOut.start();
-                    }
+                    backgroundFadeOut.start();
                 }
             }
         }
