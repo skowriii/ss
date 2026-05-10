@@ -13,6 +13,7 @@ import qs.Modules.Settings.Pages.StatusBar
 import qs.Modules.Settings.Pages.Clock
 import qs.Modules.Settings.Pages.Workspaces
 import qs.Modules.Settings.Pages.SystemTray
+import qs.Modules.Settings.Pages.OSD
 
 Scope {
     Connections {
@@ -80,6 +81,7 @@ Scope {
                         ClockPageButton {}
                         WorkspacesPageButton {}
                         SystemTrayPageButton {}
+                        OSDPageButton {}
                     }
                 }
             }
