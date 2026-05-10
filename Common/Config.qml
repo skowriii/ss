@@ -84,9 +84,9 @@ Singleton {
             }
 
             property JsonObject osd: JsonObject {
+                property int hideTimeout: 1000;
                 property JsonObject volume: JsonObject {
                     property bool enabled: true;
-                    property int hideTimeout: 1000;
                     property string style: "compact"; // "full" | "compact"
                 }
             }
