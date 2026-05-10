@@ -82,6 +82,14 @@ Singleton {
                 property bool enabled: true;
                 property real spacing: 1;
             }
+
+            property JsonObject osd: JsonObject {
+                property int hideTimeout: 1000;
+                property JsonObject volume: JsonObject {
+                    property bool enabled: true;
+                    property string style: "full"; // "full" | "compact"
+                }
+            }
         }
     }
 

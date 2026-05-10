@@ -15,7 +15,7 @@ ScrollView {
             this.options[i].parent = pageColumn;
 
         for (let i = 0; i < this.options.length; i++) {
-            const component = Qt.createComponent("root:/Widgets/SSHorizontalRule.qml");
+            const component = Qt.createComponent("root:/Prefabs/Layout/SSHorizontalRule.qml");
             if (component.status === Component.Ready) {
                 temporaryOptions.push(this.options[i]);
 

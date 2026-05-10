@@ -4,7 +4,8 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
-import qs.Widgets
+import qs.Prefabs.Components
+import qs.Prefabs.Layout
 import qs.Modules.Settings.Pages.General
 import qs.Modules.Settings.Pages.Appearance
 import qs.Modules.Settings.Pages.Colors
@@ -12,6 +13,7 @@ import qs.Modules.Settings.Pages.StatusBar
 import qs.Modules.Settings.Pages.Clock
 import qs.Modules.Settings.Pages.Workspaces
 import qs.Modules.Settings.Pages.SystemTray
+import qs.Modules.Settings.Pages.OSD
 
 Scope {
     Connections {
@@ -79,6 +81,7 @@ Scope {
                         ClockPageButton {}
                         WorkspacesPageButton {}
                         SystemTrayPageButton {}
+                        OSDPageButton {}
                     }
                 }
             }
