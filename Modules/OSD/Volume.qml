@@ -208,7 +208,7 @@ LazyLoader {
             Timer {
                 id: toggleTimeout;
 
-                interval: Config.options.osd.volume.hideTimeout;
+                interval: Config.options.osd.hideTimeout;
 
                 onTriggered: {
                     backgroundFadeIn.stop();
