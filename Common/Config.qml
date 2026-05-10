@@ -87,7 +87,7 @@ Singleton {
                 property int hideTimeout: 1000;
                 property JsonObject volume: JsonObject {
                     property bool enabled: true;
-                    property string style: "compact"; // "full" | "compact"
+                    property string style: "full"; // "full" | "compact"
                 }
             }
         }
