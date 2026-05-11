@@ -160,8 +160,8 @@ Loader {
 
                             font {
                                 family: Config.options.general.font.family;
-                                pixelSize: workspaceIndicatorContainer.active ? Config.options.general.font.bigSize
-                                                                              : Config.options.general.font.normalSize;
+                                pixelSize: workspaceIndicatorContainer.active ? Config.options.statusBar.height * 0.5
+                                                                              : Config.options.statusBar.height * 0.4;
                             }
 
                             text: {
