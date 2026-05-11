@@ -1,6 +1,7 @@
 //@ pragma UseQApplication
 //@ pragma RespectSystemStyle
 //@ pragma Env QSG_RENDER_LOOP=threaded
+//@ pragma ShellId ss
 
 import Quickshell
 import qs.Modules.StatusBar
