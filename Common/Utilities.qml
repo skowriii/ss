@@ -15,9 +15,6 @@ Singleton {
     }
 
     function screenFor(monitor: HyprlandMonitor): ShellScreen {
-        Quickshell.screens.forEach(screen => {
-            if (screen.name === monitor.name)
-                return screen;
-        });
+        return Quickshell.screens.find(screen => screen.name === monitor.name);
     }
 }
