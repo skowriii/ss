@@ -36,6 +36,24 @@ Page {
     }
 
     Subsection {
+        title: "Text";
+
+        ColorDialog {
+            title: "Light";
+            value: Config.colors.text.light;
+
+            onValueChanged: Config.colors.text.light = this.value;
+        }
+
+        ColorDialog {
+            title: "Dark";
+            value: Config.colors.text.dark;
+
+            onValueChanged: Config.colors.text.dark = this.value;
+        }
+    }
+
+    Subsection {
         title: "Background";
 
         ColorDialog {

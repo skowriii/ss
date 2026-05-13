@@ -117,6 +117,11 @@ Singleton {
                 property color text: "#e4eff1";
             }
 
+            property JsonObject text: JsonObject {
+                property color light: "#e4eff1";
+                property color dark: "#1c2d30";
+            }
+
             property JsonObject background: JsonObject {
                 property color normal: "#111118";
                 property color light: "#343348";
