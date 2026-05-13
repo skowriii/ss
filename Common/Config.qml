@@ -114,7 +114,6 @@ Singleton {
                 property color foreground: "#78b0ba";
                 property color inactive: "#2b2a3c";
                 property color hovered: "#242331";
-                property color text: "#e4eff1";
             }
 
             property JsonObject text: JsonObject {

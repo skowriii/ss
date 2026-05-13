@@ -27,7 +27,7 @@ Item {
             pixelSize: Config.options.general.font.bigSize;
         }
         text: textInputRoot.title;
-        color: Config.colors.general.text;
+        color: Utilities.contrastTextColor(Config.colors.background.normal);
     }
 
     SSToolTip {
@@ -59,7 +59,7 @@ Item {
             }
             width: 500;
             text: textInputRoot.value;
-            color: Config.colors.general.text;
+            color: Utilities.contrastTextColor(backgroundClippingRectangle.color);
             padding: 10;
 
             onAccepted: textInputRoot.value = this.text;

@@ -31,7 +31,7 @@ Item {
         }
 
         text: dropdownRoot.title;
-        color: Config.colors.general.text;
+        color: Utilities.contrastTextColor(Config.colors.background.normal);
     }
 
     SSToolTip {

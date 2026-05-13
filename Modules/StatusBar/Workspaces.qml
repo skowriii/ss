@@ -170,7 +170,7 @@ Loader {
                                 else
                                     return workspacesRoot.baseIndex + workspaceIndicatorContainer.index;
                             }
-                            color: Config.colors.general.text;
+                            color: Utilities.contrastTextColor(workspaceIndicator.color);
                             visible: Config.options.workspaces.identificators.permanent || opacity > 0;
                             opacity: Config.options.workspaces.identificators.permanent ? 1 : 0;
 
@@ -196,6 +196,10 @@ Loader {
 
                             Behavior on opacity {
                                 OpacityAnimator { duration: Config.options.appearance.animations.duration; }
+                            }
+
+                            Behavior on color {
+                                ColorAnimation { duration: Config.options.appearance.animations.duration; }
                             }
 
                             GlobalShortcut {

@@ -26,13 +26,6 @@ Page {
 
             onValueChanged: Config.colors.general.hovered = this.value;
         }
-
-        ColorDialog {
-            title: "Text";
-            value: Config.colors.general.text;
-
-            onValueChanged: Config.colors.general.text = this.value;
-        }
     }
 
     Subsection {

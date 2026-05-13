@@ -204,7 +204,7 @@ LazyLoader {
                         pixelSize: Config.options.general.font.normalSize;
                     }
                     text: `${volumeScope.volume}%`;
-                    color: Config.colors.general.text;
+                    color: Utilities.contrastTextColor(backgroundRectangle.color);
                 }
             }
 

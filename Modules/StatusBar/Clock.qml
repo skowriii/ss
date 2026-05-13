@@ -88,7 +88,7 @@ Loader {
                     else
                         return Qt.formatTime(clock.date, clockRoot.defaultLocale);
                 }
-                color: Config.colors.general.text;
+                color: Utilities.contrastTextColor(clockBackground.color);
                 padding: 10;
 
                 onWidthChanged: clockBackground.width = this.width;
@@ -105,7 +105,7 @@ Loader {
                 }
 
                 text: Qt.formatDate(clock.date, clockRoot.defaultLocale);
-                color: Config.colors.general.text;
+                color: Utilities.contrastTextColor(clockBackground.color);
                 padding: 10;
                 opacity: 0;
                 visible: false;

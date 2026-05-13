@@ -47,7 +47,7 @@ ComboBox {
         rightPadding: dropdownRoot.indicator.width + dropdownRoot.spacing;
         text: dropdownRoot.displayText;
         font: dropdownRoot.font;
-        color: Config.colors.general.text;
+        color: Utilities.contrastTextColor(dropdownRoot.background.color);
         verticalAlignment: Text.AlignVCenter;
         elide: Text.ElideRight;
     }
@@ -123,7 +123,7 @@ ComboBox {
 
                     text: dropdownRoot.model[parent.index];
                     font: dropdownRoot.font;
-                    color: Config.colors.general.text;
+                    color: Utilities.contrastTextColor(parent.color);
                     leftPadding: dropdownRoot.padding;
                 }
 

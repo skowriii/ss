@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import Quickshell.Hyprland
+import QtQuick
 
 Singleton {
     // https://github.com/end-4/dots-hyprland/blob/main/dots/.config/quickshell/ii/modules/common/functions/FileUtils.qml#L12
@@ -16,5 +17,31 @@ Singleton {
 
     function screenFor(monitor: HyprlandMonitor): ShellScreen {
         return Quickshell.screens.find(screen => screen.name === monitor.name);
+    }
+
+    function linearizeColor(color: real): real {
+        if (color <= 0.04045)
+            return color / 12.92;
+
+        return Math.pow((color + 0.055) / 1.055, 2.4);
+    }
+
+    function getRelativeLuminance(color: color): real {
+        const R = linearizeColor(color.r);
+        const G = linearizeColor(color.g);
+        const B = linearizeColor(color.b);
+
+        return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+    }
+
+    function contrastTextColor(background: color): color {
+        const Y = getRelativeLuminance(background);
+        const whiteContrast = (1 + 0.05) / (Y + 0.05);
+        const blackContrast = (Y + 0.05) / (0 + 0.05);
+
+        if (whiteContrast > blackContrast)
+            return Config.colors.text.light;
+
+        return Config.colors.text.dark;
     }
 }

@@ -29,7 +29,7 @@ Item {
         }
 
         text: colorDialogRoot.title;
-        color: Config.colors.general.text;
+        color: Utilities.contrastTextColor(Config.colors.background.normal);
     }
 
     SSToolTip {
@@ -77,7 +77,7 @@ Item {
 
             width: parent.width - colorPreview.width - (colorPreview.anchors.rightMargin * 2);
             text: colorDialogRoot.value;
-            color: Config.colors.general.text;
+            color: Utilities.contrastTextColor(backgroundClippingRectangle.color);
             padding: 10;
             maximumLength: this.text.startsWith("#") ? 7 : 11;
             validator: RegularExpressionValidator {

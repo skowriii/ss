@@ -52,7 +52,7 @@ Scope {
                     }
 
                     text: "Settings";
-                    color: Config.colors.general.text;
+                    color: Utilities.contrastTextColor(settingsSidebar.color);
                     topPadding: 25;
                 }
 

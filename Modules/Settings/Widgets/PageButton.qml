@@ -29,7 +29,7 @@ Rectangle {
         }
 
         text: pageButtonRoot.name;
-        color: Config.colors.general.text;
+        color: Utilities.contrastTextColor(pageButtonRoot.color);
     }
 
     MouseArea {
