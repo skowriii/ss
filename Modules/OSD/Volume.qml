@@ -149,6 +149,14 @@ LazyLoader {
                     Fade on source {}
                 }
 
+                MultiEffect {
+                    anchors.fill: icon;
+
+                    source: icon;
+                    colorization: 1.0;
+                    colorizationColor: Utilities.contrastTextColor(backgroundRectangle.color);
+                }
+
                 Loader {
                     id: slider;
 
