@@ -57,17 +57,17 @@ ss_check_running_instance()
 ss_start()
 {
     case $1 in
-        no-duplicate|nd)
+        -n|--no-duplicate)
             echo $1 > $ss_start_mode_file
 
             qs -c $ss_config_name -n
             ;;
-        daemonized|d)
+        -d|--daemonized)
             echo $1 > $ss_start_mode_file
 
             qs -c $ss_config_name -d
             ;;
-        no-duplicate-daemonized|ndd)
+        -a|--no-duplicate-daemonized)
             echo $1 > $ss_start_mode_file
 
             qs -c $ss_config_name -n -d
@@ -97,9 +97,9 @@ ss_help()
     echo "    -k, --kill [restart]         Kill/Restart an ss instance"
     echo
     echo "Modes:"
-    echo "    nd,  no-duplicate            Exit immediately if another instance of ss is running"
-    echo "    d,   daemonized              Detach ss instance from the terminal"
-    echo "    ndd, no-duplicate-daemonized Start ss in both \"no-duplicate\" and \"daemonized\" modes"
+    echo "    -n, --no-duplicate            Exit immediately if another instance of ss is running"
+    echo "    -d, --daemonized              Detach ss instance from the terminal"
+    echo "    -a, --no-duplicate-daemonized Start ss in both \"no-duplicate\" and \"daemonized\" modes"
 
     exit 0
 }
