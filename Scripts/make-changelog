@@ -19,6 +19,18 @@ def create_section(section_name: str, changes: dict[str, str]) -> str:
 
     return section
 
+def check_eligibility(change: str) -> int:
+    eligible: list[str] = ["feat", "fix"]
+
+    for item in eligible:
+        if change.startswith(item):
+            if change.find("sscli") != -1:
+                return 0
+            else:
+                return 1
+
+    return -1
+
 if __name__ == "__main__":
     print("Getting start point...")
     start_hash: str = run("git log --pretty='format:%H %s' | grep 'version:' | awk 'NR == 1 { print $1 }'")
@@ -36,9 +48,9 @@ if __name__ == "__main__":
         description: str = change.split(' ')[1:]
         description = ' '.join(description)
 
-        if description.find("sscli") != -1:
+        if check_eligibility(description) == 0:
             sscli_changes[hash] = description
-        else:
+        elif check_eligibility(description) == 1:
             ss_changes[hash] = description
 
     print("Creating changelog...")
