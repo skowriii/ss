@@ -87,14 +87,14 @@ ss_start()
 ss_help()
 {
     echo "sscli - wrapper over Quickshell CLI for easier interaction with ss"
-    echo "Usage: sscli [-h | -v | -s | -l | -k]"
+    echo "Usage: sscli [h | help] [v | version] [s | start] [l | log] [k | kill]"
     echo
     echo "Options:"
-    echo "    -h, --help                   Show this message and exit"
-    echo "    -v, --version                Show versions for both ss and sscli and exit"
-    echo "    -s, --start <Mode>           Start ss in an optional mode"
-    echo "    -l, --log                    Show ss log from quickshell"
-    echo "    -k, --kill [restart]         Kill/Restart an ss instance"
+    echo "    h, help                     Show this message and exit"
+    echo "    v, version                  Show versions for both ss and sscli and exit"
+    echo "    s, start   <Mode>           Start ss in an optional mode"
+    echo "    l, log     [-f | --follow]  Show ss log from quickshell"
+    echo "    k, kill    [-r | --restart] Kill/Restart an ss instance"
     echo
     echo "Modes:"
     echo "    -n, --no-duplicate            Exit immediately if another instance of ss is running"
@@ -125,26 +125,26 @@ ss_main()
     fi
 
     case $1 in
-        -h|--help|"")
+        h|help|"")
             ss_help
             ;;
-        -v|--version)
+        v|version)
             ss_version
             ;;
-        -s|--start)
+        s|start)
             ss_start $2
             ;;
-        -l|--log)
+        l|log)
             ss_get_instance
 
             qs log -f -i $ss_instance_ID
             ;;
-        -k|--kill)
+        k|kill)
             ss_get_instance
 
             qs kill -i $ss_instance_ID
 
-            if [[ $2 = "restart" ]]; then
+            if [[ "$2" == "-r" ]] || [[ "$2" == "--restart" ]]; then
                 ss_start $ss_start_mode
             fi
             ;;
