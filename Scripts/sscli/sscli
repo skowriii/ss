@@ -93,7 +93,7 @@ ss_help()
     echo "    h, help                     Show this message and exit"
     echo "    v, version                  Show versions for both ss and sscli and exit"
     echo "    s, start   <Mode>           Start ss in an optional mode"
-    echo "    l, log     [-f | --follow]  Show ss log from quickshell"
+    echo "    l, log     [-f | --follow]  Print/Follow ss log from quickshell"
     echo "    k, kill    [-r | --restart] Kill/Restart an ss instance"
     echo
     echo "Modes:"
