@@ -137,7 +137,11 @@ ss_main()
         l|log)
             ss_get_instance
 
-            qs log -f -i $ss_instance_ID
+            if [[ "$2" == "-f" ]] || [[ "$2" == "--follow" ]]; then
+                qs log -f -i $ss_instance_ID
+            else
+                qs log -i $ss_instance_ID
+            fi
             ;;
         k|kill)
             ss_get_instance
