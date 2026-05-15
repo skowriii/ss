@@ -15,7 +15,7 @@ def create_section(section_name: str, changes: dict[str, str]) -> str:
         section = f"\n## {section_name}\n"
 
         for hash, description in changes.items():
-            section += f"- {description} ([{hash[:10]}](https://codeberg.org/skowriii/commit/{hash}))\n"
+            section += f"- {description} ([{hash[:10]}](https://codeberg.org/skowriii/ss/commit/{hash}))\n"
 
     return section
 
