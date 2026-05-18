@@ -132,8 +132,8 @@ Loader {
 
                             onClicked: {
                                 if (!workspaceIndicatorContainer.active)
-                                    Hyprland.dispatch(`workspace ${workspacesRoot.baseIndex +
-                                                                   workspaceIndicatorContainer.index}`);
+                                    Hyprland.dispatch(`hl.dsp.focus({ workspace = "${workspacesRoot.baseIndex +
+                                                      workspaceIndicatorContainer.index}" })`);
                             }
                             onEntered: {
                                 if (!workspaceIndicatorContainer.active) {
