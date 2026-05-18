@@ -27,6 +27,8 @@ def check_eligibility(change: str) -> int:
         if change.startswith(item):
             if change.find("sscli") != -1:
                 return 0
+            elif change.find("Scripts") != -1:
+                continue
             else:
                 return 1
 
