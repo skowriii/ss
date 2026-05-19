@@ -25,10 +25,10 @@ def check_eligibility(change: str) -> int:
 
     for item in eligible:
         if change.startswith(item):
-            if change.find("sscli") != -1:
-                return 0
-            elif change.find("Scripts") != -1:
+            if change.find("Scripts") != -1:
                 continue
+            elif change.find("sscli") != -1:
+                return 0
             else:
                 return 1
 
