@@ -14,6 +14,7 @@ import qs.Modules.Settings.Pages.Clock
 import qs.Modules.Settings.Pages.Workspaces
 import qs.Modules.Settings.Pages.SystemTray
 import qs.Modules.Settings.Pages.OSD
+import qs.Modules.Settings.Pages.PowerMenu
 
 Scope {
 	Connections {
@@ -82,6 +83,7 @@ Scope {
 						WorkspacesPageButton {}
 						SystemTrayPageButton {}
 						OSDPageButton {}
+						PowerMenuPageButton {}
 					}
 				}
 			}

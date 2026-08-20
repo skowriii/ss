@@ -7,11 +7,14 @@ import Quickshell
 import qs.Modules.StatusBar
 import qs.Modules.Settings
 import qs.Modules.OSD
+import qs.Modules.PowerMenu
 
 ShellRoot {
-    StatusBar {}
+	StatusBar {}
 
-    Settings {}
+	Settings {}
 
-    Volume {}
+	Volume {}
+
+	PowerMenu {}
 }

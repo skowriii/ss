@@ -16,136 +16,141 @@ import QtQuick
  */
 
 Singleton {
-    property alias options: configJsonAdapter;
-    property alias colors: colorsJsonAdapter;
+	property alias options: configJsonAdapter;
+	property alias colors: colorsJsonAdapter;
 
-    FileView {
-        id: configFileView;
+	FileView {
+		id: configFileView;
 
-        path: FilePath.shellConfig;
-        watchChanges: true;
+		path: FilePath.shellConfig;
+		watchChanges: true;
 
-        onFileChanged: this.reload();
-        onAdapterUpdated: this.writeAdapter();
-        onLoadFailed: error => {
-            if (error === FileViewError.FileNotFound) {
-                this.writeAdapter();
-            }
-        }
+		onFileChanged: this.reload();
+		onAdapterUpdated: this.writeAdapter();
+		onLoadFailed: error => {
+			if (error === FileViewError.FileNotFound) {
+				this.writeAdapter();
+			}
+		}
 
-        JsonAdapter {
-            id: configJsonAdapter;
+		JsonAdapter {
+			id: configJsonAdapter;
 
-            property JsonObject general: JsonObject {
-                property JsonObject font: JsonObject {
-                    property string family: "JetBrains Mono Nerd Font Propo";
-                    property int hugeSize: 32;
-                    property int bigSize: 24;
-                    property int normalSize: 16;
-                    property int smallSize: 12;
-                }
-                property int hoverDelay: 350;
-                property bool settingsButton: true;
-            }
+			property JsonObject general: JsonObject {
+				property JsonObject font: JsonObject {
+					property string family: "JetBrains Mono Nerd Font Propo";
+					property int hugeSize: 32;
+					property int bigSize: 24;
+					property int normalSize: 16;
+					property int smallSize: 12;
+				}
+				property int hoverDelay: 350;
+				property bool settingsButton: true;
+			}
 
-            property JsonObject appearance: JsonObject {
-                property JsonObject rounding: JsonObject {
-                    property bool enabled: true;
-                    property real cornerRadius: 10;
-                }
-                property JsonObject animations: JsonObject {
-                    property int duration: 150;
-                }
-            }
+			property JsonObject appearance: JsonObject {
+				property JsonObject rounding: JsonObject {
+					property bool enabled: true;
+					property real cornerRadius: 10;
+				}
+				property JsonObject animations: JsonObject {
+					property int duration: 150;
+				}
+			}
 
-            property JsonObject statusBar: JsonObject {
-                property string position: "top"; // "top" | "bottom"
-                property int height: 50;
-            }
+			property JsonObject statusBar: JsonObject {
+				property string position: "top"; // "top" | "bottom"
+				property int height: 50;
+			}
 
-            property JsonObject clock: JsonObject {
-                property bool enabled: true;
-                property bool showSeconds: false;
-                property string customFormat: "";
-            }
+			property JsonObject clock: JsonObject {
+				property bool enabled: true;
+				property bool showSeconds: false;
+				property string customFormat: "";
+			}
 
-            property JsonObject workspaces: JsonObject {
-                property bool enabled: true;
-                property bool hideEmpty: false;
-                property JsonObject identificators: JsonObject {
-                    property bool permanent: true;
-                    property string activationMethod: "hold"; // "hold" | "toggle"
-                }
-            }
+			property JsonObject workspaces: JsonObject {
+				property bool enabled: true;
+				property bool hideEmpty: false;
+				property JsonObject identificators: JsonObject {
+					property bool permanent: true;
+					property string activationMethod: "hold"; // "hold" | "toggle"
+				}
+			}
 
-            property JsonObject systemTray: JsonObject {
-                property bool enabled: true;
-                property real spacing: 1;
-            }
+			property JsonObject systemTray: JsonObject {
+				property bool enabled: true;
+				property real spacing: 1;
+			}
 
-            property JsonObject osd: JsonObject {
-                property int hideTimeout: 1000;
-                property JsonObject volume: JsonObject {
-                    property bool enabled: true;
-                    property string style: "full"; // "full" | "compact"
-                }
-            }
-        }
-    }
+			property JsonObject osd: JsonObject {
+				property int hideTimeout: 1000;
+				property JsonObject volume: JsonObject {
+					property bool enabled: true;
+					property string style: "full"; // "full" | "compact"
+				}
+			}
 
-    FileView {
-        id: colorsFileView;
+			property JsonObject powerMenu: JsonObject {
+				property bool enabled: true;
+				property bool button: true;
+			}
+		}
+	}
 
-        path: FilePath.shellColorsConfig;
-        watchChanges: true;
+	FileView {
+		id: colorsFileView;
 
-        onFileChanged: this.writeAdapter();
-        onAdapterUpdated: this.writeAdapter();
-        onLoadFailed: error => {
-            if (error === FileViewError.FileNotFound) {
-                this.writeAdapter();
-            }
-        }
+		path: FilePath.shellColorsConfig;
+		watchChanges: true;
 
-        JsonAdapter {
-            id: colorsJsonAdapter;
+		onFileChanged: this.writeAdapter();
+		onAdapterUpdated: this.writeAdapter();
+		onLoadFailed: error => {
+			if (error === FileViewError.FileNotFound) {
+				this.writeAdapter();
+			}
+		}
 
-            property JsonObject general: JsonObject {
-                property color foreground: "#78b0ba";
-                property color inactive: "#2b2a3c";
-                property color hovered: "#242331";
-            }
+		JsonAdapter {
+			id: colorsJsonAdapter;
 
-            property JsonObject text: JsonObject {
-                property color light: "#e4eff1";
-                property color dark: "#1c2d30";
-            }
+			property JsonObject general: JsonObject {
+				property color foreground: "#78b0ba";
+				property color inactive: "#2b2a3c";
+				property color hovered: "#242331";
+			}
 
-            property JsonObject background: JsonObject {
-                property color normal: "#111118";
-                property color light: "#343348";
-                property color dark: "#1a1924"
-            }
+			property JsonObject text: JsonObject {
+				property color light: "#e4eff1";
+				property color dark: "#1c2d30";
+			}
 
-            property JsonObject border: JsonObject {
-                property color active: "#4e4c6b";
-            }
+			property JsonObject background: JsonObject {
+				property color normal: "#111118";
+				property color light: "#343348";
+				property color dark: "#1a1924"
+			}
 
-            property JsonObject button: JsonObject {
-                property color background: "#2b2a3c";
-            }
+			property JsonObject border: JsonObject {
+				property color active: "#4e4c6b";
+			}
 
-            property JsonObject dropdown: JsonObject {
-                property color background: "#1a1924";
-            }
+			property JsonObject button: JsonObject {
+				property color background: "#2b2a3c";
+			}
 
-            property JsonObject workspaces: JsonObject {
-                property color urgent: "#ba7884";
-            }
+			property JsonObject dropdown: JsonObject {
+				property color background: "#1a1924";
+			}
 
-            property JsonObject horizontalRule: JsonObject {
-                property color background: "#242331";
-            }
-        }
-    }
+			property JsonObject workspaces: JsonObject {
+				property color urgent: "#ba7884";
+			}
+
+			property JsonObject horizontalRule: JsonObject {
+				property color background: "#242331";
+			}
+		}
+	}
 }
