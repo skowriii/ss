@@ -9,9 +9,9 @@ import qs.Modules.Settings
 import qs.Modules.OSD
 
 ShellRoot {
-    StatusBar {}
+	StatusBar {}
 
-    Settings {}
+	Settings {}
 
-    Volume {}
+	Volume {}
 }
