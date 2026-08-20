@@ -5,5 +5,5 @@ import Quickshell
 import QtQuick
 
 Singleton {
-    signal settingsButtonClicked(mouse: MouseEvent);
+	signal settingsButtonClicked(mouse: MouseEvent);
 }
