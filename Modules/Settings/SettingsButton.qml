@@ -7,6 +7,7 @@ Loader {
 	sourceComponent: Component {
 		SSButton {
 			iconSource: "root:/Icons/gear/gear.svg";
+			implicitHeight: Config.options.statusBar.height;
 
 			onClicked: mouse => SettingsSignals.settingsButtonClicked(mouse);
 		}

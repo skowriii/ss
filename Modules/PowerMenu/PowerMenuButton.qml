@@ -7,6 +7,7 @@ Loader {
 	sourceComponent: Component {
 		SSButton {
 			iconSource: "root:/Icons/powermenu/shutdown.svg";
+			implicitHeight: Config.options.statusBar.height;
 
 			onClicked: mouse => PowerMenuSignals.powerMenuButtonClicked(mouse);
 		}

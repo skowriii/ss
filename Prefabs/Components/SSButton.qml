@@ -25,7 +25,7 @@ Rectangle {
         else
             return this.activeImage.width * 2;
     }
-    height: Config.options.statusBar.height * 0.8;
+    height: this.implicitHeight * 0.8;
     color: Config.colors.general.inactive;
     radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
@@ -57,7 +57,7 @@ Rectangle {
 
         anchors.centerIn: parent;
 
-        width: Config.options.statusBar.height * 0.5;
+        width: buttonRoot.implicitHeight * 0.5;
         height: this.width;
         active: !buttonRoot.iconSource.endsWith(".svg");
         sourceComponent: Component {
@@ -70,7 +70,7 @@ Rectangle {
 
         anchors.centerIn: parent;
 
-        width: Config.options.statusBar.height * 0.5;
+        width: buttonRoot.implicitHeight * 0.5;
         height: this.width;
         active: buttonRoot.iconSource.endsWith(".svg");
         sourceComponent: Component {
