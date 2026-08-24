@@ -4,41 +4,41 @@ import qs.Common
 import qs.Modules.Settings.Widgets
 
 Scope {
-    id: pageManagerRoot;
+	id: pageManagerRoot;
 
-    default property list<PageButton> buttons;
+	default property list<PageButton> buttons;
 
-    property int currentIndex: 0;
+	property int currentIndex: 0;
 
-    property string current;
+	property string current;
 
-    function handleSelection(name: string) {
-        let newIndex = -1;
+	function handleSelection(name: string) {
+		let newIndex = -1;
 
-        for (let i = 0; i < buttons.length; i++) {
-            if (buttons[i].name === name) {
-                newIndex = i;
+		for (let i = 0; i < buttons.length; i++) {
+			if (buttons[i].name === name) {
+				newIndex = i;
 
-                break;
-            }
-        }
+				break;
+			}
+		}
 
-        buttons[currentIndex].color = Config.colors.button.background;
-        buttons[currentIndex].selected = false;
+		buttons[currentIndex].color = Config.colors.button.background;
+		buttons[currentIndex].selected = false;
 
-        buttons[newIndex].color = Config.colors.general.foreground;
-        buttons[newIndex].selected = true;
+		buttons[newIndex].color = Config.colors.general.foreground;
+		buttons[newIndex].selected = true;
 
-        const nameNoWhitespace = buttons[newIndex].name.replace(/\s/g, "");
-        current = `root:/Modules/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
+		const nameNoWhitespace = buttons[newIndex].name.replace(/\s/g, "");
+		current = `root:/Modules/Settings/Pages/${nameNoWhitespace}/${nameNoWhitespace}Page.qml`;
 
-        currentIndex = newIndex;
-    }
+		currentIndex = newIndex;
+	}
 
-    Component.onCompleted: {
-        this.handleSelection(this.buttons[this.currentIndex].name);
+	Component.onCompleted: {
+		this.handleSelection(this.buttons[this.currentIndex].name);
 
-        for (const button of this.buttons)
-            button.pageSelected.connect(this.handleSelection);
-    }
+		for (const button of this.buttons)
+		button.pageSelected.connect(this.handleSelection);
+	}
 }

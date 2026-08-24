@@ -3,57 +3,57 @@ import qs.Common
 import qs.Prefabs.Components
 
 Item {
-    id: dropdownRoot;
+	id: dropdownRoot;
 
-    required property string title;
+	required property string title;
 
-    required property list<string> values;
+	required property list<string> values;
 
-    property string activated;
-    property string currentActivated: values[0];
+	property string activated;
+	property string currentActivated: values[0];
 
-    property alias tip: toolTip.information;
+	property alias tip: toolTip.information;
 
-    width: parent.width;
-    height: childrenRect.height;
+	width: parent.width;
+	height: childrenRect.height;
 
-    Text {
-        id: titleText;
+	Text {
+		id: titleText;
 
-        anchors {
-            left: parent.left;
-            verticalCenter: dropdown.verticalCenter;
-        }
+		anchors {
+			left: parent.left;
+			verticalCenter: dropdown.verticalCenter;
+		}
 
-        font {
-            family: Config.options.general.font.family;
-            pixelSize: Config.options.general.font.bigSize;
-        }
+		font {
+			family: Config.options.general.font.family;
+			pixelSize: Config.options.general.font.bigSize;
+		}
 
-        text: dropdownRoot.title;
-        color: Utilities.contrastTextColor(Config.colors.background.normal);
-    }
+		text: dropdownRoot.title;
+		color: Utilities.contrastTextColor(Config.colors.background.normal);
+	}
 
-    SSToolTip {
-        id: toolTip;
+	SSToolTip {
+		id: toolTip;
 
-        anchors {
-            left: titleText.right;
-            verticalCenter: titleText.verticalCenter;
-            leftMargin: 10;
-        }
-    }
+		anchors {
+			left: titleText.right;
+			verticalCenter: titleText.verticalCenter;
+			leftMargin: 10;
+		}
+	}
 
-    SSDropdown {
-        id: dropdown;
+	SSDropdown {
+		id: dropdown;
 
-        anchors.right: parent.right;
+		anchors.right: parent.right;
 
-        model: dropdownRoot.values;
-        currentValue: dropdownRoot.currentActivated;
+		model: dropdownRoot.values;
+		currentValue: dropdownRoot.currentActivated;
 
-        onActivated: index => {
-            dropdownRoot.activated = this.model[index];
-        }
-    }
+		onActivated: index => {
+			dropdownRoot.activated = this.model[index];
+		}
+	}
 }

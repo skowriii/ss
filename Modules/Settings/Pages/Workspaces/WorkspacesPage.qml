@@ -3,84 +3,84 @@ import qs.Common
 import qs.Modules.Settings.Widgets
 
 Page {
-    Subsection {
-        Dropdown {
-            title: "Enabled";
-            values: ["true", "false"];
+	Subsection {
+		Dropdown {
+			title: "Enabled";
+			values: ["true", "false"];
 
-            onActivatedChanged: {
-                if (this.activated === this.values[0])
-                    Config.options.workspaces.enabled = true;
-                else
-                    Config.options.workspaces.enabled = false;
-            }
+			onActivatedChanged: {
+				if (this.activated === this.values[0])
+				Config.options.workspaces.enabled = true;
+				else
+				Config.options.workspaces.enabled = false;
+			}
 
-            Component.onCompleted: this.currentActivated = Config.options.workspaces.enabled === true ? this.values[0]
-                                                                                                      : this.values[1];
-        }
+			Component.onCompleted: this.currentActivated = Config.options.workspaces.enabled === true ? this.values[0]
+				: this.values[1];
+		}
 
-        Dropdown {
-            title: "Empty";
-            tip: "Controls if indicators of workspaces with no active windows should be hidden."
-            values: ["hide", "show"];
+		Dropdown {
+			title: "Empty";
+			tip: "Controls if indicators of workspaces with no active windows should be hidden."
+			values: ["hide", "show"];
 
-            onActivatedChanged: {
-                if (this.activated === this.values[0])
-                    Config.options.workspaces.hideEmpty = true;
-                else
-                    Config.options.workspaces.hideEmpty = false;
-            }
+			onActivatedChanged: {
+				if (this.activated === this.values[0])
+				Config.options.workspaces.hideEmpty = true;
+				else
+				Config.options.workspaces.hideEmpty = false;
+			}
 
-            Component.onCompleted: {
-                if (Config.options.workspaces.hideEmpty)
-                    this.currentActivated = this.values[0];
-                else
-                    this.currentActivated = this.values[1];
-            }
-        }
-    }
+			Component.onCompleted: {
+				if (Config.options.workspaces.hideEmpty)
+				this.currentActivated = this.values[0];
+				else
+				this.currentActivated = this.values[1];
+			}
+		}
+	}
 
-    Subsection {
-        title: "Identificators";
+	Subsection {
+		title: "Identificators";
 
-        Dropdown {
-            title: "Permanent";
-            tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
-            values: ["enable", "disable"];
+		Dropdown {
+			title: "Permanent";
+			tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
+			values: ["enable", "disable"];
 
-            onActivatedChanged: {
-                if (this.activated === this.values[0])
-                    Config.options.workspaces.identificators.permanent = true;
-                else
-                    Config.options.workspaces.identificators.permanent = false;
-            }
+			onActivatedChanged: {
+				if (this.activated === this.values[0])
+				Config.options.workspaces.identificators.permanent = true;
+				else
+				Config.options.workspaces.identificators.permanent = false;
+			}
 
-            Component.onCompleted: {
-                if (Config.options.workspaces.identificators.permanent)
-                    this.currentActivated = this.values[0];
-                else
-                    this.currentActivated = this.values[1];
-            }
-        }
+			Component.onCompleted: {
+				if (Config.options.workspaces.identificators.permanent)
+				this.currentActivated = this.values[0];
+				else
+				this.currentActivated = this.values[1];
+			}
+		}
 
-        Dropdown {
-            title: "Activation Method";
-            tip: `What way should IDs be shown. Requires "Permanent" option to be disabled.`
-            values: ["hold", "toggle"];
+		Dropdown {
+			title: "Activation Method";
+			tip: `What way should IDs be shown. Requires "Permanent" option to be disabled.`
+			values: ["hold", "toggle"];
 
-            onActivatedChanged: {
-                if (this.activated === this.values[0])
-                    Config.options.workspaces.identificators.activationMethod = "hold";
-                else
-                    Config.options.workspaces.identificators.activationMethod = "toggle";
-            }
+			onActivatedChanged: {
+				if (this.activated === this.values[0])
+				Config.options.workspaces.identificators.activationMethod = "hold";
+				else
+				Config.options.workspaces.identificators.activationMethod = "toggle";
+			}
 
-            Component.onCompleted: {
-                if (Config.options.workspaces.identificators.activationMethod === "hold")
-                    this.currentActivated = this.values[0];
-                else
-                    this.currentActivated = this.values[1];
-            }
-        }
-    }
+			Component.onCompleted: {
+				if (Config.options.workspaces.identificators.activationMethod === "hold")
+				this.currentActivated = this.values[0];
+				else
+				this.currentActivated = this.values[1];
+			}
+		}
+	}
 }
