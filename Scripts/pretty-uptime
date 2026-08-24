@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+if ! uptime --pretty 2>/dev/null; then
+	uptime | awk '{ print $3 }' | awk -F ':' '{ printf "up %s hours %s minutes", $1, $2 }' | sed 's/,//g'
+fi

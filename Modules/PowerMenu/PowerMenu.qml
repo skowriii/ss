@@ -35,6 +35,7 @@ Scope {
 
 			WlrLayershell.namespace: "ss:powerMenu";
 			WlrLayershell.layer: WlrLayer.Overlay;
+			WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive;
 
 			exclusionMode: ExclusionMode.Ignore;
 			color: "#aa000000";
@@ -45,9 +46,20 @@ Scope {
 				anchors.centerIn: parent;
 
 				color: Config.colors.background.normal;
-				width: powerMenuButtons.width + 25;
+				width: powerMenuButtons.width + 50;
 				height: 250;
 				radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+
+				SSProcessText {
+					anchors {
+						horizontalCenter: parent.horizontalCenter;
+						bottom: powerMenuButtons.top;
+						bottomMargin: 25;
+					}
+
+					command: [ "whoami" ];
+					text: "Goodbye, {command}";
+				}
 
 				Row {
 					id: powerMenuButtons;
@@ -86,6 +98,16 @@ Scope {
 							}
 						}
 					}
+				}
+
+				SSProcessText {
+					anchors {
+						horizontalCenter: parent.horizontalCenter;
+						top: powerMenuButtons.bottom;
+						topMargin: 25;
+					}
+
+					command: ["sh", "-c", "Scripts/pretty-uptime"];
 				}
 			}
 		}
