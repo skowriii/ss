@@ -5,5 +5,6 @@ import Quickshell
 import QtQuick
 
 Singleton {
-	signal powerMenuButtonClicked(mouse: MouseEvent);
+	signal buttonClicked(mouse: MouseEvent);
+	signal commandsChanged(numberOfCommands: int);
 }

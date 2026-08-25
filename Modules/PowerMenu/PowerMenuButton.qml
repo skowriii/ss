@@ -12,4 +12,16 @@ Loader {
 			onClicked: mouse => PowerMenuSignals.powerMenuButtonClicked(mouse);
 		}
 	}
+
+	Connections {
+		target: PowerMenuSignals;
+
+		function onCommandsChanged(numberOfCommands: int) {
+			if (numberOfCommands <= 0) {
+				root.active = false;
+			} else {
+				root.active = true;
+			}
+		}
+	}
 }

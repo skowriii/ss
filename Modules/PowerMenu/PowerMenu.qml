@@ -9,6 +9,30 @@ Scope {
 	id: powerMenuRoot;
 
 	readonly property list<string> commands: [ "shutdown", "reboot", "lock", "logout", "sleep" ];
+	readonly property var model: {
+		const powerMenuCommands = Config.options.powerMenu.commands;
+
+		let model = [];
+
+		for (const cmdName in powerMenuCommands) {
+			if (powerMenuRoot.commands.some(name => name === cmdName) && powerMenuCommands[cmdName] !== '') {
+				model.push({
+					name: cmdName,
+					command: powerMenuCommands[cmdName]
+				});
+			}
+		}
+
+		if (model.length <= 0) {
+			PowerMenuSignals.commandsChanged(0);
+
+			return [];
+		}
+
+		PowerMenuSignals.commandsChanged(model.length);
+
+		return model;
+	}
 
 	property bool open: false;
 
@@ -23,7 +47,7 @@ Scope {
 	LazyLoader {
 		id: powerMenuLazyLoader;
 
-		active: powerMenuRoot.open;
+		active: powerMenuRoot.model.length > 0 && powerMenuRoot.open;
 
 		PanelWindow {
 			anchors {
@@ -69,22 +93,7 @@ Scope {
 					spacing: 5;
 
 					Repeater {
-						model: {
-							const powerMenuCommands = Config.options.powerMenu.commands;
-
-							let commands = [];
-
-							for (const cmdName in powerMenuCommands) {
-								if (powerMenuRoot.commands.some(name => name === cmdName) && powerMenuCommands[cmdName] !== '') {
-									commands.push({
-										name: cmdName,
-										command: powerMenuCommands[cmdName]
-									});
-								}
-							}
-
-							return commands;
-						}
+						model: powerMenuRoot.model;
 
 						SSButton {
 							required property string name;
@@ -120,6 +129,10 @@ Scope {
 		description: "Open PowerMenu.";
 		appid: "ss";
 
-		onPressed: powerMenuRoot.open = !powerMenuRoot.open;
+		onPressed: {
+			if (powerMenuRoot.model.length > 0) {
+				powerMenuRoot.open = !powerMenuRoot.open;
+			}
+		}
 	}
 }
