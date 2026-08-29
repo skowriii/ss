@@ -8,20 +8,16 @@ import qs.Prefabs.Components
 Scope {
 	id: powerMenuRoot;
 
-	readonly property list<string> commands: [ "shutdown", "reboot", "lock", "logout", "sleep" ];
 	readonly property var model: {
 		const powerMenuCommands = Config.options.powerMenu.commands;
 
 		let model = [];
 
-		for (const cmdName in powerMenuCommands) {
-			if (powerMenuRoot.commands.some(name => name === cmdName) && powerMenuCommands[cmdName] !== '') {
-				model.push({
-					name: cmdName,
-					command: powerMenuCommands[cmdName]
-				});
+		powerMenuCommands.forEach(({ name, command, askForConfirmation }) => {
+			if (command !== null && command !== undefined && command.length > 0) {
+				model.push({ name, command, askForConfirmation });
 			}
-		}
+		});
 
 		if (model.length <= 0) {
 			PowerMenuSignals.commandsChanged(0);
@@ -39,13 +35,23 @@ Scope {
 	Connections {
 		target: PowerMenuSignals;
 
-		function onPowerMenuButtonClicked() {
-			powerMenuRoot.open = true;
+		function onButtonClicked() {
+			powerMenuRoot.open = !powerMenuRoot.open;
+			powerMenuLazyLoader.buttonVisible = !powerMenuLazyLoader.buttonVisible;
+		}
+
+		function onTransmitPosition(x: real, y: real) {
+			powerMenuLazyLoader.buttonX = x;
+			powerMenuLazyLoader.buttonY = y;
 		}
 	}
 
 	LazyLoader {
 		id: powerMenuLazyLoader;
+
+		property real buttonX: -100;
+		property real buttonY: -100;
+		property bool buttonVisible: false;
 
 		active: powerMenuRoot.model.length > 0 && powerMenuRoot.open;
 
@@ -64,6 +70,11 @@ Scope {
 			exclusionMode: ExclusionMode.Ignore;
 			color: "#aa000000";
 
+			PowerMenuButton {
+				x: powerMenuLazyLoader.buttonX;
+				y: powerMenuLazyLoader.buttonY;
+				visible: powerMenuLazyLoader.buttonVisible;
+			}
 			Rectangle {
 				id: powerMenuBackground;
 

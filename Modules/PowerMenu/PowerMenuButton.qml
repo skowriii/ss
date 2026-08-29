@@ -3,13 +3,18 @@ import qs.Common
 import qs.Prefabs.Components
 
 Loader {
+	id: root;
+
 	active: Config.options.powerMenu.button;
 	sourceComponent: Component {
 		SSButton {
 			iconSource: "root:/Icons/powermenu/shutdown.svg";
 			implicitHeight: Config.options.statusBar.height;
 
-			onClicked: mouse => PowerMenuSignals.powerMenuButtonClicked(mouse);
+			onClicked: mouse => {
+				PowerMenuSignals.buttonClicked(mouse);
+				PowerMenuSignals.transmitPosition(root.x, root.y);
+			}
 		}
 	}
 

@@ -94,13 +94,33 @@ Singleton {
 			property JsonObject powerMenu: JsonObject {
 				property bool enabled: true;
 				property bool button: true;
-				property JsonObject commands: JsonObject {
-					property string shutdown: "hyprshutdown -p 'systemctl poweroff'";
-					property string reboot: "hyprshutdown -p 'systemctl reboot'";
-					property string lock: "hyprlock";
-					property string logout: "hyprshutdown";
-					property string sleep: "systemctl suspend";
-				}
+				property var commands: [
+					{
+						name: "shutdown",
+						command: "hyprshutdown -p 'systemctl poweroff'",
+						askForConfirmation: true
+					},
+					{
+						name: "reboot",
+						command: "hyprshutdown -p 'systemctl reboot'",
+						askForConfirmation: true
+					},
+					{
+						name: "lock",
+						command: "hyprlock",
+						askForConfirmation: false
+					},
+					{
+						name: "logout",
+						command: "hyprshutdown",
+						askForConfirmation: true
+					},
+					{
+						name: "sleep",
+						command: "systemctl suspend",
+						askForConfirmation: false
+					}
+				];
 			}
 		}
 	}
