@@ -75,8 +75,25 @@ Scope {
 				y: powerMenuLazyLoader.buttonY;
 				visible: powerMenuLazyLoader.buttonVisible;
 			}
+
 			Rectangle {
 				id: powerMenuBackground;
+
+				readonly property int rowSpacing: 5;
+				readonly property int buttonSize: 100;
+				readonly property int itemMargin: 25;
+
+				function runCommand(command: string) {
+					Quickshell.execDetached(["sh", "-c", command]);
+
+					powerMenuRoot.open = false;
+				}
+
+				function hideConfirmationPrompt() {
+					swapAnimation.from = confirmationPrompt;
+					swapAnimation.to = selectionMenu;
+					swapAnimation.start();
+				}
 
 				anchors.centerIn: parent;
 
@@ -85,49 +102,148 @@ Scope {
 				height: 250;
 				radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 
-				SSProcessText {
-					anchors {
-						horizontalCenter: parent.horizontalCenter;
-						bottom: powerMenuButtons.top;
-						bottomMargin: 25;
+				SequentialAnimation {
+					id: swapAnimation;
+
+					property Item from;
+					property Item to;
+
+					NumberAnimation {
+						target: swapAnimation.from;
+						property: "opacity";
+						from: 1;
+						to: 0;
+						duration: Config.options.appearance.animations.duration;
 					}
 
-					command: [ "whoami" ];
-					text: "Goodbye, {command}";
+					PauseAnimation { duration: 50; }
+
+					NumberAnimation {
+						target: swapAnimation.to;
+						property: "opacity";
+						from: 0;
+						to: 1;
+						duration: Config.options.appearance.animations.duration;
+					}
 				}
 
-				Row {
-					id: powerMenuButtons;
+				Item {
+					id: selectionMenu;
 
-					anchors.centerIn: parent;
+					anchors.fill: parent;
 
-					spacing: 5;
+					visible: this.opacity > 0;
 
-					Repeater {
-						model: powerMenuRoot.model;
+					SSProcessText {
+						anchors {
+							horizontalCenter: parent.horizontalCenter;
+							bottom: powerMenuButtons.top;
+							bottomMargin: powerMenuBackground.itemMargin;
+						}
 
-						SSButton {
-							required property string name;
-							required property string command;
+						command: [ "whoami" ];
+						text: "Goodbye, {command}";
+					}
 
-							iconSource: `root:/Icons/powermenu/${this.name}.svg`;
-							implicitHeight: 100;
+					Row {
+						id: powerMenuButtons;
 
-							onClicked: {
-								powerMenuRoot.open = false;
+						anchors.centerIn: parent;
+
+						spacing: powerMenuBackground.rowSpacing;
+
+						Repeater {
+							model: powerMenuRoot.model;
+
+							SSButton {
+								required property string name;
+								required property string command;
+								required property bool askForConfirmation;
+
+								iconSource: `root:/Icons/powermenu/${this.name}.svg`;
+								implicitHeight: powerMenuBackground.buttonSize;
+
+								onClicked: {
+									if (askForConfirmation) {
+										confirmationPrompt.commandChosen(this.command);
+
+										swapAnimation.from = selectionMenu;
+										swapAnimation.to = confirmationPrompt;
+										swapAnimation.start();
+									} else {
+										powerMenuBackground.runCommand(this.command);
+									}
+								}
 							}
 						}
 					}
+
+					SSProcessText {
+						anchors {
+							horizontalCenter: parent.horizontalCenter;
+							top: powerMenuButtons.bottom;
+							topMargin: powerMenuBackground.itemMargin;
+						}
+
+						command: [Quickshell.shellPath("Scripts/pretty-uptime")];
+					}
 				}
 
-				SSProcessText {
-					anchors {
-						horizontalCenter: parent.horizontalCenter;
-						top: powerMenuButtons.bottom;
-						topMargin: 25;
+				Item {
+					id: confirmationPrompt;
+
+					property string command;
+
+					signal commandChosen(command: string);
+
+					anchors.fill: parent;
+
+					visible: this.opacity > 0;
+					opacity: 0;
+
+					onCommandChosen: command => {
+						this.command = command;
+					};
+
+					Text {
+						anchors {
+							horizontalCenter: parent.horizontalCenter;
+							bottom: confirmationRow.top;
+							bottomMargin: powerMenuBackground.itemMargin;
+						}
+
+						font {
+							family: Config.options.general.font.family;
+							pixelSize: Config.options.general.font.bigSize;
+						}
+						color: Config.colors.text.light;
+						text: "Are you sure?";
 					}
 
-					command: ["sh", "-c", "Scripts/pretty-uptime"];
+					Row {
+						id: confirmationRow;
+
+						anchors.centerIn: parent;
+
+						spacing: powerMenuBackground.rowSpacing;
+
+						SSButton {
+							iconSource: "root:/Icons/decision/accept.svg";
+							implicitHeight: powerMenuBackground.buttonSize;
+
+							onClicked: {
+								powerMenuBackground.hideConfirmationPrompt();
+								powerMenuBackground.runCommand(confirmationPrompt.command);
+							}
+						}
+
+						SSButton {
+							iconSource: "root:/Icons/decision/cancel.svg";
+							implicitHeight: powerMenuBackground.buttonSize;
+
+							onClicked: powerMenuBackground.hideConfirmationPrompt();
+						}
+					}
 				}
 			}
 		}
@@ -143,6 +259,10 @@ Scope {
 		onPressed: {
 			if (powerMenuRoot.model.length > 0) {
 				powerMenuRoot.open = !powerMenuRoot.open;
+
+				powerMenuLazyLoader.buttonX = -100;
+				powerMenuLazyLoader.buttonY = -100;
+				powerMenuLazyLoader.buttonVisible = false;
 			}
 		}
 	}
