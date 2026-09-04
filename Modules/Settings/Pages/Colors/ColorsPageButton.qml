@@ -1,5 +1,5 @@
 import qs.Modules.Settings.Widgets
 
 PageButton {
-    name: "Colors";
+	name: "Colors";
 }

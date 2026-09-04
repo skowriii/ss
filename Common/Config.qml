@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.Common.Types
 
 /* Palette (light to dark)
  * #ba7884
@@ -88,6 +89,38 @@ Singleton {
 				property JsonObject volume: JsonObject {
 					property bool enabled: true;
 					property string style: "full"; // "full" | "compact"
+				}
+			}
+
+			property JsonObject powerMenu: JsonObject {
+				property bool enabled: true;
+				property bool button: true;
+				property JsonObject commands: JsonObject {
+					property Command shutdown: Command {
+						name: "shutdown";
+						command: "hyprshutdown -p 'systemctl poweroff'";
+						askForConfirmation: true;
+					}
+					property Command reboot: Command {
+						name: "reboot";
+						command: "hyprshutdown -p 'systemctl reboot'";
+						askForConfirmation: true;
+					}
+					property Command lock: Command {
+						name: "lock";
+						command: "hyprlock";
+						askForConfirmation: false;
+					}
+					property Command logout: Command {
+						name: "logout";
+						command: "hyprshutdown";
+						askForConfirmation: true;
+					}
+					property Command sleep: Command {
+						name: "sleep";
+						command: "systemctl suspend";
+						askForConfirmation: false;
+					}
 				}
 			}
 		}

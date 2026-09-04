@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Common
 import qs.Modules.Settings
+import qs.Modules.PowerMenu
 
 Scope {
 	LazyLoader {
@@ -50,12 +51,29 @@ Scope {
 				SystemTray {
 					anchors {
 						verticalCenter: parent.verticalCenter;
-						right: settingsButton.active ? settingsButton.left : parent.right;
+						right: {
+							if (settingsButton.active) {
+								return settingsButton.left
+							} else if (powerMenuButton.active) {
+								return powerMenuButton.left;
+							} else {
+								return parent.right;
+							}
+						}
 						rightMargin: statusBarLazyLoader.spacing;
 					}
 				}
 				SettingsButton {
 					id: settingsButton;
+
+					anchors {
+						verticalCenter: parent.verticalCenter;
+						right: powerMenuButton.active ? powerMenuButton.left : parent.right;
+						rightMargin: statusBarLazyLoader.spacing;
+					}
+				}
+				PowerMenuButton {
+					id: powerMenuButton;
 
 					anchors {
 						verticalCenter: parent.verticalCenter;

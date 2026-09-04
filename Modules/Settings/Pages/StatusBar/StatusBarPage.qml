@@ -3,23 +3,23 @@ import qs.Common
 import qs.Modules.Settings.Widgets
 
 Page {
-    Subsection {
-        Dropdown {
-            title: "Position";
-            values: ["top", "bottom"];
+	Subsection {
+		Dropdown {
+			title: "Position";
+			values: ["top", "bottom"];
 
-            onActivatedChanged: Config.options.statusBar.position = this.activated;
+			onActivatedChanged: Config.options.statusBar.position = this.activated;
 
-            Component.onCompleted: {
-                this.currentActivated = Config.options.statusBar.position;
-            }
-        }
+			Component.onCompleted: {
+				this.currentActivated = Config.options.statusBar.position;
+			}
+		}
 
-        TextInput {
-            title: "Height";
-            value: Config.options.statusBar.height;
+		TextInput {
+			title: "Height";
+			value: Config.options.statusBar.height;
 
-            onValueChanged: Config.options.statusBar.height = this.value;
-        }
-    }
+			onValueChanged: Config.options.statusBar.height = this.value;
+		}
+	}
 }
