@@ -122,33 +122,6 @@ Singleton {
 						askForConfirmation: false;
 					}
 				}
-				// property var commands: [
-				// 	{
-				// 		name: "shutdown",
-				// 		command: "hyprshutdown -p 'systemctl poweroff'",
-				// 		askForConfirmation: true
-				// 	},
-				// 	{
-				// 		name: "reboot",
-				// 		command: "hyprshutdown -p 'systemctl reboot'",
-				// 		askForConfirmation: true
-				// 	},
-				// 	{
-				// 		name: "lock",
-				// 		command: "hyprlock",
-				// 		askForConfirmation: false
-				// 	},
-				// 	{
-				// 		name: "logout",
-				// 		command: "hyprshutdown",
-				// 		askForConfirmation: true
-				// 	},
-				// 	{
-				// 		name: "sleep",
-				// 		command: "systemctl suspend",
-				// 		askForConfirmation: false
-				// 	}
-				// ];
 			}
 		}
 	}
