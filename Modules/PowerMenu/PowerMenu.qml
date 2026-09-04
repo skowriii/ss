@@ -3,20 +3,23 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 import qs.Common
+import qs.Common.Types
 import qs.Prefabs.Components
 
 Scope {
 	id: powerMenuRoot;
 
-	readonly property var model: {
+	readonly property list<Command> model: {
+		const commands = ["shutdown", "reboot", "lock", "logout", "sleep"];
 		const powerMenuCommands = Config.options.powerMenu.commands;
 
 		let model = [];
 
-		powerMenuCommands.forEach(({ name, command, askForConfirmation }) => {
-			if (command !== null && command !== undefined && command.length > 0) {
-				model.push({ name, command, askForConfirmation });
-			}
+		commands.forEach(commandName => {
+			if (powerMenuCommands[commandName] !== null
+			 && powerMenuCommands[commandName] !== undefined
+			 && powerMenuCommands[commandName].command.length > 0)
+			model.push(powerMenuCommands[commandName]);
 		});
 
 		if (model.length <= 0) {
@@ -53,9 +56,12 @@ Scope {
 		property real buttonY: -100;
 		property bool buttonVisible: false;
 
-		active: powerMenuRoot.model.length > 0 && powerMenuRoot.open;
+		active: Config.options.powerMenu.enabled && powerMenuRoot.model.length > 0 && powerMenuRoot.open;
+		// active: powerMenuRoot.open;
 
 		PanelWindow {
+			id: powerMenuWindow;
+
 			anchors {
 				top: true;
 				left: true;
@@ -69,6 +75,22 @@ Scope {
 
 			exclusionMode: ExclusionMode.Ignore;
 			color: "#aa000000";
+
+			Item {
+				anchors.fill: parent;
+				focus: true;
+
+				Keys.onPressed: event => {
+					if (event.key === Qt.Key_Escape) {
+						powerMenuRoot.open = false;
+					}
+				}
+			}
+
+			ShortcutInhibitor {
+				enabled: true;
+				window: powerMenuWindow;
+			}
 
 			PowerMenuButton {
 				x: powerMenuLazyLoader.buttonX;
@@ -257,7 +279,7 @@ Scope {
 		appid: "ss";
 
 		onPressed: {
-			if (powerMenuRoot.model.length > 0) {
+			if (Config.options.powerMenu.enabled && powerMenuRoot.model.length > 0) {
 				powerMenuRoot.open = !powerMenuRoot.open;
 
 				powerMenuLazyLoader.buttonX = -100;

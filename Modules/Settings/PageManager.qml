@@ -38,7 +38,8 @@ Scope {
 	Component.onCompleted: {
 		this.handleSelection(this.buttons[this.currentIndex].name);
 
-		for (const button of this.buttons)
-		button.pageSelected.connect(this.handleSelection);
+		for (const button of this.buttons) {
+			button.pageSelected.connect(this.handleSelection);
+		}
 	}
 }
