@@ -207,7 +207,7 @@ Scope {
 							topMargin: powerMenuBackground.itemMargin;
 						}
 
-						command: [Quickshell.shellPath("Scripts/pretty-uptime")];
+						command: [Quickshell.shellPath("Scripts/pretty-uptime.sh")];
 					}
 				}
 
