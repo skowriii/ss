@@ -105,11 +105,11 @@ Loader {
 
 						width: {
 							if (workspaceIndicatorContainer.active)
-							return workspaceIndicatorContainer.width;
+								return workspaceIndicatorContainer.width;
 							else if (identificators.visible)
-							return Config.options.statusBar.height * 0.5;
+								return Config.options.statusBar.height * 0.5;
 							else
-							return Config.options.statusBar.height * 0.4;
+								return Config.options.statusBar.height * 0.4;
 						}
 						height: this.width;
 						radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
@@ -166,9 +166,9 @@ Loader {
 
 							text: {
 								if (Config.options.workspaces.hideEmpty)
-								return workspaceIndicatorContainer.workspace?.id ?? "";
+									return workspaceIndicatorContainer.workspace?.id ?? "";
 								else
-								return workspacesRoot.baseIndex + workspaceIndicatorContainer.index;
+									return workspacesRoot.baseIndex + workspaceIndicatorContainer.index;
 							}
 							color: Utilities.contrastTextColor(workspaceIndicator.color);
 							visible: Config.options.workspaces.identificators.permanent || opacity > 0;
