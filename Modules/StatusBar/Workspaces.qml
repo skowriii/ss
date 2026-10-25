@@ -6,10 +6,6 @@ import qs.Common
 Loader {
 	id: workspacesRoot;
 
-	readonly property HyprlandMonitor monitor: Hyprland.monitorFor(this.screen);
-
-	readonly property int baseIndex: this.monitor.id * 10 + 1;
-
 	required property ShellScreen screen;
 
 	signal workspaceAdded(workspace: HyprlandWorkspace);
@@ -37,6 +33,7 @@ Loader {
 					id: workspaceIndicatorContainer;
 
 					required property int index;
+					readonly property int workspaceId: index + 1;
 
 					property HyprlandWorkspace workspace: null;
 
@@ -49,16 +46,18 @@ Loader {
 					height: this.width;
 					color: Config.colors.background.normal;
 					visible: {
-						if (Config.options.workspaces.hideEmpty)
-						return this.exists || this.opacity > 0;
-						else
-						return true;
+						if (Config.options.workspaces.hideEmpty) {
+							return this.exists || this.opacity > 0;
+						} else {
+							return true;
+						}
 					}
 					opacity: {
-						if (Config.options.workspaces.hideEmpty)
-						return this.exists ? 1 : 0;
-						else
-						return 1;
+						if (Config.options.workspaces.hideEmpty) {
+							return this.exists ? 1 : 0;
+						} else {
+							return 1;
+						}
 					}
 
 					Behavior on opacity {
@@ -69,9 +68,9 @@ Loader {
 						target: workspacesRoot;
 
 						function onWorkspaceAdded(workspace: HyprlandWorkspace) {
-							if (workspace.id === workspacesRoot.baseIndex
-							+ workspaceIndicatorContainer.index)
-							workspaceIndicatorContainer.workspace = workspace;
+							if (workspace.id === workspaceIndicatorContainer.workspaceId) {
+								workspaceIndicatorContainer.workspace = workspace;
+							}
 						}
 					}
 
@@ -79,21 +78,22 @@ Loader {
 						target: Hyprland;
 
 						function onFocusedWorkspaceChanged() {
-							if (Hyprland.focusedWorkspace?.id === workspacesRoot.baseIndex
-							+ workspaceIndicatorContainer.index)
-							workspaceIndicator.color = Config.colors.general.foreground;
-							else {
-								if (workspaceIndicatorContainer.workspace?.urgent)
-								workspaceIndicator.color = Config.colors.workspaces.urgent;
-								else
-								workspaceIndicator.color = Config.colors.general.inactive;
+							if (Hyprland.focusedWorkspace?.id === workspaceIndicatorContainer.workspaceId) {
+								workspaceIndicator.color = Config.colors.general.foreground;
+							} else {
+								if (workspaceIndicatorContainer.workspace?.urgent) {
+									workspaceIndicator.color = Config.colors.workspaces.urgent;
+								} else {
+									workspaceIndicator.color = Config.colors.general.inactive;
+								}
 							}
 						}
 
 						function onRawEvent(event: HyprlandEvent) {
 							if (event.name === "urgent") {
-								if (workspaceIndicatorContainer.workspace?.urgent)
-								workspaceIndicator.color = Config.colors.workspaces.urgent;
+								if (workspaceIndicatorContainer.workspace?.urgent) {
+									workspaceIndicator.color = Config.colors.workspaces.urgent;
+								}
 							}
 						}
 					}
@@ -104,12 +104,13 @@ Loader {
 						anchors.centerIn: parent;
 
 						width: {
-							if (workspaceIndicatorContainer.active)
+							if (workspaceIndicatorContainer.active) {
 								return workspaceIndicatorContainer.width;
-							else if (identificators.visible)
+							} else if (identificators.visible) {
 								return Config.options.statusBar.height * 0.5;
-							else
+							} else {
 								return Config.options.statusBar.height * 0.4;
+							}
 						}
 						height: this.width;
 						radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
@@ -131,24 +132,26 @@ Loader {
 							cursorShape: Qt.PointingHandCursor;
 
 							onClicked: {
-								if (!workspaceIndicatorContainer.active)
-								Hyprland.dispatch(`hl.dsp.focus({ workspace = "${workspacesRoot.baseIndex +
-								workspaceIndicatorContainer.index}" })`);
+								if (!workspaceIndicatorContainer.active) {
+									Hyprland.dispatch(`hl.dsp.focus({ workspace = "${workspaceIndicatorContainer.workspaceId}" })`);
+								}
 							}
 							onEntered: {
 								if (!workspaceIndicatorContainer.active) {
-									if (workspaceIndicatorContainer.workspace?.urgent)
-									workspaceIndicator.color = Qt.darker(Config.colors.workspaces.urgent, 1.5);
-									else
-									workspaceIndicator.color = Config.colors.general.hovered;
+									if (workspaceIndicatorContainer.workspace?.urgent) {
+										workspaceIndicator.color = Qt.darker(Config.colors.workspaces.urgent, 1.5);
+									} else {
+										workspaceIndicator.color = Config.colors.general.hovered;
+									}
 								}
 							}
 							onExited: {
 								if (!workspaceIndicatorContainer.active) {
-									if (workspaceIndicatorContainer.workspace?.urgent)
-									workspaceIndicator.color = Config.colors.workspaces.urgent;
-									else
-									workspaceIndicator.color = Config.colors.general.inactive;
+									if (workspaceIndicatorContainer.workspace?.urgent) {
+										workspaceIndicator.color = Config.colors.workspaces.urgent;
+									} else {
+										workspaceIndicator.color = Config.colors.general.inactive;
+									}
 								}
 							}
 						}
@@ -165,10 +168,11 @@ Loader {
 							}
 
 							text: {
-								if (Config.options.workspaces.hideEmpty)
+								if (Config.options.workspaces.hideEmpty) {
 									return workspaceIndicatorContainer.workspace?.id ?? "";
-								else
-									return workspacesRoot.baseIndex + workspaceIndicatorContainer.index;
+								} else {
+									return workspaceIndicatorContainer.workspaceId;
+								}
 							}
 							color: Utilities.contrastTextColor(workspaceIndicator.color);
 							visible: Config.options.workspaces.identificators.permanent || opacity > 0;
@@ -178,15 +182,17 @@ Loader {
 								target: Config.options.workspaces.identificators;
 
 								function onPermanentChanged() {
-									if (target.permanent)
-									identificators.opacity = 1;
-									else
-									identificators.opacity = 0;
+									if (target.permanent) {
+										identificators.opacity = 1;
+									} else {
+										identificators.opacity = 0;
+									}
 								}
 
 								function onActivationMethodChanged() {
-									if (!target.permanent)
-									identificators.opacity = 0;
+									if (!target.permanent) {
+										identificators.opacity = 0;
+									}
 								}
 							}
 
@@ -209,21 +215,22 @@ Loader {
 
 								onPressed: {
 									if (!Config.options.workspaces.identificators.permanent) {
-										if (Config.options.workspaces.identificators.activationMethod === "hold")
-										identificators.opacity = 1;
-										else if (Config.options.workspaces.identificators.activationMethod
-										=== "toggle") {
-											if (identificators.visible)
-											identificators.opacity = 0;
-											else
+										if (Config.options.workspaces.identificators.activationMethod === "hold") {
 											identificators.opacity = 1;
+										} else if (Config.options.workspaces.identificators.activationMethod === "toggle") {
+											if (identificators.visible) {
+												identificators.opacity = 0;
+											} else {
+												identificators.opacity = 1;
+											}
 										}
 									}
 								}
 								onReleased: {
 									if (!Config.options.workspaces.identificators.permanent) {
-										if (Config.options.workspaces.identificators.activationMethod === "hold")
-										identificators.opacity = 0;
+										if (Config.options.workspaces.identificators.activationMethod === "hold") {
+											identificators.opacity = 0;
+										}
 									}
 								}
 							}
