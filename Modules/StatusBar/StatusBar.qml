@@ -47,8 +47,32 @@ Scope {
 
 					screen: modelData;
 				}
-				Clock { anchors.centerIn: parent; }
+				WindowTitle { anchors.centerIn: parent; }
+				Clock {
+					anchors {
+						right: {
+							if (Config.options.windowTitle.enabled) {
+								return systemTray.left;
+							}
+						}
+						centerIn: {
+							if (!Config.options.windowTitle.enabled) {
+								return parent;
+							}
+						}
+						verticalCenter: parent.verticalCenter;
+						rightMargin: {
+							if (Config.options.windowTitle.enabled) {
+								return statusBarLazyLoader.spacing;
+							}
+
+							return 0;
+						}
+					}
+				}
 				SystemTray {
+					id: systemTray;
+
 					anchors {
 						verticalCenter: parent.verticalCenter;
 						right: {

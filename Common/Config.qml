@@ -123,6 +123,11 @@ Singleton {
 					}
 				}
 			}
+
+			property JsonObject windowTitle: JsonObject {
+				property bool enabled: true;
+				property int width: 500;
+			}
 		}
 	}
 

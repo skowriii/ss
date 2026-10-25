@@ -15,6 +15,7 @@ import qs.Modules.Settings.Pages.Workspaces
 import qs.Modules.Settings.Pages.SystemTray
 import qs.Modules.Settings.Pages.OSD
 import qs.Modules.Settings.Pages.PowerMenu
+import qs.Modules.Settings.Pages.WindowTitle
 
 Scope {
 	Connections {
@@ -84,6 +85,7 @@ Scope {
 						SystemTrayPageButton {}
 						OSDPageButton {}
 						PowerMenuPageButton {}
+						WindowTitlePageButton {}
 					}
 				}
 			}
