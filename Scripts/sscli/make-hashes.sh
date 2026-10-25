@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source "$(dirname "$0")/sscli"
+source "$(dirname "$0")/sscli.sh"
 
 ss_find_hash()
 {

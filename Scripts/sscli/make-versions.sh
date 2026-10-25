@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-source "$(dirname "$0")/sscli"
+source "$(dirname "$0")/sscli.sh"
 
 main()
 {
-    ss_version="v0.7.0"
+    ss_version="v0.7.1"
     sscli_version="v1.1.0"
 
     fix_internals_directory
