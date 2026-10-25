@@ -16,7 +16,7 @@ def create_section(section_name: str, changes: dict[str, str]) -> str:
 
         for hash, description in changes.items():
             description = description.replace("(sscli)", "")
-            section += f"- {description} ([{hash[:10]}](https://codeberg.org/skowriii/ss/commit/{hash}))\n"
+            section += f"- {description} ([{hash[:10]}](https://github.com/skowriii/ss/commit/{hash}))\n"
 
     return section
 
