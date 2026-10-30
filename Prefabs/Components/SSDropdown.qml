@@ -32,7 +32,7 @@ ComboBox {
             this.context.lineTo(this.width / 2, this.height);
             this.context.closePath();
             this.context.fillStyle = dropdownRoot.pressed ? Config.colors.general.foreground
-                                                          : Config.colors.general.inactive;
+                                                          : Config.colors.background.normal;
             this.context.fill();
         }
 
