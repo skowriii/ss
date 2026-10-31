@@ -63,8 +63,8 @@ LazyLoader {
 				bottom: Config.options.statusBar.position === "top";
 			}
 			margins {
-				top: Config.options.statusBar.position === "bottom" ? volumeScope.margin : 0;
-				bottom: Config.options.statusBar.position === "top" ? volumeScope.margin : 0;
+				top: Utilities.returnBasedOnStatusBarPosition(0, volumeScope.margin);
+				bottom: Utilities.returnBasedOnStatusBarPosition(volumeScope.margin, 0);
 			}
 
 			WlrLayershell.namespace: "ss:osd:volume";

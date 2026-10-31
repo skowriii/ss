@@ -50,4 +50,14 @@ Singleton {
 
 		return Config.colors.text.dark;
 	}
+
+	function returnBasedOnStatusBarPosition(top, bottom) {
+		if (Config.options.statusBar.position === "top") {
+			return top;
+		} else if (Config.options.statusBar.position === "bottom") {
+			return bottom;
+		}
+
+		return null;
+	}
 }

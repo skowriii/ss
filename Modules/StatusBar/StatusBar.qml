@@ -20,9 +20,9 @@ Scope {
 				default property ShellScreen modelData;
 
 				anchors {
-					top: Config.options.statusBar.position === "top" ? true : false;
+					top: Utilities.returnBasedOnStatusBarPosition(true, false);
 					left: true;
-					bottom: Config.options.statusBar.position === "bottom" ? true : false;
+					bottom: Utilities.returnBasedOnStatusBarPosition(false, true);
 					right: true;
 				}
 
