@@ -113,7 +113,7 @@ Loader {
 							}
 						}
 						height: this.width;
-						radius: Config.options.appearance.rounding.enabled ? this.width / 2 : 0;
+						radius: Utilities.getRadius();
 						color: workspaceIndicatorContainer.active ? Config.colors.general.foreground
 						: Config.colors.general.inactive;
 
