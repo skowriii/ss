@@ -29,7 +29,7 @@ Rectangle {
 	}
 	height: this.implicitHeight * 0.8;
 	color: Config.colors.general.inactive;
-	radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+	radius: Utilities.getRadius();
 
 	Behavior on color {
 		ColorAnimation { duration: Config.options.appearance.animations.duration; }

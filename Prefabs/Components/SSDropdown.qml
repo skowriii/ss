@@ -61,7 +61,7 @@ ComboBox {
 			color: dropdownRoot.pressed ? Config.colors.border.active : Config.colors.dropdown.background;
 			width: dropdownRoot.visualFocus ? 2 : 1;
 		}
-		radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+		radius: Utilities.getRadius();
 
 		HoverHandler {
 			cursorShape: Qt.PointingHandCursor;
@@ -153,7 +153,7 @@ ComboBox {
 		background: Rectangle {
 			color: Config.colors.dropdown.background;
 			border.color: Config.colors.border.active;
-			radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+			radius: Utilities.getRadius();
 		}
 
 		onOpened: {

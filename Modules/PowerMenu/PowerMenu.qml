@@ -123,7 +123,7 @@ Scope {
 				color: Config.colors.background.normal;
 				width: powerMenuButtons.width + 50;
 				height: 250;
-				radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+				radius: Utilities.getRadius();
 
 				SequentialAnimation {
 					id: swapAnimation;

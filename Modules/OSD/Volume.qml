@@ -94,7 +94,7 @@ LazyLoader {
 				}
 				height: 50;
 				color: Qt.alpha(Config.colors.background.normal, 0.75);
-				radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+				radius: Utilities.getRadius();
 				opacity: volumeScope.show ? 1 : 0;
 
 				Behavior on opacity {
@@ -154,18 +154,14 @@ LazyLoader {
 								implicitHeight: 5;
 								width: _slider.availableWidth;
 								height: implicitHeight;
-								radius: Config.options.appearance.rounding.enabled
-									? Config.options.appearance.rounding.cornerRadius
-									: 0;
+								radius: Utilities.getRadius();
 								color: Config.colors.general.inactive;
 
 								Rectangle {
 									width: _slider.visualPosition * parent.width;
 									height: parent.height;
 									color: Config.colors.general.foreground;
-									radius: Config.options.appearance.rounding.enabled
-										? Config.options.appearance.rounding.cornerRadius
-										: 0;
+									radius: Utilities.getRadius();
 								}
 							}
 							handle: Rectangle {

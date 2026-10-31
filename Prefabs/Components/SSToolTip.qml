@@ -33,7 +33,7 @@ Loader {
 					visible: toolTipMouseArea.containsMouse;
 					background: Rectangle {
 						color: Config.colors.background.light;
-						radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+						radius: Utilities.getRadius();
 						border {
 							width: 2;
 							color: Config.colors.border.active;

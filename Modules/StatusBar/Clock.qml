@@ -17,7 +17,7 @@ Loader {
 
 			width: timeText.width;
 			height: Config.options.statusBar.height * 0.8;
-			radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+			radius: Utilities.getRadius();
 			color: Config.colors.background.normal;
 
 			Behavior on color {

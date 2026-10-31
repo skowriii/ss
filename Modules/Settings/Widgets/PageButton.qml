@@ -14,7 +14,7 @@ Rectangle {
 	implicitWidth: 250;
 	implicitHeight: 50;
 	color: Config.colors.button.background;
-	radius: Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
+	radius: Utilities.getRadius();
 
 	Behavior on color {
 		ColorAnimation { duration: Config.options.appearance.animations.duration; }

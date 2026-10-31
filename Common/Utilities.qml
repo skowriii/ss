@@ -44,11 +44,7 @@ Singleton {
 		const whiteContrast = (1 + 0.05) / (Y + 0.05);
 		const blackContrast = (Y + 0.05) / (0 + 0.05);
 
-		if (whiteContrast > blackContrast) {
-			return Config.colors.text.light;
-		}
-
-		return Config.colors.text.dark;
+		return whiteContrast > blackContrast ? Config.colors.text.light : Config.colors.text.dark;
 	}
 
 	function returnBasedOnStatusBarPosition(top, bottom) {
@@ -59,5 +55,9 @@ Singleton {
 		}
 
 		return null;
+	}
+
+	function getRadius(): real {
+		return Config.options.appearance.rounding.enabled ? Config.options.appearance.rounding.cornerRadius : 0;
 	}
 }
