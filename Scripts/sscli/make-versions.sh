@@ -4,7 +4,7 @@ source "$(dirname "$0")/sscli.sh"
 
 main()
 {
-    ss_version="v0.7.1"
+    ss_version="v0.7.2"
     sscli_version="v1.1.0"
 
     fix_internals_directory
