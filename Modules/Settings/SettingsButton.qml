@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Prefabs.Components
+import qs.Modules.Settings
 
 Loader {
 	active: Config.options.general.settingsButton;

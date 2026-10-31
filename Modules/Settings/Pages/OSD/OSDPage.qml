@@ -20,15 +20,11 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.osd.volume.enabled = true;
-				else
-				Config.options.osd.volume.enabled = false;
-			}
+			onActivatedChanged: Config.options.osd.volume.enabled = this.activated === this.values[0];
 
-			Component.onCompleted: this.currentActivated = Config.options.osd.volume.enabled ? this.values[0]
-			: this.values[1];
+			Component.onCompleted: {
+				this.currentActivated = Config.options.osd.volume.enabled ? this.values[0] : this.values[1];
+			}
 		}
 
 		Dropdown {
@@ -36,14 +32,12 @@ Page {
 			values: ["full", "compact"];
 
 			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.osd.volume.style = this.values[0];
-				else
-				Config.options.osd.volume.style = this.values[1];
+				Config.options.osd.volume.style = this.activated === this.values[0] ? this.values[0] : this.values[1];
 			}
 
-			Component.onCompleted: this.currentActivated = Config.options.osd.volume.style === "full" ? this.values[0]
-			: this.values[1];
+			Component.onCompleted: {
+				this.currentActivated = Config.options.osd.volume.style === "full" ? this.values[0] : this.values[1];
+			}
 		}
 	}
 }

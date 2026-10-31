@@ -55,12 +55,7 @@ Page {
 			title: "Settings Button";
 			values: ["show", "hide"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.general.settingsButton = true;
-				else
-				Config.options.general.settingsButton = false;
-			}
+			onActivatedChanged: Config.options.general.settingsButton = this.activated === this.values[0];
 
 			Component.onCompleted: {
 				this.currentActivated = Config.options.general.settingsButton ? this.values[0] : this.values[1];

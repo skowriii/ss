@@ -8,15 +8,11 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.workspaces.enabled = true;
-				else
-				Config.options.workspaces.enabled = false;
-			}
+			onActivatedChanged: Config.options.workspaces.enabled = this.activated === this.values[0];
 
-			Component.onCompleted: this.currentActivated = Config.options.workspaces.enabled === true ? this.values[0]
-				: this.values[1];
+			Component.onCompleted: {
+				this.currentActivated = Config.options.workspaces.enabled ? this.values[0] : this.values[1];
+			}
 		}
 
 		Dropdown {
@@ -24,18 +20,10 @@ Page {
 			tip: "Controls if indicators of workspaces with no active windows should be hidden."
 			values: ["hide", "show"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.workspaces.hideEmpty = true;
-				else
-				Config.options.workspaces.hideEmpty = false;
-			}
+			onActivatedChanged: Config.options.workspaces.hideEmpty = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				if (Config.options.workspaces.hideEmpty)
-				this.currentActivated = this.values[0];
-				else
-				this.currentActivated = this.values[1];
+				this.currentActivated = Config.options.workspaces.hideEmpty ? this.values[0] : this.values[1];
 			}
 		}
 	}
@@ -48,18 +36,10 @@ Page {
 			tip: `Controls whether IDs should be shown at all times. Disables "Activation Method" option`;
 			values: ["enable", "disable"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.workspaces.identificators.permanent = true;
-				else
-				Config.options.workspaces.identificators.permanent = false;
-			}
+			onActivatedChanged: Config.options.workspaces.identificators.permanent = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				if (Config.options.workspaces.identificators.permanent)
-				this.currentActivated = this.values[0];
-				else
-				this.currentActivated = this.values[1];
+				this.currentActivated = Config.options.workspaces.identificators.permanent ? this.values[0] : this.values[1];
 			}
 		}
 
@@ -69,17 +49,15 @@ Page {
 			values: ["hold", "toggle"];
 
 			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.workspaces.identificators.activationMethod = "hold";
-				else
-				Config.options.workspaces.identificators.activationMethod = "toggle";
+				Config.options.workspaces.identificators.activationMethod = this.activated === this.values[0]
+					? "hold"
+					: "toggle";
 			}
 
 			Component.onCompleted: {
-				if (Config.options.workspaces.identificators.activationMethod === "hold")
-				this.currentActivated = this.values[0];
-				else
-				this.currentActivated = this.values[1];
+				this.currentActivated = Config.options.workspaces.identificators.activationMethod === "hold"
+					? this.values[0]
+					: this.values[1];
 			}
 		}
 	}

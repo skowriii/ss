@@ -11,7 +11,7 @@ Page {
 			onActivatedChanged: Config.options.windowTitle.enabled = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				this.currentActivated = Config.options.windowTitle.enabled === true ? values[0] : values[1];
+				this.currentActivated = Config.options.windowTitle.enabled ? this.values[0] : this.values[1];
 			}
 		}
 

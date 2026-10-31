@@ -68,16 +68,17 @@ Loader {
 								systemTrayMenu.anchor.rect.y = mouse.y;
 
 								if (mouse.button === Qt.LeftButton) {
-									if (systemTrayIcon.modelData.onlyMenu)
-									systemTrayMenu.open();
-									else
-									systemTrayIcon.modelData.activate();
-								}
-								else if (mouse.button === Qt.MiddleButton)
-								systemTrayIcon.modelData.secondaryActivate();
-								else if (mouse.button === Qt.RightButton) {
-									if (systemTrayIcon.modelData.hasMenu)
-									systemTrayMenu.open();
+									if (systemTrayIcon.modelData.onlyMenu) {
+										systemTrayMenu.open();
+									} else {
+										systemTrayIcon.modelData.activate();
+									}
+								} else if (mouse.button === Qt.MiddleButton) {
+									systemTrayIcon.modelData.secondaryActivate();
+								} else if (mouse.button === Qt.RightButton) {
+									if (systemTrayIcon.modelData.hasMenu) {
+										systemTrayMenu.open();
+									}
 								}
 							}
 						}

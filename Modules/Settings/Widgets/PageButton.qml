@@ -43,12 +43,14 @@ Rectangle {
 			pageButtonRoot.pageSelected(pageButtonRoot.name);
 		}
 		onEntered: {
-			if (pageButtonRoot.selected === false)
-			pageButtonRoot.color = Config.colors.general.hovered;
+			if (pageButtonRoot.selected === false) {
+				pageButtonRoot.color = Config.colors.general.hovered;
+			}
 		}
 		onExited: {
-			if (pageButtonRoot.selected === false)
-			pageButtonRoot.color = Config.colors.button.background;
+			if (pageButtonRoot.selected === false) {
+				pageButtonRoot.color = Config.colors.button.background;
+			}
 		}
 	}
 }

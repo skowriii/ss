@@ -5,6 +5,7 @@ import QtQuick
 import qs.Common
 import qs.Common.Types
 import qs.Prefabs.Components
+import qs.Modules.PowerMenu
 
 Scope {
 	id: powerMenuRoot;
@@ -18,8 +19,9 @@ Scope {
 		commands.forEach(commandName => {
 			if (powerMenuCommands[commandName] !== null
 			 && powerMenuCommands[commandName] !== undefined
-			 && powerMenuCommands[commandName].command.length > 0)
-			model.push(powerMenuCommands[commandName]);
+			 && powerMenuCommands[commandName].command.length > 0) {
+				model.push(powerMenuCommands[commandName]);
+			}
 		});
 
 		if (model.length <= 0) {
@@ -57,7 +59,6 @@ Scope {
 		property bool buttonVisible: false;
 
 		active: Config.options.powerMenu.enabled && powerMenuRoot.model.length > 0 && powerMenuRoot.open;
-		// active: powerMenuRoot.open;
 
 		PanelWindow {
 			id: powerMenuWindow;

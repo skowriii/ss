@@ -63,8 +63,9 @@ Loader {
 				id: clock;
 
 				precision: {
-					if (Config.options.clock.showSeconds || Config.options.clock.customFormat !== "")
-					return SystemClock.Seconds;
+					if (Config.options.clock.showSeconds || Config.options.clock.customFormat !== "") {
+						return SystemClock.Seconds;
+					}
 
 					return SystemClock.Minutes;
 				}
@@ -81,12 +82,13 @@ Loader {
 				}
 
 				text: {
-					if (Config.options.clock.customFormat !== "")
-					return Qt.formatDateTime(clock.date, Config.options.clock.customFormat);
-					else if (Config.options.clock.showSeconds)
-					return Qt.formatTime(clock.date, "hh:mm:ss");
-					else
-					return Qt.formatTime(clock.date, clockRoot.defaultLocale);
+					if (Config.options.clock.customFormat !== "") {
+						return Qt.formatDateTime(clock.date, Config.options.clock.customFormat);
+					} else if (Config.options.clock.showSeconds) {
+						return Qt.formatTime(clock.date, "hh:mm:ss");
+					} else {
+						return Qt.formatTime(clock.date, clockRoot.defaultLocale);
+					}
 				}
 				color: Utilities.contrastTextColor(clockBackground.color);
 				padding: 10;

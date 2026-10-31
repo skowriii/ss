@@ -8,12 +8,7 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-					Config.options.powerMenu.enabled = true;
-				else
-					Config.options.powerMenu.enabled = false;
-			}
+			onActivatedChanged: Config.options.powerMenu.enabled = this.activated === this.values[0];
 
 			Component.onCompleted: {
 				this.currentActivated = Config.options.powerMenu.enabled ? this.values[0] : this.values[1];
@@ -28,12 +23,7 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-					Config.options.powerMenu.button = true;
-				else
-					Config.options.powerMenu.button = false;
-			}
+			onActivatedChanged: Config.options.powerMenu.button = this.activated === this.values[0];
 
 			Component.onCompleted: {
 				this.currentActivated = Config.options.powerMenu.button ? this.values[0] : this.values[1];

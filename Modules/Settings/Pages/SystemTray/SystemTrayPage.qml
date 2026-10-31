@@ -8,15 +8,10 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.systemTray.enabled = true;
-				else
-				Config.options.systemTray.enabled = false;
-			}
+			onActivatedChanged: Config.options.systemTray.enabled = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				this.currentActivated = Config.options.systemTray.enabled === true ? values[0] : values[1];
+				this.currentActivated = Config.options.systemTray.enabled ? this.values[0] : this.values[1];
 			}
 		}
 

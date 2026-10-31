@@ -7,7 +7,6 @@ import QtQuick.Effects
 import QtQuick.VectorImage
 import QtQuick.Controls
 import qs.Common
-import qs.Prefabs.Behaviors
 
 LazyLoader {
 	id: volumeRoot;
@@ -86,10 +85,12 @@ LazyLoader {
 				anchors.centerIn: parent;
 
 				width: {
-					if (Config.options.osd.volume.style === "full")
-					return icon.width + slider.width + volumeText.width + (this.margin * 4);
-					else
-					return icon.width + volumeText.width + (this.margin * 3);
+					if (Config.options.osd.volume.style === "full") {
+						return icon.width + slider.width + volumeText.width + (this.margin * 4);
+					}
+					else {
+						return icon.width + volumeText.width + (this.margin * 3);
+					}
 				}
 				height: 50;
 				color: Qt.alpha(Config.colors.background.normal, 0.75);
@@ -154,8 +155,8 @@ LazyLoader {
 								width: _slider.availableWidth;
 								height: implicitHeight;
 								radius: Config.options.appearance.rounding.enabled
-								? Config.options.appearance.rounding.cornerRadius
-								: 0;
+									? Config.options.appearance.rounding.cornerRadius
+									: 0;
 								color: Config.colors.general.inactive;
 
 								Rectangle {
@@ -163,8 +164,8 @@ LazyLoader {
 									height: parent.height;
 									color: Config.colors.general.foreground;
 									radius: Config.options.appearance.rounding.enabled
-									? Config.options.appearance.rounding.cornerRadius
-									: 0;
+										? Config.options.appearance.rounding.cornerRadius
+										: 0;
 								}
 							}
 							handle: Rectangle {

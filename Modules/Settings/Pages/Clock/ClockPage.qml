@@ -8,15 +8,10 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.clock.enabled = true;
-				else
-				Config.options.clock.enabled = false;
-			}
+			onActivatedChanged: Config.options.clock.enabled = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				this.currentActivated = Config.options.clock.enabled === true ? this.values[0] : this.values[1];
+				this.currentActivated = Config.options.clock.enabled ? this.values[0] : this.values[1];
 			}
 		}
 
@@ -24,15 +19,10 @@ Page {
 			title: "Seconds";
 			values: ["show", "hide"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.clock.showSeconds = true;
-				else
-				Config.options.clock.showSeconds = false;
-			}
+			onActivatedChanged: Config.options.clock.showSeconds = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				this.currentActivated = Config.options.clock.showSeconds === true ? this.values[0] : this.values[1];
+				this.currentActivated = Config.options.clock.showSeconds ? this.values[0] : this.values[1];
 			}
 		}
 

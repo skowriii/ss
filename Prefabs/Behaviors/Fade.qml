@@ -2,25 +2,25 @@ import QtQuick
 import qs.Common
 
 Behavior {
-    id: root;
+	id: root;
 
-    property Item fadeTarget: targetProperty.object;
+	property Item fadeTarget: targetProperty.object;
 
-    SequentialAnimation {
-        NumberAnimation {
-            target: root.fadeTarget;
-            property: "opacity";
-            to: 0;
-            duration: Config.options.appearance.animations.duration;
-        }
+	SequentialAnimation {
+		NumberAnimation {
+			target: root.fadeTarget;
+			property: "opacity";
+			to: 0;
+			duration: Config.options.appearance.animations.duration;
+		}
 
-        PropertyAction {}
+		PropertyAction {}
 
-        NumberAnimation {
-            target: root.fadeTarget;
-            property: "opacity";
-            to: 1;
-            duration: Config.options.appearance.animations.duration;
-        }
-    }
+		NumberAnimation {
+			target: root.fadeTarget;
+			property: "opacity";
+			to: 1;
+			duration: Config.options.appearance.animations.duration;
+		}
+	}
 }

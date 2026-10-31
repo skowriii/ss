@@ -9,8 +9,8 @@ main()
 
     fix_internals_directory
 
-    echo $ss_version > ${ss_version_file}
-    echo $sscli_version >> ${ss_version_file}
+    echo "$ss_version" > "$ss_version_file"
+    echo "$sscli_version" >> "$ss_version_file"
 }
 
 main

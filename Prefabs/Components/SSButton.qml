@@ -11,19 +11,21 @@ Rectangle {
 	property string iconSource;
 
 	readonly property Item activeImage: {
-		if (buttonImage.active)
-		return buttonImage;
-		else if (buttonVectorImage.active)
-		return buttonVectorImage;
+		if (buttonImage.active) {
+			return buttonImage;
+		} else if (buttonVectorImage.active) {
+			return buttonVectorImage;
+		}
 	}
 
 	signal clicked(mouse: MouseEvent);
 
 	width: {
-		if (this.text !== "")
-		return buttonText.width;
-		else
-		return this.activeImage.width * 2;
+		if (this.text !== "") {
+			return buttonText.width;
+		} else {
+			return this.activeImage.width * 2;
+		}
 	}
 	height: this.implicitHeight * 0.8;
 	color: Config.colors.general.inactive;

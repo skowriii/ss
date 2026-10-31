@@ -34,6 +34,7 @@ Item {
 			onStreamFinished: {
 				if (root.text === '') {
 					processText.text = this.text;
+
 					return;
 				}
 

@@ -10,15 +10,10 @@ Page {
 			title: "Enabled";
 			values: ["true", "false"];
 
-			onActivatedChanged: {
-				if (this.activated === this.values[0])
-				Config.options.appearance.rounding.enabled = true;
-				else
-				Config.options.appearance.rounding.enabled = false;
-			}
+			onActivatedChanged: Config.options.appearance.rounding.enabled = this.activated === this.values[0];
 
 			Component.onCompleted: {
-				this.currentActivated = Config.options.appearance.rounding.enabled === true ? values[0] : values[1];
+				this.currentActivated = Config.options.appearance.rounding.enabled ? this.values[0] : this.values[1];
 			}
 		}
 

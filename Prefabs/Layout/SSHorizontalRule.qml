@@ -2,26 +2,27 @@ import QtQuick
 import qs.Common
 
 Rectangle {
-    readonly property int margin: 15;
+	readonly property int margin: 15;
 
-    property Item lastItem;
+	property Item lastItem;
 
-    property bool rounded: false;
+	property bool rounded: false;
 
-    anchors {
-        top: lastItem?.bottom;
-        topMargin: lastItem ? this.margin : 0;
-    }
+	anchors {
+		top: lastItem?.bottom;
+		topMargin: lastItem ? this.margin : 0;
+	}
 
-    implicitWidth: parent.width;
-    implicitHeight: 5;
-    color: Config.colors.horizontalRule.background;
-    radius: {
-        if (Config.options.appearance.rounding.enabled) {
-            if (this.rounded)
-                return Config.options.appearance.rounding.cornerRadius;
-        }
+	implicitWidth: parent.width;
+	implicitHeight: 5;
+	color: Config.colors.horizontalRule.background;
+	radius: {
+		if (Config.options.appearance.rounding.enabled) {
+			if (this.rounded) {
+				return Config.options.appearance.rounding.cornerRadius;
+			}
+		}
 
-        return 0;
-    }
+		return 0;
+	}
 }
