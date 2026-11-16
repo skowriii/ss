@@ -21,9 +21,18 @@ Loader {
 
 				anchors.fill: parent;
 
+				visible: false;
 				source: "root:/Icons/information/information.svg";
 				asynchronousShapes: true;
 				preferredRendererType: VectorImage.CurveRenderer;
+			}
+
+			MultiEffect {
+				anchors.fill: indicator;
+
+				source: indicator;
+				colorization: 1.0;
+				colorizationColor: Utilities.contrastTextColor(informationToolTip.background.color);
 
 				ToolTip {
 					id: informationToolTip;
@@ -57,14 +66,6 @@ Loader {
 					hoverEnabled: true;
 					cursorShape: Qt.WhatsThisCursor;
 				}
-			}
-
-			MultiEffect {
-				anchors.fill: indicator;
-
-				source: indicator;
-				colorization: 1.0;
-				colorizationColor: Utilities.contrastTextColor(informationToolTip.background.color);
 			}
 		}
 	}
