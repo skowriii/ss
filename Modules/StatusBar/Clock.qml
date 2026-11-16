@@ -10,7 +10,7 @@ Loader {
 
 	active: Config.options.clock.enabled;
 	sourceComponent: Component {
-		ClippingRectangle {
+		Rectangle {
 			id: clockBackground;
 
 			anchors.centerIn: parent;
