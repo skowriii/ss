@@ -22,7 +22,7 @@ Item {
 			pixelSize: Config.options.general.font.bigSize;
 		}
 
-		color: Config.colors.text.light;
+		color: Utilities.contrastTextColor(Config.colors.background.normal);
 	}
 
 	Process {
