@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import qs.Common
 import qs.Common.Types
 
 /* Palette (light to dark)
@@ -39,7 +40,7 @@ Singleton {
 
 			property JsonObject general: JsonObject {
 				property JsonObject font: JsonObject {
-					property string family: "JetBrains Mono Nerd Font Propo";
+					property string family: Qt.application.font.family || "sans-serif";
 					property int hugeSize: 32;
 					property int bigSize: 24;
 					property int normalSize: 16;
