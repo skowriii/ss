@@ -7,6 +7,7 @@ import QtQuick.Effects
 import QtQuick.VectorImage
 import QtQuick.Controls
 import qs.Common
+import qs.Prefabs.Behaviors
 
 LazyLoader {
 	id: volumeRoot;
@@ -121,10 +122,10 @@ LazyLoader {
 						verticalCenter: parent.verticalCenter;
 					}
 
+					visible: false;
 					width: 32;
 					height: this.width;
 					source: volumeScope.changeVolumeIcon();
-					asynchronousShapes: true;
 					preferredRendererType: VectorImage.CurveRenderer;
 				}
 
