@@ -14,16 +14,7 @@ Loader {
 
 			width: systemTrayRow.width;
 			height: parseInt(Config.options.statusBar.height * 0.8);
-			color: Config.colors.general.inactive;
-			radius: Utilities.getRadius();
-
-			Behavior on color {
-				ColorAnimation { duration: Config.options.appearance.animations.duration; }
-			}
-
-			Behavior on width {
-				NumberAnimation { duration: Config.options.appearance.animations.duration; }
-			}
+			color: Config.colors.background.normal;
 
 			Row {
 				id: systemTrayRow;
@@ -83,17 +74,6 @@ Loader {
 						}
 					}
 				}
-			}
-
-			MouseArea {
-				anchors.fill: parent;
-
-				hoverEnabled: true;
-				cursorShape: Qt.PointingHandCursor;
-				propagateComposedEvents: true;
-
-				onEntered: systemTrayBackground.color = Config.colors.general.hovered;
-				onExited: systemTrayBackground.color = Config.colors.general.inactive;
 			}
 		}
 	}
