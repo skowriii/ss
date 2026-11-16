@@ -277,7 +277,7 @@ Scope {
 	}
 
 	GlobalShortcut {
-		id: powerMenuGlobalShortcut;
+		id: openPowerMenuShortcut;
 
 		name: "openPowerMenu";
 		description: "Open PowerMenu.";

@@ -117,7 +117,7 @@ Scope {
 	}
 
 	GlobalShortcut {
-		id: settingsGlobalShortcut;
+		id: openSettingsShortcut;
 
 		name: "openSettings";
 		description: "Open ss settings.";
