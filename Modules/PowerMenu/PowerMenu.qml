@@ -241,7 +241,7 @@ Scope {
 							family: Config.options.general.font.family;
 							pixelSize: Config.options.general.font.bigSize;
 						}
-						color: Config.colors.text.light;
+						color: Utilities.contrastTextColor(powerMenuBackground.color);
 						text: "Are you sure?";
 					}
 
