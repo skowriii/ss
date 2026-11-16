@@ -32,7 +32,6 @@ Loader {
 
 				height: parent.height;
 				spacing: Config.options.systemTray.spacing;
-				padding: 5;
 
 				Repeater {
 					model: SystemTray.items;
@@ -44,7 +43,7 @@ Loader {
 
 						required property SystemTrayItem modelData;
 
-						width: parseInt(Config.options.statusBar.height * 0.65);
+						width: Config.options.general.font.normalSize;
 						height: this.width;
 						source: modelData.icon;
 
@@ -65,7 +64,7 @@ Loader {
 
 							onClicked: mouse => {
 								systemTrayMenu.anchor.rect.x = QsWindow.window.width - mouse.x;
-								systemTrayMenu.anchor.rect.y = mouse.y;
+								systemTrayMenu.anchor.rect.y = QsWindow.window.height - mouse.y;
 
 								if (mouse.button === Qt.LeftButton) {
 									if (systemTrayIcon.modelData.onlyMenu) {

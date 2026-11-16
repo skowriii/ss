@@ -16,7 +16,7 @@ Loader {
 			anchors.centerIn: parent;
 
 			height: Config.options.statusBar.height;
-			spacing: 5;
+			spacing: this.height * 0.1;
 			move: Transition {
 				PropertyAnimation {
 					property: "x";
@@ -42,7 +42,7 @@ Loader {
 
 					anchors.verticalCenter: parent.verticalCenter;
 
-					width: Config.options.statusBar.height * 0.6;
+					width: Config.options.statusBar.height * 0.8;
 					height: this.width;
 					color: Config.colors.background.normal;
 					visible: {
@@ -107,9 +107,9 @@ Loader {
 							if (workspaceIndicatorContainer.active) {
 								return workspaceIndicatorContainer.width;
 							} else if (identificators.visible) {
-								return Config.options.statusBar.height * 0.5;
+								return Config.options.statusBar.height * 0.7;
 							} else {
-								return Config.options.statusBar.height * 0.4;
+								return Config.options.statusBar.height * 0.6;
 							}
 						}
 						height: this.width;
@@ -163,8 +163,8 @@ Loader {
 
 							font {
 								family: Config.options.general.font.family;
-								pixelSize: workspaceIndicatorContainer.active ? Config.options.statusBar.height * 0.5
-								: Config.options.statusBar.height * 0.4;
+								pixelSize: workspaceIndicatorContainer.active ? Config.options.general.font.bigSize * 0.9
+									: Config.options.general.font.bigSize * 0.8;
 							}
 
 							text: {

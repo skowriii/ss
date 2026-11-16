@@ -9,6 +9,7 @@ Rectangle {
 
 	property string text;
 	property string iconSource;
+	property real iconSize: Config.options.general.font.normalSize;
 
 	readonly property Item activeImage: {
 		if (buttonImage.active) {
@@ -59,7 +60,8 @@ Rectangle {
 
 		anchors.centerIn: parent;
 
-		width: buttonRoot.implicitHeight * 0.5;
+		visible: false;
+		width: buttonRoot.iconSize;
 		height: this.width;
 		active: !buttonRoot.iconSource.endsWith(".svg");
 		sourceComponent: Component {
@@ -72,7 +74,8 @@ Rectangle {
 
 		anchors.centerIn: parent;
 
-		width: buttonRoot.implicitHeight * 0.5;
+		visible: false;
+		width: buttonRoot.iconSize;
 		height: this.width;
 		active: buttonRoot.iconSource.endsWith(".svg");
 		sourceComponent: Component {

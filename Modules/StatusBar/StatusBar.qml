@@ -9,7 +9,7 @@ Scope {
 	LazyLoader {
 		id: statusBarLazyLoader;
 
-		readonly property int spacing: 10;
+		readonly property int spacing: Config.options.statusBar.height * 0.2;
 
 		active: !Hyprland.focusedWorkspace?.activeToplevel?.wayland?.fullscreen;
 
@@ -28,7 +28,7 @@ Scope {
 
 				WlrLayershell.namespace: "ss:statusBar";
 				WlrLayershell.layer: {
-					if (statusBarGlobalShortcut.show) {
+					if (peekStatusBarShortcut.show) {
 						return WlrLayer.Overlay;
 					} else {
 						return WlrLayer.Top;
@@ -129,7 +129,7 @@ Scope {
 	}
 
 	GlobalShortcut {
-		id: statusBarGlobalShortcut;
+		id: peekStatusBarShortcut;
 
 		property bool show: false;
 
