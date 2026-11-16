@@ -7,7 +7,7 @@ import qs.Common
 Loader {
 	active: Config.options.systemTray.enabled && SystemTray.items.values.length > 0;
 	sourceComponent: Component {
-		ClippingRectangle {
+		Rectangle {
 			id: systemTrayBackground;
 
 			anchors.centerIn: parent;
