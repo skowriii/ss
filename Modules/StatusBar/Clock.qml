@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import qs.Common
+import qs.Prefabs.Animations
 
 Loader {
 	id: clockRoot;
@@ -28,34 +29,10 @@ Loader {
 				NumberAnimation { duration: Config.options.appearance.animations.duration; }
 			}
 
-			SequentialAnimation {
+			SwitchAnimation {
 				id: switchText;
-
-				property Item hideTarget;
-				property Item showTarget;
-
-				OpacityAnimator {
-					target: switchText.hideTarget;
-					from: 1;
-					to: 0;
-					duration: Config.options.appearance.animations.duration;
-				}
-
-				ScriptAction { script: switchText.hideTarget.visible = false; }
-
-				ScriptAction {
-					script: {
-						clockBackground.width = switchText.showTarget.width;
-
-						switchText.showTarget.visible = true;
-					}
-				}
-
-				OpacityAnimator {
-					target: switchText.showTarget;
-					from: 0;
-					to: 1;
-					duration: Config.options.appearance.animations.duration;
+				script: {
+					clockBackground.width = this.toTarget.width;
 				}
 			}
 
@@ -114,17 +91,15 @@ Loader {
 			}
 
 			Timer {
-				id: switchToDateTimer;
+				id: switchTimer;
 
 				interval: Config.options.general.hoverDelay;
 
 				onTriggered: {
-					if (clockMouseArea.containsMouse) {
-						switchText.stop();
-						switchText.hideTarget = timeText;
-						switchText.showTarget = dateText;
-						switchText.start();
-					}
+					switchText.stop();
+					switchText.fromTarget = timeText;
+					switchText.toTarget = dateText;
+					switchText.start();
 				}
 			}
 
@@ -139,14 +114,16 @@ Loader {
 				onEntered: {
 					clockBackground.color = Config.colors.general.hovered;
 
-					switchToDateTimer.start();
+					switchTimer.start();
 				}
 				onExited: {
 					clockBackground.color = Config.colors.background.normal;
 
+					switchTimer.stop();
+
 					switchText.stop();
-					switchText.hideTarget = dateText;
-					switchText.showTarget = timeText;
+					switchText.fromTarget = dateText;
+					switchText.toTarget = timeText;
 					switchText.start();
 				}
 			}
