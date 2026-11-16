@@ -15,7 +15,7 @@ Loader {
 		width: Config.options.windowTitle.width;
 		text: Hyprland.activeToplevel.title ?? '';
 		elide: Text.ElideRight;
-		color: Config.colors.text.light;
+		color: Utilities.contrastTextColor(Config.colors.background.normal);
 		horizontalAlignment: Text.HAlignment.AlignHCenter;
 	}
 }
