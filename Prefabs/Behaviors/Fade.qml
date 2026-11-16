@@ -5,13 +5,14 @@ Behavior {
 	id: root;
 
 	property Item fadeTarget: targetProperty.object;
+	property real duration: Config.options.appearance.animations.duration;
 
 	SequentialAnimation {
 		NumberAnimation {
 			target: root.fadeTarget;
 			property: "opacity";
 			to: 0;
-			duration: Config.options.appearance.animations.duration;
+			duration: root.duration / 2;
 		}
 
 		PropertyAction {}
@@ -20,7 +21,7 @@ Behavior {
 			target: root.fadeTarget;
 			property: "opacity";
 			to: 1;
-			duration: Config.options.appearance.animations.duration;
+			duration: root.duration / 2;
 		}
 	}
 }
