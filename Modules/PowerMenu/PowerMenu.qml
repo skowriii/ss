@@ -34,6 +34,7 @@ Scope {
 
 		return model;
 	}
+	readonly property int iconSize: 48;
 
 	property bool open: false;
 
@@ -184,6 +185,7 @@ Scope {
 								required property bool askForConfirmation;
 
 								iconSource: `root:/Icons/powermenu/${this.name}.svg`;
+								iconSize: powerMenuRoot.iconSize;
 								implicitHeight: powerMenuBackground.buttonSize;
 
 								onClicked: {
@@ -252,6 +254,7 @@ Scope {
 
 						SSButton {
 							iconSource: "root:/Icons/decision/accept.svg";
+							iconSize: powerMenuRoot.iconSize;
 							implicitHeight: powerMenuBackground.buttonSize;
 
 							onClicked: {
@@ -262,6 +265,7 @@ Scope {
 
 						SSButton {
 							iconSource: "root:/Icons/decision/cancel.svg";
+							iconSize: powerMenuRoot.iconSize;
 							implicitHeight: powerMenuBackground.buttonSize;
 
 							onClicked: powerMenuBackground.hideConfirmationPrompt();
