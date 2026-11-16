@@ -76,8 +76,27 @@ Scope {
 					anchors {
 						verticalCenter: parent.verticalCenter;
 						right: {
-							if (settingsButton.active) {
+							if (battery.active) {
+								return battery.left;
+							} else if (settingsButton.active) {
 								return settingsButton.left
+							} else if (powerMenuButton.active) {
+								return powerMenuButton.left;
+							} else {
+								return parent.right;
+							}
+						}
+						rightMargin: statusBarLazyLoader.spacing;
+					}
+				}
+				Battery {
+					id: battery;
+
+					anchors {
+						verticalCenter: parent.verticalCenter;
+						right: {
+							if (settingsButton.active) {
+								return settingsButton.left;
 							} else if (powerMenuButton.active) {
 								return powerMenuButton.left;
 							} else {

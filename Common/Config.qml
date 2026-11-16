@@ -129,6 +129,10 @@ Singleton {
 				property bool enabled: true;
 				property int width: 500;
 			}
+
+			property JsonObject battery: JsonObject {
+				property bool enabled: true;
+			}
 		}
 	}
 
