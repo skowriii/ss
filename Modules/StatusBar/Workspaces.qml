@@ -61,7 +61,7 @@ Loader {
 					}
 
 					Behavior on opacity {
-						OpacityAnimator { duration: Config.options.appearance.animations.duration; }
+						NumberAnimation { duration: Config.options.appearance.animations.duration; }
 					}
 
 					Connections {
