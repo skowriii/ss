@@ -20,7 +20,7 @@ Singleton {
 	}
 
 	function screenFor(monitor: HyprlandMonitor): ShellScreen {
-		return Quickshell.screens.find(screen => screen.name === monitor.name);
+		return Quickshell.screens.find(screen => screen.name === monitor?.name);
 	}
 
 	function linearizeColor(color: real): real {

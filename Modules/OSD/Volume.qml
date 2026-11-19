@@ -20,7 +20,7 @@ LazyLoader {
 		readonly property real margin: 50;
 		property real volume: parseInt(Pipewire.defaultAudioSink?.audio.volume * 100);
 
-		property bool muted: Pipewire.defaultAudioSink?.audio.muted;
+		property bool muted: Pipewire.defaultAudioSink?.audio.muted ?? false;
 		property bool show: false;
 
 		function changeVolumeIcon(): string {
@@ -41,7 +41,7 @@ LazyLoader {
 		}
 
 		Connections {
-			target: Pipewire.defaultAudioSink?.audio;
+			target: Pipewire.defaultAudioSink?.audio ?? null;
 
 			function onVolumeChanged() {
 				volumeScope.show = true;
@@ -147,7 +147,7 @@ LazyLoader {
 						Slider {
 							id: _slider;
 
-							value: Pipewire.defaultAudioSink?.audio.volume;
+							value: Pipewire.defaultAudioSink?.audio.volume ?? 0;
 							background: Rectangle {
 								x: _slider.leftPadding;
 								y: _slider.topPadding + (_slider.availableHeight / 2) - (height / 2);
