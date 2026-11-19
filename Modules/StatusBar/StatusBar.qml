@@ -11,6 +11,18 @@ Scope {
 
 	readonly property int spacing: Config.options.statusBar.height * 0.2;
 
+	function updateMargins() {
+		if (peekStatusBarShortcut.show || Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
+			return 0;
+		}
+
+		if (Hyprland.activeToplevel?.lastIpcObject?.floating) {
+			return !Hyprland.focusedWorkspace?.hasFullscreen ? 0 : -Config.options.statusBar.height;
+		}
+
+		return !Hyprland.activeToplevel?.wayland?.fullscreen ? 0 : -Config.options.statusBar.height;
+	}
+
 	Connections {
 		target: Hyprland;
 
@@ -37,25 +49,14 @@ Scope {
 				bottom: Utilities.returnBasedOnStatusBarPosition(false, true);
 				right: true;
 			}
+			margins {
+				top: Utilities.returnBasedOnStatusBarPosition(statusBar.updateMargins(), 0);
+				bottom: Utilities.returnBasedOnStatusBarPosition(0, statusBar.updateMargins());
+			}
 
 			WlrLayershell.namespace: "ss:statusBar";
 			WlrLayershell.layer: WlrLayer.Overlay;
 
-			visible: {
-				if (peekStatusBarShortcut.show) {
-					return true;
-				}
-
-				if (Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
-					return true;
-				}
-
-				if (Hyprland.activeToplevel?.lastIpcObject.floating) {
-					return !Hyprland.focusedWorkspace?.hasFullscreen;
-				}
-
-				return !Hyprland.activeToplevel?.wayland?.fullscreen;
-			}
 			color: Config.colors.background.normal;
 			screen: modelData;
 			implicitHeight: Config.options.statusBar.height;
@@ -157,11 +158,7 @@ Scope {
 		description: "Force StatusBar to show.";
 		appid: "ss";
 
-		onPressed: {
-			this.show = true;
-		}
-		onReleased: {
-			this.show = false;
-		}
+		onPressed: this.show = true;
+		onReleased: this.show = false;
 	}
 }
