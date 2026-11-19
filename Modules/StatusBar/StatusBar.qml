@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import QtQuick
 import qs.Common
 import qs.Modules.Settings
 import qs.Modules.PowerMenu
@@ -9,6 +10,20 @@ Scope {
 	id: statusBar;
 
 	readonly property int spacing: Config.options.statusBar.height * 0.2;
+
+	Connections {
+		target: Hyprland;
+
+		function onActiveToplevelChanged() {
+			Hyprland.refreshToplevels();
+		}
+
+		function onRawEvent(event: HyprlandEvent) {
+			if (event.name === "changefloatingmode" || event.name === "fullscreen") {
+				Hyprland.refreshToplevels();
+			}
+		}
+	}
 
 	Variants {
 		model: Quickshell.screens;
@@ -27,16 +42,19 @@ Scope {
 			WlrLayershell.layer: WlrLayer.Overlay;
 
 			visible: {
+				if (peekStatusBarShortcut.show) {
+					return true;
+				}
+
 				if (Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
 					return true;
 				}
 
-				Hyprland.refreshToplevels();
 				if (Hyprland.activeToplevel?.lastIpcObject.floating) {
 					return !Hyprland.focusedWorkspace?.hasFullscreen;
 				}
 
-				return !Hyprland.activeToplevel?.wayland?.fullscreen || peekStatusBarShortcut.show;
+				return !Hyprland.activeToplevel?.wayland?.fullscreen;
 			}
 			color: Config.colors.background.normal;
 			screen: modelData;

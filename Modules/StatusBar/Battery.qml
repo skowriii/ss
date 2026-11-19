@@ -157,7 +157,7 @@ Loader {
 					maskSource: ShaderEffectSource {
 						sourceItem: meterBackground;
 						hideSource: true;
-						live: false;
+						live: true;
 						samples: 0;
 					}
 				}
