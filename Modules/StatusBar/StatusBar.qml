@@ -6,123 +6,125 @@ import qs.Modules.Settings
 import qs.Modules.PowerMenu
 
 Scope {
-	LazyLoader {
-		id: statusBar
-		
-		readonly property int spacing: Config.options.statusBar.height * 0.2;
+	id: statusBar;
 
-		active: {
-			if (Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
-				return true;
-			} else {
+	readonly property int spacing: Config.options.statusBar.height * 0.2;
+
+	Variants {
+		model: Quickshell.screens;
+
+		PanelWindow {
+			default property ShellScreen modelData;
+
+			anchors {
+				top: Utilities.returnBasedOnStatusBarPosition(true, false);
+				left: true;
+				bottom: Utilities.returnBasedOnStatusBarPosition(false, true);
+				right: true;
+			}
+
+			WlrLayershell.namespace: "ss:statusBar";
+			WlrLayershell.layer: WlrLayer.Overlay;
+
+			visible: {
+				if (Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
+					return true;
+				}
+
+				Hyprland.refreshToplevels();
+				if (Hyprland.activeToplevel?.lastIpcObject.floating) {
+					return !Hyprland.focusedWorkspace?.hasFullscreen;
+				}
+
 				return !Hyprland.activeToplevel?.wayland?.fullscreen || peekStatusBarShortcut.show;
 			}
-		}
+			color: Config.colors.background.normal;
+			screen: modelData;
+			implicitHeight: Config.options.statusBar.height;
 
-		Variants {
-			model: Quickshell.screens;
+			Workspaces {
+				anchors {
+					left: parent.left;
+					leftMargin: statusBar.spacing;
+				}
 
-			PanelWindow {
-				default property ShellScreen modelData;
+				screen: modelData;
+			}
+			WindowTitle { anchors.centerIn: parent; }
+			Clock {
+				anchors {
+					right: {
+						if (Config.options.windowTitle.enabled) {
+							return systemTray.left;
+						}
+					}
+					centerIn: {
+						if (!Config.options.windowTitle.enabled) {
+							return parent;
+						}
+					}
+					verticalCenter: parent.verticalCenter;
+					rightMargin: {
+						if (Config.options.windowTitle.enabled) {
+							return statusBar.spacing;
+						}
+
+						return 0;
+					}
+				}
+			}
+			SystemTray {
+				id: systemTray;
 
 				anchors {
-					top: Utilities.returnBasedOnStatusBarPosition(true, false);
-					left: true;
-					bottom: Utilities.returnBasedOnStatusBarPosition(false, true);
-					right: true;
-				}
-
-				WlrLayershell.namespace: "ss:statusBar";
-				WlrLayershell.layer: WlrLayer.Overlay;
-
-				color: Config.colors.background.normal;
-				screen: modelData;
-				implicitHeight: Config.options.statusBar.height;
-
-				Workspaces {
-					anchors {
-						left: parent.left;
-						leftMargin: statusBar.spacing;
-					}
-
-					screen: modelData;
-				}
-				WindowTitle { anchors.centerIn: parent; }
-				Clock {
-					anchors {
-						right: {
-							if (Config.options.windowTitle.enabled) {
-								return systemTray.left;
-							}
-						}
-						centerIn: {
-							if (!Config.options.windowTitle.enabled) {
-								return parent;
-							}
-						}
-						verticalCenter: parent.verticalCenter;
-						rightMargin: {
-							if (Config.options.windowTitle.enabled) {
-								return statusBar.spacing;
-							}
-
-							return 0;
+					verticalCenter: parent.verticalCenter;
+					right: {
+						if (battery.active) {
+							return battery.left;
+						} else if (settingsButton.active) {
+							return settingsButton.left
+						} else if (powerMenuButton.active) {
+							return powerMenuButton.left;
+						} else {
+							return parent.right;
 						}
 					}
+					rightMargin: statusBar.spacing;
 				}
-				SystemTray {
-					id: systemTray;
+			}
+			Battery {
+				id: battery;
 
-					anchors {
-						verticalCenter: parent.verticalCenter;
-						right: {
-							if (battery.active) {
-								return battery.left;
-							} else if (settingsButton.active) {
-								return settingsButton.left
-							} else if (powerMenuButton.active) {
-								return powerMenuButton.left;
-							} else {
-								return parent.right;
-							}
+				anchors {
+					verticalCenter: parent.verticalCenter;
+					right: {
+						if (settingsButton.active) {
+							return settingsButton.left;
+						} else if (powerMenuButton.active) {
+							return powerMenuButton.left;
+						} else {
+							return parent.right;
 						}
-						rightMargin: statusBar.spacing;
 					}
+					rightMargin: statusBar.spacing;
 				}
-				Battery {
-					id: battery;
+			}
+			SettingsButton {
+				id: settingsButton;
 
-					anchors {
-						verticalCenter: parent.verticalCenter;
-						right: {
-							if (settingsButton.active) {
-								return settingsButton.left;
-							} else if (powerMenuButton.active) {
-								return powerMenuButton.left;
-							} else {
-								return parent.right;
-							}
-						}
-						rightMargin: statusBar.spacing;
-					}
+				anchors {
+					verticalCenter: parent.verticalCenter;
+					right: powerMenuButton.active ? powerMenuButton.left : parent.right;
+					rightMargin: statusBar.spacing;
 				}
-				SettingsButton {
-					id: settingsButton;
+			}
+			PowerMenuButton {
+				id: powerMenuButton;
 
-					anchors {
-						verticalCenter: parent.verticalCenter;
-						right: powerMenuButton.active ? powerMenuButton.left : parent.right;
-						rightMargin: statusBar.spacing;
-					}
-				}
-				PowerMenuButton {
-					id: powerMenuButton;
-
-					anchors {
-						verticalCenter: parent.verticalCenter;
-						right: parent.right;
-						rightMargin: statusBar.spacing;
-					}
+				anchors {
+					verticalCenter: parent.verticalCenter;
+					right: parent.right;
+					rightMargin: statusBar.spacing;
 				}
 			}
 		}
