@@ -11,18 +11,6 @@ Scope {
 
 	readonly property int spacing: Config.options.statusBar.height * 0.2;
 
-	function updateMargins() {
-		if (peekStatusBarShortcut.show || Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
-			return 0;
-		}
-
-		if (Hyprland.activeToplevel?.lastIpcObject?.floating) {
-			return !Hyprland.focusedWorkspace?.hasFullscreen ? 0 : -Config.options.statusBar.height;
-		}
-
-		return !Hyprland.activeToplevel?.wayland?.fullscreen ? 0 : -Config.options.statusBar.height;
-	}
-
 	Connections {
 		target: Hyprland;
 
@@ -41,7 +29,34 @@ Scope {
 		model: Quickshell.screens;
 
 		PanelWindow {
+			id: panelWindow;
+
 			default property ShellScreen modelData;
+
+			function updateMargins() {
+				if (Config.options.statusBar.autoHide) {
+					if (Hyprland.activeToplevel?.wayland?.fullscreen) {
+						return peekStatusBarShortcut.show ? 0 : -Config.options.statusBar.height;
+					}
+
+					if (systemTray.menuOpen) {
+						return 0;
+					}
+
+					return hoverHandler.hovered ? 0 : -Config.options.statusBar.height;
+				}
+				else {
+					if (peekStatusBarShortcut.show || Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
+						return 0;
+					}
+
+					if (Hyprland.activeToplevel?.lastIpcObject?.floating) {
+						return !Hyprland.focusedWorkspace?.hasFullscreen ? 0 : -Config.options.statusBar.height;
+					}
+
+					return !Hyprland.activeToplevel?.wayland?.fullscreen ? 0 : -Config.options.statusBar.height;
+				}
+			}
 
 			anchors {
 				top: Utilities.returnBasedOnStatusBarPosition(true, false);
@@ -50,8 +65,8 @@ Scope {
 				right: true;
 			}
 			margins {
-				top: Utilities.returnBasedOnStatusBarPosition(statusBar.updateMargins(), 0);
-				bottom: Utilities.returnBasedOnStatusBarPosition(0, statusBar.updateMargins());
+				top: Utilities.returnBasedOnStatusBarPosition(this.updateMargins(), 0);
+				bottom: Utilities.returnBasedOnStatusBarPosition(0, this.updateMargins());
 			}
 
 			WlrLayershell.namespace: "ss:statusBar";
@@ -59,7 +74,9 @@ Scope {
 
 			color: Config.colors.background.normal;
 			screen: modelData;
-			implicitHeight: Config.options.statusBar.height;
+			implicitHeight: Config.options.statusBar.height + 1;
+
+			HoverHandler { id: hoverHandler; }
 
 			Workspaces {
 				anchors {

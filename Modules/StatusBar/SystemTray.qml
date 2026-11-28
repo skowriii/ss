@@ -5,6 +5,10 @@ import QtQuick
 import qs.Common
 
 Loader {
+	id: root;
+
+	property bool menuOpen: false;
+
 	active: Config.options.systemTray.enabled && SystemTray.items.values.length > 0;
 	sourceComponent: Component {
 		Rectangle {
@@ -44,6 +48,9 @@ Loader {
 							anchor.window: QsWindow.window;
 
 							menu: systemTrayIcon.modelData.menu;
+
+							onOpened: root.menuOpen = true;
+							onClosed: root.menuOpen = false;
 						}
 
 						MouseArea {

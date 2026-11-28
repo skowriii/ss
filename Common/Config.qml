@@ -63,6 +63,7 @@ Singleton {
 			property JsonObject statusBar: JsonObject {
 				property string position: "top"; // "top" | "bottom"
 				property int height: 50;
+				property bool autoHide: false;
 			}
 
 			property JsonObject clock: JsonObject {
