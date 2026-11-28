@@ -34,8 +34,10 @@ Scope {
 			default property ShellScreen modelData;
 
 			function updateMargins() {
+				const workspaceIsEmpty = (Hyprland.focusedWorkspace?.toplevels.values.length ?? 0) === 0;
+
 				if (Config.options.statusBar.autoHide) {
-					if (Hyprland.activeToplevel?.wayland?.fullscreen) {
+					if (!workspaceIsEmpty && Hyprland.activeToplevel?.wayland?.fullscreen) {
 						return peekStatusBarShortcut.show ? 0 : -Config.options.statusBar.height;
 					}
 
@@ -46,7 +48,7 @@ Scope {
 					return hoverHandler.hovered ? 0 : -Config.options.statusBar.height;
 				}
 				else {
-					if (peekStatusBarShortcut.show || Hyprland.focusedWorkspace?.toplevels.values.length === 0) {
+					if (peekStatusBarShortcut.show || workspaceIsEmpty) {
 						return 0;
 					}
 
