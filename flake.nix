@@ -17,6 +17,6 @@
 		packages.x86_64-linux = import ./nix/default.nix { pkgs = pkgs; };
 		homeModules.default = import ./nix/home.nix;
 		nixosModules.default = import ./nix/nixos.nix;
-		devShells.x86_64-linux.default = import ./shell.nix { pkgs = pkgs; };
+		devShells.x86_64-linux.default = import ./nix/shell.nix { pkgs = pkgs; };
 	};
 }
