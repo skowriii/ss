@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-ss_root_directory="${XDG_CONFIG_HOME}/quickshell/ss"
+ss_root_directory="$(pwd)"
 ss_internals_directory="${ss_root_directory}/.internals"
 ss_log_directory="/tmp/ss"
 
