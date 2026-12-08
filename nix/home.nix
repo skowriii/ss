@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 
 let
-	inherit (lib) types mkOption mkIf;
+	inherit (lib) types mkOption mkIf mkEnableOption;
 
 	modulePath = [ "programs" "ss" ];
 
@@ -13,6 +13,7 @@ in
 	options = lib.setAttrByPath modulePath {
 		enable = lib.mkEnableOption "ss";
 		quickshellPackage = lib.mkPackageOption pkgs "quickshell" {};
+		systemdService = mkEnableOption "systemd service unit";
 		options = mkOption {
 			default = {};
 			example = {
@@ -44,6 +45,18 @@ in
 			"ss/Colors.json" = mkIf (cfg.colors != {}) {
 				text = builtins.toJSON cfg.colors;
 			};
+		};
+		systemd.user.services.ss = mkIf cfg.systemdService {
+			Unit = {
+				Description = "Minimal, highly configurable Quickshell configuration for Hyprland";
+				After = ["graphical-session.target"];
+			};
+			Service = {
+				Type = "exec";
+				ExecStart = "${cfg.quickshellPackage}/bin/quickshell -c ss -n";
+				KillMode = "process";
+			};
+			Install.WantedBy = ["graphical-session.target"];
 		};
 	};
 }
