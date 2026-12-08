@@ -62,7 +62,7 @@ Singleton {
 
 			property JsonObject statusBar: JsonObject {
 				property string position: "top"; // "top" | "bottom"
-				property int height: 50;
+				property int height: 35;
 				property bool autoHide: false;
 			}
 
@@ -83,7 +83,7 @@ Singleton {
 
 			property JsonObject systemTray: JsonObject {
 				property bool enabled: true;
-				property real spacing: 1;
+				property real spacing: 5;
 			}
 
 			property JsonObject osd: JsonObject {
@@ -111,7 +111,7 @@ Singleton {
 					property Command lock: Command {
 						name: "lock";
 						command: "hyprlock";
-						askForConfirmation: false;
+						askForConfirmation: true;
 					}
 					property Command logout: Command {
 						name: "logout";
@@ -121,7 +121,7 @@ Singleton {
 					property Command sleep: Command {
 						name: "sleep";
 						command: "systemctl suspend";
-						askForConfirmation: false;
+						askForConfirmation: true;
 					}
 				}
 			}
