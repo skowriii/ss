@@ -2,10 +2,10 @@
 
 stdenv.mkDerivation rec {
 	pname = "ss";
-	version = "2026.12.7.1";
+	version = "2026.12.8.1";
 	src = fetchzip {
 		url = "https://github.com/skowriii/ss/releases/download/v${version}/ss-v${version}.zip";
-		sha256 = "sha256-rPyvs7fUHFr34iZHhxhvPGa+DAhFsoNYIVCGSVKz/Eg=";
+		sha256 = "sha256:1bpk69zgpmx2lfplazaqmggixvsl7sxhcnirsj8prvd0hd5lzyvz";
 		stripRoot = false;
 	};
 	nativeBuildInputs = [makeWrapper];
