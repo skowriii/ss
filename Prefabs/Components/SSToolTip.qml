@@ -8,6 +8,7 @@ Loader {
 	id: toolTipRoot;
 
 	property string information;
+	property bool warning;
 
 	width: Config.options.general.font.bigSize;
 	height: this.width;
@@ -22,7 +23,7 @@ Loader {
 				anchors.fill: parent;
 
 				visible: false;
-				source: "root:/Icons/information/information.svg";
+				source: toolTipRoot.warning ? "root:/Icons/warning/warning.svg" : "root:/Icons/information/information.svg";
 				asynchronousShapes: true;
 				preferredRendererType: VectorImage.CurveRenderer;
 			}
