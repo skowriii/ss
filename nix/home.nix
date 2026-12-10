@@ -40,10 +40,10 @@ in
 		xdg.configFile = {
 			"quickshell/ss".source = "${ss}/share/quickshell/ss";
 			"ss/Config.json" = mkIf (cfg.options != {}) {
-				text = builtins.toJSON cfg.options;
+				text = builtins.toJSON (cfg.options // { useNix = true; });
 			};
 			"ss/Colors.json" = mkIf (cfg.colors != {}) {
-				text = builtins.toJSON cfg.colors;
+				text = builtins.toJSON (cfg.colors // { useNix = true; });
 			};
 		};
 		systemd.user.services.ss = mkIf cfg.systemdService {
