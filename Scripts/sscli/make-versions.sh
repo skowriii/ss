@@ -4,8 +4,8 @@ source "$(dirname "$0")/sscli.sh"
 
 main()
 {
-    ss_version="v2026.12.8.1"
-    sscli_version="v2026.12.8.1"
+    ss_version="v2026.12.10.1"
+    sscli_version="v2026.12.10.1"
 
     fix_internals_directory
 
