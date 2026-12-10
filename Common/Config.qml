@@ -134,6 +134,8 @@ Singleton {
 			property JsonObject battery: JsonObject {
 				property bool enabled: true;
 			}
+
+			property bool useNix: false;
 		}
 	}
 
@@ -190,6 +192,8 @@ Singleton {
 			property JsonObject horizontalRule: JsonObject {
 				property color background: "#242331";
 			}
+
+			property bool useNix: false;
 		}
 	}
 }
